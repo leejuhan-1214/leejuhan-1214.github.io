@@ -6,18 +6,30 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
   const clamp = THREE.MathUtils.clamp;
   const message = (text, seconds = 1.35) => callbacks.onMessage?.(text, seconds);
   const sound = name => callbacks.onSound?.(name);
-  const cableMax = 124, cutDuration = .44;
+  const cableMax = 124, cutDuration = .44, maxBandages = 3;
   let ended, cutStart, hitThisCut, boostPressed, invulnerableUntil;
   const s = {
-    pos, vel, maxCableLength: cableMax, reset, step, grapple, switchHook, cut, takeDamage, inRange
+    pos, vel, maxCableLength: cableMax, maxBandages, reset, step, grapple, switchHook, cut, takeDamage,
+    useBandage, resupply, inRange
   };
 
   function reset() {
     pos.set(0, 22.03, 52); vel.set(0, 0, 0);
     previous.copy(pos); ended = false; cutStart = -1; hitThisCut = false;
     boostPressed = false; invulnerableUntil = 0;
-    Object.assign(s, {yaw: 0, pitch: .205, facing: 0, elapsed: 0, hp: 100, gas: 100, hits: 0,
+    Object.assign(s, {yaw: 0, pitch: .205, facing: 0, elapsed: 0, hits: 0,
       grounded: true, boost: false, hook: null, attack: 0, hurtFlash: 0, steamPulse: 0});
+    resupply();
+  }
+  function resupply() { s.hp = 100; s.gas = 100; s.bandages = maxBandages; }
+  function useBandage() {
+    if (ended || s.hp <= 0) return false;
+    if (s.hp >= 100) { message('체력이 가득 찼습니다.'); return false; }
+    if (s.bandages <= 0) { message('붕대가 없습니다. 원정 지도에서 야영해 보급하세요.', 3); return false; }
+    const restored = Math.min(35, 100 - s.hp);
+    s.hp += restored; s.bandages--;
+    sound('heal'); message('붕대 사용 · 체력 +' + Math.round(restored), 2);
+    return true;
   }
   function finish(win, reason) {
     if (ended) return;
@@ -83,7 +95,10 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
     if (impulse) vel.add(impulse);
     sound('hurt');
     if (s.hp === 0) finish(false, reason || '거인의 공격에 쓰러졌습니다.');
-    else if (reason) message(reason, 1.6);
+    else {
+      if (reason) message(reason, 1.6);
+      callbacks.onDamage?.();
+    }
     return true;
   }
 

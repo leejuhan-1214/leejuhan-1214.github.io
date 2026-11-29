@@ -2,9 +2,9 @@
 function buildFrontier(T,scene,world,lights){
   const root=new T.Group();root.name='Paradis expedition';scene.add(root);
   const centerZ=-588,TAU=2*Math.PI,clamp=T.MathUtils.clamp;
-  const bounds={minX:-900,maxX:900,minZ:-1380,maxZ:580};
+  const bounds={minX:-900,maxX:900,minZ:-1380,maxZ:825};
   const walls=[['마리아',492],['로제',325],['시나',170]].map(([name,radius])=>({name,x:0,z:centerZ,radius,height:50}));
-  const locations={attack:[10,210],colossal:[55,-156],armored:[193,-287],female:[-225,-548],beast:[-550,-302],jaw:[375,-845],cart:[540,-532],warhammer:[-180,-827],founding:[78,-641]};
+  const locations={attack:[10,210],colossal:[-104,689],armored:[585,-90],female:[-743,-900],beast:[-550,-302],jaw:[421,-1195],cart:[645,-532],warhammer:[-204,-1240],founding:[78,-641]};
   for(const [id,[x,z]] of Object.entries(locations))locations[id]={x,y:0,z};
   locations.armor=locations.armored;locations.warHammer=locations.warhammer;
   const namedSites=[
@@ -12,7 +12,9 @@ function buildFrontier(T,scene,world,lights){
     ['maria','마리아 남문',0,-123],['eastfarm','동부 풍차 마을',155,-263],['rose','로제 남문',0,-285],
     ['forest','거대나무 숲',-260,-535],['sina','시나 남문',0,-440],['mitras','미트라스 왕도',18,-594],
     ['quarry','북부 채석장',-192,-808],['west','서부 성외 목장',-545,-261],['east','동부 마차역',538,-496],
-    ['north','북동부 망루',354,-813]
+    ['north','북동부 망루',354,-813],['harbor','남쪽 바다 · 조사선 부두',-48,743],
+    ['abbey','서부 숲 · 수도원 폐허',-714,-854],['pass','북부 고개 · 봉화대',-159,-1191],
+    ['stockade','동부 평원 · 마차 요새',606,-143]
   ].map(([id,name,x,z,y=.05])=>({id,name,x,z,travel:{x,y,z}}));
   const blocks=world.blocks,anchors=world.anchors,wallSegments=[],wallAnchors=[];
   const cube=new T.BoxGeometry(1,1,1),cone=new T.ConeGeometry(1,1,6),pine=new T.ConeGeometry(1,1,8);
@@ -162,6 +164,10 @@ function buildFrontier(T,scene,world,lights){
     for(const side of [-1,1])box((x1+x2)/2+side*dz/length*w*.23,.008,(z1+z2)/2-side*dx/length*w*.23,length,.025,.28,0x948367,yaw);
   }
   road(0,-1335,0,-90,10);road(0,92,0,480,10);road(-795,centerZ,785,centerZ,9);
+  road(0,480,-48,743);road(-48,743,-48,807,7);
+  road(-540,centerZ,-714,-854);road(-714,-854,-415,-1180,5);road(-415,-1180,-159,-1191,6);
+  road(0,-1180,-159,-1191);road(0,-1180,409,-1221,6);road(409,-1221,546,-986,5);
+  road(538,-496,606,-143);road(606,-143,204,160,6);road(204,160,0,270,6);
   for(const [x,z,px,pz] of [[100,420,0,330],[-34,187,0,160],[-260,-535,-260,centerZ],[155,-263,0,-204],[354,-813,330,centerZ],
     [-192,-808,-192,centerZ],[538,-496,538,centerZ],[-545,-261,-540,centerZ],[18,-594,0,-614]])road(px,pz,x,z,6.5);
   function distanceToRoad(x,z){
@@ -216,6 +222,43 @@ function buildFrontier(T,scene,world,lights){
     add(cone,x,34,z,12,13,10,0x6c7770);box(x,44,z,.2,9,.2,0x595748);box(x+1.6,46,z,3.4,1.7,.12,0x8a5c45);
   }
   keep(-33,-637);
+  // Beyond Maria each new camp has a landmark large enough to navigate by and grapple onto.
+  const exteriorRegions=namedSites.filter(s=>['harbor','abbey','pass','stockade'].includes(s.id));
+  function stonework(x,z,w,d,h,color=0x999382){
+    block(x,z,w,d,h);box(x,h/2,z,w,h,d,color);
+    box(x,h-.38,z,w+.48,.76,d+.48,0xb0a993);
+  }
+  // West cloister: open aisles and broken arches.
+  for(const x of [-772,-749]){
+    for(let i=0;i<5;i++){
+      const z=-883+i*10,h=(i===4&&x===-749)?5:13;
+      stonework(x,z,3.1,3.1,h);
+      if(i<3){box(x,h+.8,z+5,2,2,9,0xb1a893);anchors.push({x,y:h+1.8,z:z+5});}
+    }
+  }
+  stonework(-777,-885,7,7,25);stonework(-745,-885,5,5,16);
+  // North pass: terraced stone pillars leave a clear route through the cut.
+  for(let i=0;i<13;i++){
+    const x=-280+i*22,z=-1276-Math.sin(i*.65)*12,h=9+Math.round(14*Math.abs(Math.cos(i*.48)));
+    stonework(x,z,18,13,h,0x897f70);
+    if(i%3===0)stonework(x,z-14,16,14,h+8,0x77776d);
+  }
+  for(const [x,z] of [[-192,-1180],[-85,-1221],[-12,-1197],[302,-1215],[427,-1230]])watchtower(x,z);
+  // The east stockade is split for riders and the armoured titan to enter.
+  for(const x of [646,704])for(let i=0;i<8;i++)stonework(x,-200+i*8,2.5,6.9,6,0x80725c);
+  for(const x of [646,704])for(const z of [-199,-141])watchtower(x+7,z+6);
+  for(const x of [653,689]){cottage(x,-183,8,11,6);cottage(x,-161,7,8,5);}
+  // Shallow sand extends to the waterline, with a raised, traversable pier and a moored survey ship.
+  box(0,-.057,815,2300,.05,155,0xcab786);
+  box(0,-.016,1083,2480,.026,495,0x628d98);
+  for(let i=0;i<65;i++)box((i%13-6)*128+Math.sin(i*7)*32,.016,839+Math.floor(i/13)*32+3*Math.cos(i),40+8*(i%5),.03,1.2,0xabc7bf);
+  for(let i=0;i<22;i++)box(-48,.11,762+i*2.5,11,.26,2.36,0x827055);
+  for(const x of [-54,-42])for(let i=0;i<6;i++){const z=763+i*10;add(cylinder,x,1.2,z,.46,2.4,.46,0x665643);anchors.push({x,y:2.4,z});}
+  block(-28,794,9,27,3.3);add(leaf,-28,1.7,794,6.3,2.9,18,0x5b5247);
+  box(-28,3.1,794,8.5,.4,26,0x9a8060);box(-28,4.5,786,6.5,3.2,6.2,0x8d7761);
+  block(-28,797,1.2,1.2,24);add(cylinder,-28,12,797,.59,24,.59,0x77624a);
+  box(-28,16,797,13,.45,.45,0x715c43);box(-28,12.2,797,11,6.8,.22,0xd3c3a0);
+  for(const [x,z] of [[-80,665],[17,735],[-86,776],[246,-1227],[565,-225],[-637,-756]])watchtower(x,z);
   const millX=170,millZ=-238;
   block(millX,millZ,8,8,17);
   add(cylinder,millX,8,millZ,4.3,16,4.3,0xc6b89a);add(cone,millX,18,millZ,5.2,5,5.2,0x76543e);
@@ -229,7 +272,8 @@ function buildFrontier(T,scene,world,lights){
   for(const [x,z] of [[-18,159],[24,270],[11,330],[-29,398],[11,-177],[-13,-375],[20,-753],[-25,-960],[18,-1121]])watchtower(x,z);
   // Canopies form varied groves; giant pines provide physical equipment anchor points.
   for(const [cx,cz,spread,count,tall] of [[-245,-510,92,100,1],[268,-655,102,74,0],[-130,236,94,98,0],[143,258,84,87,0],
-    [-520,-387,119,90,0],[550,-682,116,100,0],[105,-1038,130,100,0],[-338,-918,74,60,0]]){
+    [-520,-387,119,90,0],[550,-682,116,100,0],[105,-1038,130,100,0],[-338,-918,74,60,0],
+    [-723,-896,108,83,1],[406,-1180,81,60,0],[-170,605,107,58,0],[628,-210,93,48,0]]){
     for(let i=0;i<count;i++){const angle=rng()*TAU,r=spread*Math.sqrt(rng()),x=cx+Math.cos(angle)*r,z=cz+Math.sin(angle)*r;
       if(!openSpace(x,z,2.7)||distanceToRoad(x,z)<3)continue;
       const h=tall?28+rng()*18:9+rng()*12, trunkRadius=tall?1.65:.65;
@@ -275,7 +319,7 @@ function buildFrontier(T,scene,world,lights){
     }
   }
   function blocksAt(x,z){return buildingCells.get(keyFor(Math.floor(x/cell),Math.floor(z/cell)))||[];}
-  Object.assign(world,{bounds,locations,namedSites,walls,wallSegments,wallAnchors,wallHeightAt,blocksAt,
+  Object.assign(world,{bounds,locations,namedSites,exteriorRegions,walls,wallSegments,wallAnchors,wallHeightAt,blocksAt,
     cameraBlocked,raycastWalls,resolveWallCollision,updateSky,finale:{x:100,y:0,z:420}});
   updateSky(1,0);return world;
 }

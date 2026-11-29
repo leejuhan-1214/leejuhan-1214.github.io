@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#151a17">
 <title>자유의 날개 · 벽외 원정</title>
-<link rel="stylesheet" href="rumbling-assets/game.css?v=expedition-1"><link rel="stylesheet" href="rumbling-assets/expedition.css?v=expedition-1">
+<link rel="stylesheet" href="rumbling-assets/game.css?v=expedition-2"><link rel="stylesheet" href="rumbling-assets/expedition.css?v=expedition-2">
 </head>
 <body>
 <main id="game" data-mode="brief">
@@ -27,7 +27,8 @@
     <div id="sight" aria-hidden="true"><i></i></div><div id="hitCue" aria-hidden="true">×</div>
     <div id="wireState"></div><button id="focusBoss" aria-label="거인 주시 전환" aria-pressed="false"><canvas id="radar" width="220" height="220" aria-label="리바이의 위치와 거인의 방향"></canvas><span>R · 거인 주시</span></button>
     <div id="alert" role="status"></div>
-    <div class="vitals"><div><label>체력</label><meter id="hp" min="0" max="100" value="100"></meter><b id="hpN">100</b></div><div><label>가스</label><meter id="gas" min="0" max="100" value="100"></meter><b id="gasN">100</b></div></div>
+    <div class="vitals"><div><label for="hp">체력</label><meter id="hp" min="0" max="100" value="100"></meter><b id="hpN">100</b></div><div><label for="gas">가스</label><meter id="gas" min="0" max="100" value="100"></meter><b id="gasN">100</b></div>
+      <button type="button" id="bandage" title="붕대 사용 · 체력 최대 35 회복" aria-keyshortcuts="H"><kbd>H</kbd> 붕대 <span id="bandageN">3</span>개</button></div>
     <div class="keyhint"><span><kbd>WASD</kbd> 이동</span><span>마우스 시점</span><span><kbd>클릭 / E</kbd> 와이어</span><span><kbd>Space</kbd> 가속</span><span><kbd>F</kbd> 참격</span><span><kbd>M</kbd> 지도</span></div>
     <div class="touch"><div id="stick" aria-label="이동 조이스틱"><i></i></div><div class="actions"><button id="touchSwap">교체</button><button id="touchWire">와이어</button><button id="touchBoost">가속</button><button id="touchCut">참격</button></div></div>
   </div>
@@ -36,22 +37,29 @@
   </div></section>
   <section id="atlas" class="overlay" hidden><div class="fieldMap" role="dialog" aria-modal="true" aria-label="원정 지도">
     <div class="mapTop"><div><small>조사병단</small><h2>원정 지도</h2></div><button id="atlasClose">정찰 복귀 ×</button></div>
-    <div class="mapGrid"><div><canvas id="atlasMap" width="600" height="510"></canvas><p class="legend">● 리바이　 ◆ 거인　 ▪ 거점</p></div>
-    <div class="mapOrders"><h3>척수액 <span id="atlasCount">0 / 9</span></h3><p>거인을 선택하면 방향과 거리를 추적합니다.</p><div id="huntList"></div>
-    <h3>거점 이동</h3><div id="campList"></div><button id="rest">야영 · 다음 낮이나 밤까지 대기</button></div></div>
+    <div class="mapGrid"><div><canvas id="atlasMap" width="600" height="510" aria-label="현재 거인 위치 지도. 번호를 선택해 추적할 수 있습니다."></canvas><p class="legend"><span>➤ 리바이</span> <span>▪ 거점</span> <span class="mapTitan">● 아홉 거인</span> <span class="mapVial">◆ 척수액</span> <span class="mapNormal">● 일반 거인</span> <span class="mapAbnormal">● 기행종</span></p></div>
+    <div class="mapOrders"><h3>척수액 <span id="atlasCount">0 / 9</span></h3><p>지도 번호나 이름을 눌러 현 위치를 추적하세요.</p><div id="huntList"></div><div id="huntDetail" aria-live="polite"></div>
+    <h3>거점 이동</h3><div id="campList"></div><button id="rest">야영 · 체력 회복 및 붕대 보급</button><p>다음 낮이나 밤까지 쉬며 체력과 가스를 가득 채웁니다.</p></div></div>
   </div></section><div id="fault" role="alert" hidden></div>
 </main>
-<script src="rumbling-assets/three.min.js?v=expedition-1"></script>
-<script src="rumbling-assets/GLTFLoader.js?v=expedition-1"></script>
-<script src="rumbling-assets/frontier.js?v=expedition-1"></script><script src="rumbling-assets/world.js?v=expedition-1"></script>
-<script src="rumbling-assets/pilot-data.js?v=expedition-1"></script>
-<script src="rumbling-assets/levi.js?v=expedition-1"></script>
-<script src="rumbling-assets/titan-data.js?v=expedition-1"></script>
-<script src="rumbling-assets/titan-model.js?v=expedition-1"></script>
-<script src="rumbling-assets/powers-data.js?v=expedition-1"></script><script src="rumbling-assets/titan-art.js?v=expedition-1"></script>
-<script src="rumbling-assets/encounters.js?v=expedition-1"></script><script src="rumbling-assets/rumbling.js?v=expedition-1"></script><script src="rumbling-assets/atlas.js?v=expedition-1"></script>
-<script src="rumbling-assets/flight.js?v=expedition-1"></script>
-<script src="rumbling-assets/targeting.js?v=expedition-1"></script>
-<script src="rumbling-assets/effects.js?v=expedition-1"></script>
-<script src="rumbling-assets/game.js?v=expedition-1"></script>
+<script src="rumbling-assets/three.min.js?v=expedition-2"></script>
+<script src="rumbling-assets/GLTFLoader.js?v=expedition-2"></script>
+<script src="rumbling-assets/frontier.js?v=expedition-2"></script><script src="rumbling-assets/world.js?v=expedition-2"></script>
+<script src="rumbling-assets/pilot-data.js?v=expedition-2"></script>
+<script src="rumbling-assets/levi.js?v=expedition-2"></script>
+<script src="rumbling-assets/titan-data.js?v=expedition-2"></script>
+<script src="rumbling-assets/titan-model.js?v=expedition-2"></script>
+<script src="rumbling-assets/powers-data.js?v=expedition-2"></script>
+<script src="rumbling-assets/field-data.js?v=expedition-2"></script>
+<script src="rumbling-assets/field-models.js?v=expedition-2"></script>
+<script src="rumbling-assets/shifter-data.js?v=expedition-2"></script>
+<script src="rumbling-assets/shifter-models.js?v=expedition-2"></script>
+<script src="rumbling-assets/ally-data.js?v=expedition-2"></script>
+<script src="rumbling-assets/ally-models.js?v=expedition-2"></script>
+<script src="rumbling-assets/titan-art.js?v=expedition-2"></script>
+<script src="rumbling-assets/encounters.js?v=expedition-2"></script><script src="rumbling-assets/rumbling.js?v=expedition-2"></script><script src="rumbling-assets/atlas.js?v=expedition-2"></script>
+<script src="rumbling-assets/flight.js?v=expedition-2"></script>
+<script src="rumbling-assets/targeting.js?v=expedition-2"></script>
+<script src="rumbling-assets/effects.js?v=expedition-2"></script>
+<script src="rumbling-assets/game.js?v=expedition-2"></script>
 </body></html>

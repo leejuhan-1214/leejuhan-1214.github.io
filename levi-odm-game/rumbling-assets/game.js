@@ -28,16 +28,18 @@
       canStrikeNape(p){return finale.canStrikeNape(p)||field.canStrikeNape(p);},
       strike(p,v,d){const eren=finale.strike(p,v,d);return eren.damage?eren:field.strike(p,v,d);}
     };
-    const flight=createFlight(T,world,V(),{onMessage:banner,onSound:sound,onFinish:finish},combat);
+    const flight=createFlight(T,world,V(),{onMessage:banner,onSound:sound,onFinish:finish,onDamage:save},combat);
     const findTarget=createWireSight(T,world,combat),drawMap=createTacticalMap($('radar'),world);
     const saveKey='levi-odm-expedition-1';
     let clock=8*60,saveTick=0,tracked='attack',started=false,unsafeSave=false;
     function readSave(){try{const value=JSON.parse(localStorage.getItem(saveKey));return value?.version===1?value:null;}catch{return null;}}
     const saved=readSave();
     function save(){
-      if(!started||unsafeSave)return;
+      if(!started)return;
+      // A rescued pilot starts at the home base with fresh supplies on the next load.
+      const pilot=unsafeSave?{}:{pos:flight.pos.toArray(),yaw:flight.yaw,hp:flight.hp,bandages:flight.bandages};
       try{localStorage.setItem(saveKey,JSON.stringify({version:1,ids:[...field.collected],done:finale.completed,
-        clock,pos:flight.pos.toArray(),yaw:flight.yaw,tracked}));}catch{}
+        clock,tracked,...pilot}));}catch{}
     }
     function track(id){tracked=id;save();}
     function onEvent(e){
@@ -57,7 +59,8 @@
       warp(site.travel);const goal=finale.active?finale.enemy.nape:field.actors.find(a=>a.id===tracked&&a.alive)?.nape;
       if(goal){const dx=goal.x-flight.pos.x,dz=goal.z-flight.pos.z;flight.yaw=Math.atan2(-dx,-dz);flight.pitch=clamp(Math.atan2(goal.y-flight.pos.y,Math.max(1,Math.hypot(dx,dz))),-.3,.65);cameraView(0,true);}
       flight.gas=100;save();banner(site.name+' 도착',2);
-    },track,()=>{clock=daylight()>.45?21*60:8*60;flight.gas=100;flight.hp=100;world.updateSky(daylight(),renderTime);save();banner(daylight()>.45?'날이 밝았습니다':'해가 졌습니다 · 일반 거인 휴면',3);},closeAtlas);
+    },track,()=>{clock=daylight()>.45?21*60:8*60;flight.resupply();world.updateSky(daylight(),renderTime);save();drawHUD();
+      banner((daylight()>.45?'날이 밝았습니다':'해가 졌습니다 · 일반 거인 휴면')+' · 체력 100 · 붕대 3개',3);},closeAtlas);
     $('openAtlas').onclick=toAtlas;
     function requestMouse(){
       if(mode!=='play'||!matchMedia('(pointer:fine)').matches||document.pointerLockElement===canvas)return;
@@ -78,7 +81,7 @@
     function sound(type){
       if(type==='hit')hitFlash=.38;
       if(muted||!audioContext||audioContext.state!=='running')return;
-      const notes={hook:[800,140,.18],slash:[650,110,.17],hit:[160,43,.32],warn:[260,520,.3],steam:[110,40,.46],hurt:[150,48,.37],win:[440,880,.55],lose:[170,40,.55],start:[330,630,.24]};
+      const notes={heal:[420,670,.24],hook:[800,140,.18],slash:[650,110,.17],hit:[160,43,.32],warn:[260,520,.3],steam:[110,40,.46],hurt:[150,48,.37],win:[440,880,.55],lose:[170,40,.55],start:[330,630,.24]};
       const [a,b,d]=notes[type]||[420,200,.14],c=audioContext,o=c.createOscillator(),g=c.createGain();
       o.type=['slash','hook','steam'].includes(type)?'sawtooth':'triangle';
       o.frequency.setValueAtTime(a,c.currentTime);o.frequency.exponentialRampToValueAtTime(b,c.currentTime+d);
@@ -87,7 +90,12 @@
     }
     $('audio').onclick=()=>{muted=!muted;$('audio').textContent=muted?'소리 끔':'소리 켬';$('audio').setAttribute('aria-pressed',String(!muted));if(!muted){unlockAudio();sound('start');}};
     function banner(msg,secs=2){$('alert').textContent=msg;messageTime=secs;}
+    function bandage(){
+      if(mode==='play' && flight.useBandage()){save();drawHUD();}
+    }
+    $('bandage').onclick=bandage;
     function drawHUD(){
+      $('bandageN').textContent=flight.bandages;
       $('hp').value=flight.hp;$('gas').value=flight.gas;$('hpN').textContent=Math.ceil(flight.hp);$('gasN').textContent=Math.ceil(flight.gas);
       const hours=Math.floor(clock/60)%24,minutes=Math.floor(clock)%60;
       $('time').textContent=String(hours).padStart(2,'0')+':'+String(minutes).padStart(2,'0');
@@ -97,16 +105,11 @@
       $('enemyName').textContent=near?target.name:'자유 탐사';$('objective').textContent=near?target.status:'조사병단';
       const health=near?clamp(target.hp/target.maxHp*100,0,100):0;
       $('bossBar').style.width=health+'%';$('bossBar').parentElement.setAttribute('aria-valuenow',Math.round(health));
-      const drop=field.drops.reduce((best,d)=>!best||d.point.distanceTo(flight.pos)<best.point.distanceTo(flight.pos)?d:best,null);
-      let targetPoint,label;
-      if(drop && drop.point.distanceTo(flight.pos)<155){targetPoint=drop.point;label=drop.name+' 척수액 · 접근하여 회수';}
-      else if(finale.active){targetPoint=finale.enemy.nape;label='동료 합류 · 에렌';}
-      else{const t=field.actors.find(a=>a.id===tracked&&!field.collected.has(a.id));targetPoint=t?.center;label=t?.name;}
-      if(targetPoint){
-        const dx=targetPoint.x-flight.pos.x,dz=targetPoint.z-flight.pos.z,angle=Math.atan2(dx,-dz);
-        const compass=['북','북동','동','남동','남','남서','서','북서'][(Math.round(angle/(Math.PI/4))+8)%8];
-        $('bearing').textContent=label+'  ·  '+compass+' '+Math.round(Math.hypot(dx,dz))+' m';
-      }else $('bearing').textContent='M · 원정 지도';
+      const targetGoal=atlas.objective(tracked) || (finale.active ? atlas.objective('eren') : null);
+      const nearbyDrop=field.drops.find(d=>d.point.distanceTo(flight.pos)<45 && d.id!==tracked);
+      let instruction=targetGoal?targetGoal.label+' · '+atlas.bearing(flight.pos,targetGoal.point):'M · 원정 지도';
+      if(nearbyDrop)instruction+='　|　주변 척수액 · '+atlas.bearing(flight.pos,nearbyDrop.point);
+      $('bearing').textContent=instruction;
       drawMap(flight,combat);
     }
     function setMode(next){
@@ -126,7 +129,7 @@
       $('menuRestart').textContent='거점으로 귀환';
       const content={
         victory:['땅울림 저지','<p>미카사, 아르민, 장과 함께 에렌을 저지했습니다. 원정 기록이 저장되었습니다.</p>'],
-        help:['입체기동 조작','<dl><div><dt>이동 · 공중 선회</dt><dd>WASD / 스틱</dd></div><div><dt>바라보기 · 조준</dt><dd>마우스 이동 / 터치 드래그</dd></div><div><dt>와이어 연결 · 해제</dt><dd>왼쪽 클릭 / E</dd></div><div><dt>와이어 교체 · 가속</dt><dd>Q / Space</dd></div><div><dt>쌍검 참격</dt><dd>F / 오른쪽 클릭</dd></div><div><dt>지도 · 거점 이동 · 야영</dt><dd>M / 원정 지도</dd></div><div><dt>일시정지</dt><dd>Esc / P</dd></div></dl><p>지도에서 거인의 흔적을 추적하세요. 아홉 거인을 쓰러뜨린 뒤 땅에 떨어진 척수액에 다가가면 자동으로 회수합니다. 원정 기록은 이 브라우저에 저장됩니다.</p>'],
+        help:['입체기동 조작','<dl><div><dt>이동 · 공중 선회</dt><dd>WASD / 스틱</dd></div><div><dt>바라보기 · 조준</dt><dd>마우스 이동 / 터치 드래그</dd></div><div><dt>와이어 연결 · 해제</dt><dd>왼쪽 클릭 / E</dd></div><div><dt>와이어 교체 · 가속</dt><dd>Q / Space</dd></div><div><dt>쌍검 참격</dt><dd>F / 오른쪽 클릭</dd></div><div><dt>붕대 · 체력 최대 35 회복</dt><dd>H / 붕대 버튼</dd></div><div><dt>지도 · 거점 이동 · 야영</dt><dd>M / 원정 지도</dd></div><div><dt>일시정지</dt><dd>Esc / P</dd></div></dl><p>지도에서 야영하면 체력과 가스를 모두 회복하고 붕대 3개를 보급합니다. 아홉 거인을 쓰러뜨린 뒤 땅에 떨어진 척수액에 다가가면 자동으로 회수합니다. 원정 기록은 이 브라우저에 저장됩니다.</p>'],
         credits:['제작 출처','<p>초대형 거인 모델은 Sidaivan의 <a href="https://sketchfab.com/3d-models/colossal-titan-e031a57fd4bf411f8e893361676b4544" target="_blank" rel="noopener noreferrer">Colossal Titan</a>입니다. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>에 따라 크기와 텍스처를 조정하고 전투 동작을 추가했습니다.</p><p id="pilotCredit"></p><p>시간시나 시가지 · Three.js 기반 실시간 렌더링</p>'],
         pause:['작전 일시정지','<p>현재 위치에서 작전을 이어갈 수 있습니다.</p>']
       }[kind];
@@ -144,7 +147,7 @@
     }
     function closeMenu(){setMode(returnMode);canvas.focus({preventScroll:true});if(mode==='play')requestMouse();}
     function finish(win,why){
-      unsafeSave=true;setMode('result');$('menuKicker').textContent='조사병단 · 구조';
+      unsafeSave=true;save();setMode('result');$('menuKicker').textContent='조사병단 · 구조';
       $('menuTitle').textContent='구조대가 도착했습니다';$('menuBody').textContent=(why||'작전 중 부상')+' · 회수한 척수액은 보관됩니다.';
       $('menuContinue').textContent='시간시나에서 재출격';$('menuRestart').hidden=$('menuGuide').hidden=true;sound('lose');
     }
@@ -161,6 +164,8 @@
           const [x,y,z]=saved.pos,b=world.bounds;if(x>=b.minX&&x<=b.maxX&&z>=b.minZ&&z<=b.maxZ&&y>=0&&y<130)flight.pos.set(x,y,z);
         }
         flight.yaw=Number.isFinite(saved.yaw)?saved.yaw:0;
+        if(Number.isFinite(saved.hp)&&saved.hp>0)flight.hp=Math.min(100,saved.hp);
+        if(Number.isInteger(saved.bandages))flight.bandages=clamp(saved.bandages,0,flight.maxBandages);
         finale.resume(!!saved.done);if(!saved.done&&field.collected.size===9)finale.begin(true);
       }
       started=true;unsafeSave=false;setFocus(false);setMode('play');cameraView(0,true);drawHUD();
@@ -311,6 +316,7 @@
       if(down&&!e.repeat && (e.code==='KeyM'||mode==='atlas'&&e.code==='Escape')){if(mode==='atlas')closeAtlas();else if(mode==='play')toAtlas();return;}
       if(down&&!e.repeat&&(e.code==='Escape'||e.code==='KeyP')){if(mode==='play')showMenu('pause');else if(mode==='pause')closeMenu();return;}
       if(mode!=='play')return;
+      if(down && e.code==='KeyH'){e.preventDefault();if(!e.repeat)bandage();return;}
       if(down && !e.repeat && e.code==='KeyR'){setFocus(!focusEnemy);return;}
       if(down && focusEnemy && e.code.startsWith('Arrow'))setFocus(false);
       if(['Space','ArrowLeft','ArrowRight','ArrowUp','ArrowDown','KeyE','KeyF'].includes(e.code))e.preventDefault();

@@ -8,7 +8,7 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     female:['여성형 거인',14,93,6.1,'spin'],beast:['짐승 거인',17,100,3.4,'rock'],
     jaw:['턱 거인',5.5,71,8.5,'leap'],cart:['차력 거인',5.5,85,7.3,'salvo'],
     warhammer:['전퇴의 거인',15,111,3.9,'spikes']};
-  const homes={attack:[10,210],colossal:[55,-156],armored:[193,-287],female:[-225,-548],beast:[-550,-302],jaw:[375,-845],cart:[540,-532],warhammer:[-180,-827],founding:[78,-641]};
+  const shifters=['attack','colossal','armored','female','beast','jaw','cart','warhammer','founding'];
   // Label, detection range, telegraph seconds, active seconds, recovery seconds, radius, damage.
   const moves={swipe:['손 뻗기',11,1,.48,2.3,7,13],leap:['도약',31,1,1,2.6,7,18],
     lunge:['돌진 주먹',22,.85,.62,2.1,6,19],pulse:['포효',37,1.5,2,3.6,38,22],
@@ -32,16 +32,17 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
   function spawn(kind,id,x,z,num){
     const [name,height,hp,speed,move]=defs[kind],origin=V(x,floor(x,z),z),nape=V();
     const a={kind,id,name,height,hp,maxHp:hp,speed,move,origin,center:origin.clone(),nape,front:V(0,0,1),alive:true,
-      isShifter:!!homes[kind],bodyRadius:height*(kind==='cart'?.24:.14),anchors:[],localNape:V(0,height*.86,-height*.09),
+      isShifter:shifters.includes(kind),bodyRadius:height*(kind==='cart'?.24:.14),anchors:[],localNape:V(0,height*.86,-height*.09),
       status:'배회',art:null,phase:num,num,yaw:num*2.4,clock:0,rest:1.8,stun:0,resist:0,deadTime:0,jump:0,sleep:false,
       action:null,alert:false,walkSpeed:0,patrolTime:0,way:origin.clone()};
     for(const [site,label] of [['nape','목덜미'],['leftShoulder','왼쪽 어깨'],['rightShoulder','오른쪽 어깨'],['leftKnee','왼쪽 무릎'],['rightKnee','오른쪽 무릎']])
       a.anchors.push({id:site,key:id+':'+site,kind:'titan',type:'titan',label:name+' · '+label,point:site==='nape'?nape:V(),actor:a});
     sites(a);actors.push(a);
   }
-  for(const [id,[x,z]] of Object.entries(homes)){const loc=world.locations?.[id];spawn(id,id,loc?.x??x,loc?.z??z,actors.length);}
+  for(const id of shifters){const {x,z}=world.locations[id];spawn(id,id,x,z,actors.length);}
   const ordinary=[[-54,158],[39,176],[110,217],[-106,243],[73,309],[-125,389],[182,405],[-45,432],[-410,-260],[-595,-338],
-    [545,-435],[574,-571],[270,-1111],[33,-1158],[-236,-1078],[207,-161],[-181,-302],[384,-556],[-363,-640],[72,-890],[-13,-747],[226,-747]];
+    [545,-435],[574,-571],[270,-1111],[33,-1158],[-236,-1078],[207,-161],[-181,-302],[384,-556],[-363,-640],[72,-890],[-13,-747],[226,-747],
+    [-60,589],[44,680],[-192,658],[-625,-785],[-784,-978],[-664,-1010],[-117,-1134],[96,-1254],[488,-1127],[677,-316],[536,-102],[454,-20]];
   ordinary.forEach(([x,z],i)=>{const k=i%4===2?'abnormal':'normal';spawn(k,k+'-'+i,x,z,20+i);});
   function sites(a){
     const h=a.height;a.front.set(Math.sin(a.yaw),0,Math.cos(a.yaw));right.set(a.front.z,0,-a.front.x);
@@ -251,7 +252,7 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
   function setActive(value){active=!!value;root.visible=active;if(!active){anchors.length=0;api.target=null;}}
   function resetProgress(ids=[]){
     for(const p of drops)root.remove(p.group);drops.length=0;collected.clear();
-    for(const id of ids)if(homes[id])collected.add(id);
+    for(const id of ids)if(shifters.includes(id))collected.add(id);
     for(const a of actors){revive(a);if(collected.has(a.id)){a.hp=0;a.alive=false;a.deadTime=1000;a.status='회수 완료';if(a.art)a.art.group.visible=false;}}
     anchors.length=0;api.target=null;
   }
