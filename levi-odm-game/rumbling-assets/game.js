@@ -14,7 +14,7 @@
     const scene=new T.Scene(), cam=new T.PerspectiveCamera(59,1,.17,2800);
     const world=buildDistrict(T,scene),hero=createLevi(T),art=createTitanArt(T);
     const cameraFocus=V(),centre=V(0,0,-62),preview=art.make('colossal',0);
-    preview.group.position.copy(centre);scene.add(hero.group,preview.group);
+    preview.group.position.copy(centre);scene.add(hero.group,preview.group);hero.group.scale.setScalar(1.60/1.85);
     const keys=new Set(), stick={x:0,z:0};
     let mode='brief', returnMode='brief', renderTime=0, last=0, modelReady=false, messageTime=0;
     let stickId=null, drag=null, lookUntil=0, muted=false, audioContext=null, uiClock=0;
@@ -22,7 +22,7 @@
     let focusEnemy=false;
     const cursor=new T.Vector2();
     const field=createEncounters(T,scene,world,art,onEvent),finale=createRumbling(T,scene,world,art,onEvent);
-    const combat={get target(){return finale.active&&flight.pos.distanceTo(finale.enemy.center)<170 ? finale.enemy:field.target;},
+    const combat={get target(){return finale.targetNear(flight.pos,flight.hook?.actor)||field.target;},
       get anchors(){return finale.active?field.anchors.concat(finale.anchors):field.anchors;},
       get hp(){return this.target?.hp??0;},
       canStrikeNape(p){return finale.canStrikeNape(p)||field.canStrikeNape(p);},
@@ -34,11 +34,12 @@
     let clock=8*60,saveTick=0,tracked='attack',started=false,unsafeSave=false;
     function readSave(){try{const value=JSON.parse(localStorage.getItem(saveKey));return value?.version===1?value:null;}catch{return null;}}
     const saved=readSave();
+    let cleared=!!saved?.done;
     function save(){
       if(!started)return;
       // A rescued pilot starts at the home base with fresh supplies on the next load.
       const pilot=unsafeSave?{}:{pos:flight.pos.toArray(),yaw:flight.yaw,hp:flight.hp,bandages:flight.bandages};
-      try{localStorage.setItem(saveKey,JSON.stringify({version:1,ids:[...field.collected],done:finale.completed,
+      try{localStorage.setItem(saveKey,JSON.stringify({version:1,ids:[...field.collected],done:cleared,
         clock,tracked,march:finale.checkpoint(),...pilot}));}catch{}
     }
     function track(id){tracked=id;save();}
@@ -49,20 +50,21 @@
         if(field.collected.has(tracked))tracked=field.actors.find(a=>a.isShifter&&!field.collected.has(a.id))?.id||'eren';
         save();
       }
-      if(e.type==='stopped'){sound('win');save();showMenu('victory');}
+      if(e.type==='stopped'){cleared=true;sound('win');save();showMenu('victory');}
     }
     function warp(point){flight.pos.set(point.x,point.y||.05,point.z);flight.vel.set(0,0,0);flight.hook=null;flight.boost=false;flight.grounded=false;setFocus(false);cameraView(0,true);}
     function daylight(){return T.MathUtils.clamp((Math.sin((clock/1440-.25)*Math.PI*2)+.13)/.35,0,1);}
     function toAtlas(){if(mode!=='play')return;setMode('atlas');atlas.setTracked(tracked);atlas.open();}
     function closeAtlas(){atlas.hide();setMode('play');canvas.focus({preventScroll:true});requestMouse();}
-    const atlas=createScoutAtlas(world,field,finale,flight,site=>{
+    function travel(site){
       const rally=finale.active&&site.id==='rally';
       // Form up just beyond the tents so the column is visible on arrival.
       warp(rally?{...site.travel,z:site.travel.z+41}:site.travel);
       const goal=rally?finale.formationFocus:finale.active?finale.enemy.nape:field.actors.find(a=>a.id===tracked&&a.alive)?.nape;
       if(goal){const dx=goal.x-flight.pos.x,dz=goal.z-flight.pos.z;flight.yaw=Math.atan2(-dx,-dz);flight.pitch=clamp(Math.atan2(goal.y-flight.pos.y,Math.max(1,Math.hypot(dx,dz))),-.3,.65);cameraView(0,true);}
       flight.gas=100;save();banner(site.name+' 도착',2);
-    },track,()=>{clock=daylight()>.45?21*60:8*60;flight.resupply();world.updateSky(daylight(),renderTime);save();drawHUD();
+    }
+    const atlas=createScoutAtlas(world,field,finale,flight,travel,track,()=>{clock=daylight()>.45?21*60:8*60;flight.resupply();world.updateSky(daylight(),renderTime);save();drawHUD();
       banner((daylight()>.45?'날이 밝았습니다':'해가 졌습니다 · 일반 거인 휴면')+' · 체력 100 · 붕대 3개',3);},closeAtlas);
     $('openAtlas').onclick=toAtlas;
     function requestMouse(){
@@ -129,11 +131,12 @@
       if(mode==='result')return;if(mode!=='pause')returnMode=mode;setMode('pause');
       $('menuKicker').textContent='조사병단 · 작전본부';$('menuRestart').hidden=returnMode!=='play';
       $('menuGuide').hidden=kind!=='pause';
+      $('menuRematch').hidden=!finale.completed||returnMode!=='play'||(kind!=='pause'&&kind!=='victory');
       $('menuRestart').textContent='거점으로 귀환';
       const content={
         victory:['땅울림 저지','<p>미카사, 아르민, 장과 함께 에렌을 저지했습니다. 원정 기록이 저장되었습니다.</p>'],
-        help:['입체기동 조작','<dl><div><dt>이동 · 공중 선회</dt><dd>WASD / 스틱</dd></div><div><dt>바라보기 · 조준</dt><dd>마우스 이동 / 터치 드래그</dd></div><div><dt>와이어 연결 · 해제</dt><dd>왼쪽 클릭 / E</dd></div><div><dt>와이어 교체 · 가속</dt><dd>Q / Space</dd></div><div><dt>쌍검 참격</dt><dd>F / 오른쪽 클릭</dd></div><div><dt>붕대 · 체력 최대 35 회복</dt><dd>H / 붕대 버튼</dd></div><div><dt>지도 · 거점 이동 · 야영</dt><dd>M / 원정 지도</dd></div><div><dt>일시정지</dt><dd>Esc / P</dd></div></dl><p>지도에서 야영하면 체력과 가스를 모두 회복하고 붕대 3개를 보급합니다. 아홉 거인을 쓰러뜨린 뒤 땅에 떨어진 척수액에 다가가면 자동으로 회수합니다. 원정 기록은 이 브라우저에 저장됩니다.</p>'],
-        credits:['제작 출처','<p>초대형 거인 모델은 Sidaivan의 <a href="https://sketchfab.com/3d-models/colossal-titan-e031a57fd4bf411f8e893361676b4544" target="_blank" rel="noopener noreferrer">Colossal Titan</a>입니다. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>에 따라 크기와 텍스처를 조정하고 전투 동작을 추가했습니다.</p><p id="pilotCredit"></p><p>시간시나 시가지 · Three.js 기반 실시간 렌더링</p>'],
+        help:['입체기동 조작','<dl><div><dt>이동 · 공중 선회</dt><dd>WASD / 스틱</dd></div><div><dt>바라보기 · 조준</dt><dd>마우스 이동 / 터치 드래그</dd></div><div><dt>와이어 연결 · 해제</dt><dd>왼쪽 클릭 / E</dd></div><div><dt>와이어 교체 · 가속</dt><dd>Q / Space</dd></div><div><dt>쌍검 참격</dt><dd>F / 오른쪽 클릭</dd></div><div><dt>붕대 · 체력 최대 35 회복</dt><dd>H / 붕대 버튼</dd></div><div><dt>지도 · 거점 이동 · 야영</dt><dd>M / 원정 지도</dd></div><div><dt>일시정지</dt><dd>Esc / P</dd></div></dl><p>지도에서 야영하면 체력과 가스를 모두 회복하고 붕대 3개를 보급합니다. 아홉 거인을 쓰러뜨린 뒤 땅에 떨어진 척수액에 다가가면 자동으로 회수합니다. 원정 기록은 이 브라우저에 저장됩니다.</p><p>최종전에서 에렌의 몸으로부터 빛줄기가 뻗으면 역대 거인이 나타납니다. 공격 예고를 피해 목덜미를 베거나, 동료들과 에렌에게 직접 접근하세요.</p>'],
+        credits:['제작 출처','<p>초대형 거인 모델은 Sidaivan의 <a href="https://sketchfab.com/3d-models/colossal-titan-e031a57fd4bf411f8e893361676b4544" target="_blank" rel="noopener noreferrer">Colossal Titan</a>입니다. <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>에 따라 크기와 텍스처를 조정하고 전투 동작을 추가했습니다.</p><p id="pilotCredit"></p><p>땅울림에 소환되는 역대 거인은 아래 전퇴·턱·갑옷 거인의 메시를 바탕으로 뼈색 경화 갑주, 엄니와 무기를 추가한 형상입니다.</p><p>시간시나 시가지 · Three.js 기반 실시간 렌더링</p>'],
         pause:['작전 일시정지','<p>현재 위치에서 작전을 이어갈 수 있습니다.</p>']
       }[kind];
       $('menuTitle').textContent=content[0];$('menuBody').innerHTML=content[1];$('menuContinue').innerHTML=(returnMode==='play'?'작전 계속':'돌아가기')+' <span>→</span>';$('menuContinue').focus();
@@ -141,7 +144,7 @@
         const p=$('pilotCredit'),link=document.createElement('a'),lic=document.createElement('a');
         link.href=hero.credit.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=hero.credit.title;
         lic.href=hero.credit.licenseUrl;lic.target='_blank';lic.rel='noopener noreferrer';lic.textContent=hero.credit.license;
-        p.append('리바이 모델 · '+hero.credit.author+' / ',link,' · ',lic,'. '+(hero.credit.changes||''));
+        p.append('리바이 모델 · '+hero.credit.author+' / ',link,' · ',lic,'. 게임에 맞게 크기와 재질, 움직임을 조정했습니다.');
       }
       if(kind==='credits'){for(const c of art.credits||[]){const p=document.createElement('p'),a=document.createElement('a'),l=document.createElement('a');a.href=c.url;a.textContent=c.title;a.target='_blank';a.rel='noopener noreferrer';l.href=c.licenseUrl;l.textContent=c.license;l.target='_blank';l.rel='noopener noreferrer';p.append(c.author+' · ',a,' · ',l,'. '+(c.changes||''));$('menuBody').append(p);}}
       if(kind==='help'){
@@ -152,7 +155,7 @@
     function finish(win,why){
       unsafeSave=true;save();setMode('result');$('menuKicker').textContent='조사병단 · 구조';
       $('menuTitle').textContent='구조대가 도착했습니다';$('menuBody').textContent=(why||'작전 중 부상')+' · 회수한 척수액은 보관됩니다.';
-      $('menuContinue').textContent='시간시나에서 재출격';$('menuRestart').hidden=$('menuGuide').hidden=true;sound('lose');
+      $('menuContinue').textContent='시간시나에서 재출격';$('menuRestart').hidden=$('menuGuide').hidden=$('menuRematch').hidden=true;sound('lose');
     }
     function respawn(){
       flight.reset();unsafeSave=false;atlas.hide();setFocus(false);setMode('play');cameraView(0,true);requestMouse();save();drawHUD();
@@ -169,13 +172,19 @@
         flight.yaw=Number.isFinite(saved.yaw)?saved.yaw:0;
         if(Number.isFinite(saved.hp)&&saved.hp>0)flight.hp=Math.min(100,saved.hp);
         if(Number.isInteger(saved.bandages))flight.bandages=clamp(saved.bandages,0,flight.maxBandages);
-        finale.resume(!!saved.done);if(!saved.done&&field.collected.size===9)finale.begin(true,saved.march);
+        const battleInProgress=field.collected.size===9&&(!cleared||Number.isFinite(saved.march?.distance));
+        finale.resume(cleared&&!battleInProgress);if(battleInProgress)finale.begin(true,saved.march);
       }
       started=true;unsafeSave=false;setFocus(false);setMode('play');cameraView(0,true);drawHUD();
       banner('M · 원정 지도에서 거점을 선택하거나 성문 밖으로 출발하세요.',5);sound('start');canvas.focus({preventScroll:true});requestMouse();
     }
     $('start').onclick=start;$('pause').onclick=()=>showMenu('pause');$('info').onclick=()=>showMenu('help');$('credits').onclick=()=>showMenu('credits');
     $('menuContinue').onclick=()=>mode==='result'?respawn():closeMenu();$('menuRestart').onclick=respawn;$('menuGuide').onclick=()=>showMenu('help');
+    $('menuRematch').onclick=()=>{
+      if(!finale.completed||returnMode!=='play')return;
+      finale.resume(false);finale.begin(true);tracked='eren';
+      closeMenu();flight.resupply();travel(world.namedSites.find(site=>site.id==='rally'));drawHUD();
+    };
     const drawEffects=createMissionEffects(T,scene,hero.group,centre,combat);
     function setFocus(enabled){
       focusEnemy=enabled;$('focusBoss').setAttribute('aria-pressed',String(enabled));

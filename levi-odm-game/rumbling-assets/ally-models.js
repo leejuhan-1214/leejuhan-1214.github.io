@@ -1,7 +1,6 @@
 /* Survey Corps expedition rigs. The height-one bind pose uses +Z forward. */
 window.ODMAllyModels = (() => {
   const presets = {
-    levi: {height:1.60, shoulder:1.11, waist:1.08, chin:1.045, nose:1.04, iris:0x757e84, hair:0x514b50, coat:0x876346},
     mikasa: {height:1.71, shoulder:1, waist:1, chin:1, nose:1, iris:0x5e6169, hair:0x261f24, coat:0x946440},
     armin: {height:1.68, shoulder:1.04, waist:1.09, chin:.95, nose:.98, iris:0x56808c, hair:0xd6ac61, coat:0xaa7950},
     jean: {height:1.80, shoulder:1.15, waist:1.14, chin:1.10, nose:1.13, iris:0x817357, hair:0x80664f, coat:0x896448}
@@ -64,10 +63,8 @@ window.ODMAllyModels = (() => {
     for(let k=0;k<src.length;k+=3){
       const x=src[k]/22000,y=src[k+1]/22000,z=src[k+2]/22000;
       const pos=shaped(x,y,z,presets[key]);
-      if(key==='levi'&&part.startsWith('brow'))pos[1]-=.0033*(1-Math.min(1,Math.abs(x)/.034));
       vertices.set(pos,k);
-      const cloak=key==='levi'&&part==='cape_0';
-      const [a,b,w]=cloak?[1,15,smooth((.847-y)/.17)]:weights(part,x,y),i=k/3*4;
+      const [a,b,w]=weights(part,x,y),i=k/3*4;
       indices[i]=a;indices[i+1]=b;skin[i]=1-w;skin[i+1]=w;
     }
     const g=new T.BufferGeometry();
@@ -80,7 +77,6 @@ window.ODMAllyModels = (() => {
     const cacheKey=key+'/'+part;if(materialCache.has(cacheKey))return materialCache.get(cacheKey);
     const p=presets[key]; let hue=baseColors[part],mapName='';
     if(part==='jacket'||part==='back'||part==='coatSleeves')hue=p.coat;
-    if(part==='leviCravat')hue=0xeee7d9;
     if(part.startsWith('iris'))hue=p.iris;
     if(part.startsWith('brow'))hue=key==='armin'?0x9d794b:key==='jean'?0x594537:0x34292c;
     if(part.startsWith('lid'))hue=0x473a36;
@@ -115,13 +111,9 @@ window.ODMAllyModels = (() => {
       }else body.add(b);
       rig.push(b);
     }
-    if(key==='levi'){
-      const cloak=new T.Bone();cloak.name='cloak';cloak.position.set(0,.157,-.058);
-      rig[1].add(cloak);rig.push(cloak);
-    }
     body.updateMatrixWorld(true);const skeleton=new T.Skeleton(rig);
     const list=parts.concat(key==='mikasa'?['mikasaHair','shirt','back','scarf','jacket','harness','cheekScar']:
-      ['hair_'+key,key==='levi'?'leviCravat':key+'Fringe','uniform_MA','char_chest','coatSleeves','cape_0']);
+      ['hair_'+key,key+'Fringe','uniform_MA','char_chest','coatSleeves','cape_0']);
     for(const part of list){
       const mesh=new T.SkinnedMesh(geometry(T,part,key),material(T,part,key));mesh.name=part;
       body.add(mesh);mesh.bind(skeleton);mesh.castShadow=true;mesh.receiveShadow=true;mesh.frustumCulled=false;
@@ -136,7 +128,7 @@ window.ODMAllyModels = (() => {
     }
     body.scale.setScalar(p.height);
     const offset=key==='armin'?.7:key==='jean'?2.1:0;
-    let phase=offset,flight=0;
+    let phase=offset;
     function animate(dt,t,m={}){
       const pace=clamp((m.speed||0)/5,0,1),air=!!(m.airborne||m.hooked),cut=clamp(m.attack||0,0,1);
       phase+=dt*(2.6+pace*6);const stride=Math.sin(phase),breath=Math.sin(t*2+offset);
@@ -153,23 +145,12 @@ window.ODMAllyModels = (() => {
         rig[leg+1].rotation.x=.035+Math.max(0,-s)*.78+(air?(lead?.79:.52):0);
         rig[leg+2].rotation.x=air?.2:-.2*Math.max(0,-s);
       }
-      if(key==='levi'){
-        flight+=(Number(air)-flight)*(1-Math.exp(-11*dt));
-        const thrust=flight*Number(!!m.boost), hook=flight*Number(!!m.hooked);
-        body.rotation.x=.095*pace*(1-flight)+flight*.32+thrust*.32;
-        rig[2].rotation.x=-body.rotation.x*.7-.025;
-        rig[1].rotation.y+=.35*cut;
-        rig[3].rotation.x-=.36*hook;
-        rig[6].rotation.x-=.27*thrust;
-        rig[8].rotation.y-=.22*flight+.22*cut;
-        rig[15].rotation.set(.08+.10*pace+flight*.44+thrust*.33+.035*Math.sin(t*9)*(pace+flight),0,.035*Math.sin(t*6)*flight);
-      }
     }
     animate(0,0);return {group,height:p.height,animate};
   }
   const credits=[
     {title:'미카사 · Mikasa – Anime-',author:'juanmanyazpr',url:'https://sketchfab.com/3d-models/mikasa-anime-42cb2f542200479481e2817a09d09d37',
-      license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',changes:'공개 원본의 미카사 전신과 군복을 분리하고 색상, 얼굴의 세부 표현과 전투 골격을 적용했습니다. 리바이·아르민·장의 얼굴형과 체형에도 이 메시를 맞췄습니다.'},
+      license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',changes:'공개 원본의 미카사 전신과 군복을 분리하고 색상, 얼굴의 세부 표현과 전투 골격을 적용했습니다. 아르민·장의 얼굴형과 체형에도 이 메시를 맞췄습니다.'},
     {title:'아르민·장 헤어, 조사병단 장비와 망토',author:'Attack on Titan Tribute Game 2 Team',url:'https://github.com/AoTTG-2/Aottg2-Unity4/tree/main/AssetBundle/Assets/MainAssets/Characters/Human',
       license:'MIT',licenseUrl:'https://github.com/AoTTG-2/Aottg2-Unity4/blob/main/LICENSE',changes:'아르민과 장의 캐릭터별 머리·남성 군복·망토와 쌍검·입체기동장치를 전신 비율에 맞춰 조정했습니다. 머리카락을 덧조형하고 손잡이는 손목 골격에 연결했습니다.'}
   ];

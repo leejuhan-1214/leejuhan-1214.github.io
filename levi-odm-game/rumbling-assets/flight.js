@@ -223,6 +223,7 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
     s.yaw -= (Number(input.turn)||0)*1.85*dt;
     const cutAge = s.elapsed-cutStart;
     s.attack = cutAge < cutDuration ? clamp(cutAge/cutDuration,.001,1) : 0;
+    if (s.hook?.actor && !s.hook.actor.alive) s.hook = null;
     if (s.hook) {
       anchorVelocity.copy(s.hook.point).sub(s.hook.previousPoint).multiplyScalar(1/dt).clampLength(0,28);
       s.hook.previousPoint.copy(s.hook.point);

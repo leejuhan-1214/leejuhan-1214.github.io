@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#151a17">
 <title>자유의 날개 · 벽외 원정</title>
-<link rel="stylesheet" href="rumbling-assets/game.css?v=expedition-3"><link rel="stylesheet" href="rumbling-assets/expedition.css?v=expedition-3">
+<link rel="stylesheet" href="rumbling-assets/game.css?v=expedition-4"><link rel="stylesheet" href="rumbling-assets/expedition.css?v=expedition-4">
 </head>
 <body>
 <main id="game" data-mode="brief">
@@ -33,7 +33,7 @@
     <div class="touch"><div id="stick" aria-label="이동 조이스틱"><i></i></div><div class="actions"><button id="touchSwap">교체</button><button id="touchWire">와이어</button><button id="touchBoost">가속</button><button id="touchCut">참격</button></div></div>
   </div>
   <section id="menu" class="overlay" hidden><div class="card" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
-    <small id="menuKicker">조사병단</small><h2 id="menuTitle"></h2><div id="menuBody"></div><button class="cta" id="menuContinue">계속 <span>→</span></button><button id="menuRestart" class="secondary" hidden>처음부터 다시</button><button id="menuGuide" class="secondary" hidden>조작 보기</button>
+    <small id="menuKicker">조사병단</small><h2 id="menuTitle"></h2><div id="menuBody"></div><button class="cta" id="menuContinue">계속 <span>→</span></button><button id="menuRematch" class="secondary" hidden>에렌 최종전 재도전</button><button id="menuRestart" class="secondary" hidden>처음부터 다시</button><button id="menuGuide" class="secondary" hidden>조작 보기</button>
   </div></section>
   <section id="atlas" class="overlay" hidden><div class="fieldMap" role="dialog" aria-modal="true" aria-label="원정 지도">
     <div class="mapTop"><div><small>조사병단</small><h2>원정 지도</h2></div><button id="atlasClose">정찰 복귀 ×</button></div>
@@ -42,25 +42,28 @@
     <h3>거점 이동</h3><div id="campList"></div><button id="rest">야영 · 체력 회복 및 붕대 보급</button><p>다음 낮이나 밤까지 쉬며 체력과 가스를 가득 채웁니다.</p></div></div>
   </div></section><div id="fault" role="alert" hidden></div>
 </main>
-<script src="rumbling-assets/three.min.js?v=expedition-3"></script>
-<script src="rumbling-assets/GLTFLoader.js?v=expedition-3"></script>
-<script src="rumbling-assets/frontier.js?v=expedition-3"></script><script src="rumbling-assets/world.js?v=expedition-3"></script>
-<script src="rumbling-assets/levi.js?v=expedition-3"></script>
-<script src="rumbling-assets/titan-data.js?v=expedition-3"></script>
-<script src="rumbling-assets/titan-model.js?v=expedition-3"></script>
-<script src="rumbling-assets/powers-data.js?v=expedition-3"></script>
-<script src="rumbling-assets/field-data.js?v=expedition-3"></script>
-<script src="rumbling-assets/field-models.js?v=expedition-3"></script>
-<script src="rumbling-assets/shifter-data.js?v=expedition-3"></script>
-<script src="rumbling-assets/shifter-models.js?v=expedition-3"></script>
-<script src="rumbling-assets/ally-data.js?v=expedition-3"></script>
-<script src="rumbling-assets/ally-models.js?v=expedition-3"></script>
-<script src="rumbling-assets/cart-data.js?v=expedition-3"></script>
-<script src="rumbling-assets/cart-model.js?v=expedition-3"></script>
-<script src="rumbling-assets/titan-art.js?v=expedition-3"></script>
-<script src="rumbling-assets/encounters.js?v=expedition-3"></script><script src="rumbling-assets/rumbling.js?v=expedition-3"></script><script src="rumbling-assets/atlas.js?v=expedition-3"></script>
-<script src="rumbling-assets/flight.js?v=expedition-3"></script>
-<script src="rumbling-assets/targeting.js?v=expedition-3"></script>
-<script src="rumbling-assets/effects.js?v=expedition-3"></script>
-<script src="rumbling-assets/game.js?v=expedition-3"></script>
+<script src="rumbling-assets/three.min.js?v=expedition-4"></script>
+<script src="rumbling-assets/GLTFLoader.js?v=expedition-4"></script>
+<script src="rumbling-assets/frontier.js?v=expedition-4"></script><script src="rumbling-assets/world.js?v=expedition-4"></script>
+<script src="rumbling-assets/pilot-data.js?v=expedition-4"></script>
+<script src="rumbling-assets/levi.js?v=expedition-4"></script>
+<script src="rumbling-assets/titan-data.js?v=expedition-4"></script>
+<script src="rumbling-assets/titan-model.js?v=expedition-4"></script>
+<script src="rumbling-assets/powers-data.js?v=expedition-4"></script>
+<script src="rumbling-assets/field-data.js?v=expedition-4"></script>
+<script src="rumbling-assets/field-models.js?v=expedition-4"></script>
+<script src="rumbling-assets/shifter-data.js?v=expedition-4"></script>
+<script src="rumbling-assets/shifter-models.js?v=expedition-4"></script>
+<script src="rumbling-assets/ally-data.js?v=expedition-4"></script>
+<script src="rumbling-assets/ally-models.js?v=expedition-4"></script>
+<script src="rumbling-assets/cart-data.js?v=expedition-4"></script>
+<script src="rumbling-assets/cart-model.js?v=expedition-4"></script>
+<script src="rumbling-assets/titan-art.js?v=expedition-4"></script>
+<script src="rumbling-assets/past-models.js?v=expedition-4"></script>
+<script src="rumbling-assets/past-titans.js?v=expedition-4"></script>
+<script src="rumbling-assets/encounters.js?v=expedition-4"></script><script src="rumbling-assets/rumbling.js?v=expedition-4"></script><script src="rumbling-assets/atlas.js?v=expedition-4"></script>
+<script src="rumbling-assets/flight.js?v=expedition-4"></script>
+<script src="rumbling-assets/targeting.js?v=expedition-4"></script>
+<script src="rumbling-assets/effects.js?v=expedition-4"></script>
+<script src="rumbling-assets/game.js?v=expedition-4"></script>
 </body></html>

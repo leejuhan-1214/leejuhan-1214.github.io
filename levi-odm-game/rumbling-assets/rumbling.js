@@ -7,8 +7,10 @@ function createRumbling(T,scene,world,art,onEvent){
   const center=V(),front=V(0,0,-1),nape=V(),anchors=[],friends=['mikasa','armin','jean'];
   const enemy={id:'eren',kind:'eren',name:'에렌 예거 · 종미의 거인',alive:false,center,front,nape,anchors,
     maxHp:135,hp:135,height:65,bodyRadius:8,status:'진군',isFinal:true};
+  const past=createPastTitans(T,group,world,art,onEvent);
   const formationFocus=V();
-  const api={enemy,anchors,active:false,completed:false,begin,resume,checkpoint,update,strike,canStrikeNape,company,formationFocus};
+  const api={enemy,summons:past.actors,get anchors(){return past.anchors.length?anchors.concat(past.anchors):anchors;},
+    active:false,completed:false,begin,resume,checkpoint,update,strike,canStrikeNape,targetNear,company,formationFocus};
   // The front circumnavigates the exterior of Wall Maria. The smooth last segment
   // joins the approach to the rally point, so a prolonged battle never hits a stop.
   const routeRadius=722,routeCenterZ=-332,startAngle=Math.asin(dest.x/routeRadius);
@@ -31,7 +33,7 @@ function createRumbling(T,scene,world,art,onEvent){
     position.x+=direction.z*lateral;position.z-=direction.x*lateral;
   }
   function checkpoint(){
-    return api.active?{distance:distanceAlong,hp:enemy.hp}:undefined;
+    return api.active?{distance:distanceAlong,hp:enemy.hp,past:past.checkpoint()}:undefined;
   }
   const shock=new T.Mesh(new T.RingGeometry(.95,1,72),new T.MeshBasicMaterial({color:0xffa270,transparent:true,opacity:.6,side:T.DoubleSide,depthWrite:false}));
   shock.rotation.x=-Math.PI/2;shock.visible=false;group.add(shock);
@@ -60,14 +62,17 @@ function createRumbling(T,scene,world,art,onEvent){
     }
   }
   function resume(completed=false){
+    past.stop();
     api.completed=completed;api.active=enemy.alive=false;group.visible=false;shock.visible=false;
   }
   function begin(silent=false,saved){
     if(api.active||api.completed)return;
     build();api.active=enemy.alive=group.visible=dust.visible=true;opening=strikeDelay=volley=warn=0;pulse=-1;
     enemy.hp=Number.isFinite(saved?.hp)?T.MathUtils.clamp(saved.hp,1,enemy.maxHp):enemy.maxHp;
+    leader.group.rotation.z=0;enemy.status='진군';
     distanceAlong=Number.isFinite(saved?.distance)?wrap(saved.distance):0;
     placeLeader();sockets();placeMarch(0);
+    past.reset(saved?.past);
     company.forEach((u,i)=>u.group.position.copy(nape).add(V((i-1)*4,1,0)));
     if(!silent)onEvent({type:'rumbling',text:'에렌의 땅울림이 시작됐다. 미카사·아르민·장과 남부 전선으로 집결하라.'});
   }
@@ -127,16 +132,31 @@ function createRumbling(T,scene,world,art,onEvent){
     formationFocus.multiplyScalar(1/march.length).lerp(center,.60);formationFocus.y=22;
     dust.instanceMatrix.needsUpdate=true;
   }
-  function canStrikeNape(pos){return api.active&&enemy.alive&&pos.distanceToSquared(nape)<8.5**2;}
+  function targetNear(pos,hooked){
+    if(!api.active)return null;
+    if(hooked?.alive && (hooked===enemy||past.actors.includes(hooked)))return hooked;
+    let target=pos.distanceToSquared(center)<170**2?enemy:null;
+    let distance=Math.min(70**2,pos.distanceToSquared(nape));
+    for(const titan of past.actors){
+      if(!titan.alive)continue;
+      const gap=pos.distanceToSquared(titan.nape);
+      if(gap<distance){target=titan;distance=gap;}
+    }
+    return target;
+  }
+  function canStrikeNape(pos){return api.active&&(pos.distanceToSquared(nape)<8.5**2||past.canStrikeNape(pos));}
   function strike(pos,vel,direction){
     const miss={zone:'miss',damage:0,dead:false};
-    if(!api.active||strikeDelay>0)return miss;
-    const weak=canStrikeNape(pos);
+    if(!api.active)return miss;
+    const weak=pos.distanceToSquared(nape)<8.5**2;
+    if(!weak){const hit=past.strike(pos,vel,direction);if(hit)return hit;}
+    if(strikeDelay>0)return miss;
     if(!weak && anchors.slice(1).every(a=>a.point.distanceToSquared(pos)>6**2))return miss;
     const damage=Math.min(enemy.hp,weak?17+Math.min(25,vel.length()*.52)+(opening>0?8:0):4);
     enemy.hp=Math.max(weak?0:1,enemy.hp-damage);strikeDelay=.36;
     if(enemy.hp===0){
       api.active=enemy.alive=false;api.completed=true;shock.visible=false;dust.visible=false;
+      past.stop();
       onEvent({type:'stopped',text:'에렌의 진격이 멈췄다. 동료들과 함께 땅울림을 저지했다.'});
     }
     return {zone:weak?'nape':'limb',damage,dead:false,killed:!enemy.alive};
@@ -147,6 +167,7 @@ function createRumbling(T,scene,world,art,onEvent){
     const speed=opening>0?2.5:6.25;
     distanceAlong=wrap(distanceAlong+dt*speed);
     placeLeader();leader.animate(dt,time,{speed,stagger:opening>0});sockets();placeMarch(dt);
+    past.update(dt,time,f,enemy);
     const distance=f.pos.distanceTo(center), near=distance<150;
     company.forEach((u,i)=>{
       const engage=near&&volley>4+i*.45;
