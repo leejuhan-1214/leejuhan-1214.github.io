@@ -12,16 +12,16 @@ function buildDistrict(THREE, scene) {
   }
   function pick(array) { return array[Math.floor(random() * array.length)]; }
 
-  scene.fog = new THREE.FogExp2(0xd0aa92, 0.0042);
+  scene.fog = new THREE.FogExp2(0xc8bcb0, 0.00135);
   scene.background = new THREE.Color(0xe6b99c);
-  const sky = new THREE.Mesh(new THREE.SphereGeometry(510, 36, 22), new THREE.ShaderMaterial({
-    side: THREE.BackSide, depthWrite: false, fog: false,
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(2350, 36, 22), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false, uniforms: {sunAmount:{value:1}},
     vertexShader: [
       "varying vec3 vDirection;",
       "void main(){vDirection=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}"
     ].join("\n"),
     fragmentShader: [
-      "varying vec3 vDirection;",
+      "varying vec3 vDirection; uniform float sunAmount;",
       "float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7)))*43758.5453); }",
       "float noise(vec2 p){vec2 i=floor(p),f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(hash(i),hash(i+vec2(1.,0.)),f.x),mix(hash(i+vec2(0.,1.)),hash(i+1.),f.x),f.y);}",
       "float cloud(vec2 p){return .56*noise(p)+.27*noise(p*2.1)+.12*noise(p*4.3)+.05*noise(p*8.4);}",
@@ -31,10 +31,10 @@ function buildDistrict(THREE, scene) {
       "c+=vec3(.21,.13,.055)*pow(sd,12.);",
       "if(h>.015){vec2 cloudUV=d.xz/(h+.12)*vec2(1.25,3.3)+vec2(3.1,.7); float n=cloud(cloudUV);",
       "float mask=smoothstep(.54,.66,n)*smoothstep(.02,.16,h); c=mix(c,mix(vec3(.62,.58,.61),vec3(.98,.83,.68),smoothstep(.50,.72,n)),mask*.79);}",
-      "c=mix(c,vec3(1.,.94,.78),smoothstep(.9991,.9995,sd)); gl_FragColor=vec4(c,1.);}"
+      "c=mix(c,vec3(1.,.94,.78),smoothstep(.9991,.9995,sd)); vec3 moonDir=normalize(vec3(.55,.44,-1.)); float moon=dot(d,moonDir); vec3 night=mix(vec3(.14,.19,.27),vec3(.015,.032,.085),smoothstep(0.,.8,h)); float stars=step(.9983,hash(floor(d.xz/(h+.33)*470.)))*smoothstep(.09,.48,h); night+=vec3(.64,.70,.88)*(stars+smoothstep(.99955,.99965,moon)); gl_FragColor=vec4(mix(night,c,sunAmount),1.);}"
     ].join("\n")
   }));
-  sky.frustumCulled = false;
+  sky.position.z=-380; sky.frustumCulled = false;
   sky.renderOrder = -100;
   district.add(sky);
   const ambient = new THREE.HemisphereLight(0xffe6c8, 0x786b78, 0.95);
@@ -157,7 +157,7 @@ function buildDistrict(THREE, scene) {
     }
   }
 
-  box(0,-.66,0,400,1.2,350,0x948677);
+  box(0,-.66,0,210,1.2,215,0x948677);
   const road=0xb1a292, curb=0xcabb9f;
   box(0,-.055,-9,16,.13,195,road);
   for(const s of [-1,1]){
@@ -198,54 +198,6 @@ function buildDistrict(THREE, scene) {
   }
   for (let y of [1.1,10.7,19.2]) box(0,y,52,10.7,.38,13.9,0xa69884);
 
-  // The north wall rises behind the titan. The gatehouse includes a vaulted opening.
-  const gateZ=-103, wallH=32;
-  function masonry(x,y,z,w,h,d,mortar) {
-    box(x,y,z,w,h,d,mortar);
-    for(let row=0;row<Math.floor(h/3);row++){
-      const count=Math.ceil(w/6);
-      for(let col=0;col<count;col++){
-        const x0=Math.max(-w/2,-w/2+(col-(row%2)*.43)*w/count);
-        const x1=Math.min(w/2,-w/2+(col+1-(row%2)*.43)*w/count);
-        if(x1-x0>.2) box(x+(x0+x1)/2,y-h/2+(row+.5)*3,z+d/2+.037,x1-x0-.13,2.86,.12,pick([0xc7bdac,0xb7af9e,0xc0b6a4,0xbeb3a1,0xb9ad9b]));
-      }
-    }
-  }
-  for(const s of [-1,1]){
-    masonry(s*66,wallH/2,gateZ,108,wallH,8.5,0xaa9f8d);
-    box(s*66,wallH,gateZ,109,.77,9.25,0xcfc3ae);
-    for(let x=14;x<=119;x+=5.3) box(x*s,wallH+1.2,gateZ+3.28,2.7,2.1,1.6,0xbeb29f);
-    for(const x of [14,44,74,104]) {
-      const towerH = x===14 ? 36 : 33;
-      masonry(s*x,towerH/2,gateZ+.7,6.8,towerH,10.5,0xa49988);
-      box(s*x,towerH,gateZ+.7,7.35,1.0,11.0,0xd4c9b4);
-      box(s*x,towerH-3.2,gateZ+6.04,.6,2.35,.10,0x716b60);
-      for(const off of [-2.7,0,2.7]) box(s*x+off,towerH+1.3,gateZ+5.3,1.6,1.95,1.55,0xc5baa7);
-    }
-    box(s*103,15,-5,6,30,194,0xb7ae9c);
-    box(s*103,30.1,-5,6.6,1.05,194,0xc8beab);
-    for(let z=-93;z<89;z+=16){
-      box(s*100,15,z,3.3,31,4.3,0xa59c8c);
-      box(s*100,31,z,4.1,.75,4.7,0xc6bca8);
-      box(s*102,31.6,z+6,2.6,2.3,3.2,0xbdb09c);
-    }
-  }
-  masonry(0,25.5,gateZ,24,13,8.5,0xb0a694);
-  box(0,8.1,gateZ-3,23.8,16.2,.8,0x514942);
-  for(let i=0;i<=22;i++) box(-11+i,8.1,gateZ-2.5,.15,16.2,.3,0x706155);
-  for(let i=0;i<13;i++) {
-    const a=(i+.5)*Math.PI/13;
-    box(8.9*Math.cos(a),10.3+8.9*Math.sin(a),gateZ+4.36,2.29,2.3,.56,0xd1c3ac,0,0,a-Math.PI/2);
-  }
-  for(const s of [-1,1]) box(s*8.9,5.15,gateZ+4.38,2.28,10.3,.55,0xc7b9a2);
-  box(0,wallH,gateZ,24.2,.77,9.25,0xcfc3ae);
-  for(let x=-10;x<=10;x+=5) box(x,wallH+1.15,gateZ+3.28,2.7,2.1,1.6,0xbeb29f);
-
-  for(let i=0;i<27;i++) {
-    const x=-285+i*23+(random()-.5)*13, h=29+random()*55;
-    put(cone,x,h*.36,-170-random()*90,25+random()*25,h,30+random()*29,
-      pick([0x929394,0x8b9290,0x9a9996,0x8d908d]),0,random()*Math.PI);
-  }
   // Street lanterns, market crates and planted trees give the town scale.
   for(const s of [-1,1]){
     for(let z=-87;z<87;z+=18){
@@ -297,5 +249,5 @@ function buildDistrict(THREE, scene) {
     shadowBlocks.setMatrixAt(i,transform.matrix);
   });
   shadowBlocks.frustumCulled=false;shadowBlocks.castShadow=true;district.add(shadowBlocks);
-  return { blocks, anchors, groundY:0, bounds };
+  return buildFrontier(THREE,scene,{blocks,anchors,groundY:0},{sky,ambient,key,rim});
 }

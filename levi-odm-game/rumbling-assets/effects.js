@@ -102,7 +102,7 @@ function createMissionEffects(T,scene,hero,centre,boss){
     if(smokeTick<=0){
       smokeTick=.14;const side=Math.random()>.5?1:-1,shoulder=shoulders[side>0?0:1];
       if(shoulder)inlet.copy(shoulder.point);else inlet.set(centre.x+side*6,47,centre.z);
-      flow.set(side*1.4,3.5+Math.random()*2,.5);puff(inlet,flow,3.3,2.15);
+      flow.set(side*1.4,3.5+Math.random()*2,.5);if(boss?.target?.kind==='colossal'){inlet.copy(boss.target.nape);puff(inlet,flow,3.3,2.15);}
       if(playing && f.boost){
         flow.copy(f.vel).multiplyScalar(-.22);
         for(const s of [-1,1]){
@@ -133,7 +133,7 @@ function createMissionEffects(T,scene,hero,centre,boss){
     spark.visible=playing && !!f.hook;if(spark.visible){spark.position.copy(f.hook.point);spark.rotation.y=phase*5;}
   }
   return function update(dt,f,playing){
-    phase+=dt;shadows(f);streaks(f,playing);hitFlash(dt,f);vapor(dt,f,playing);cables(f,playing);
+    phase+=dt;shadows(f);bodyShadow.visible=false;footShadows.forEach(m=>m.visible=false);streaks(f,playing);hitFlash(dt,f);vapor(dt,f,playing);cables(f,playing);
     arc.visible=playing && f.attack>0;arc.rotation.set(1.08,0,f.attack*4-.4);
   };
 }

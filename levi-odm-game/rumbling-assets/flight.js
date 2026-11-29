@@ -3,8 +3,6 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
   const vec = () => new THREE.Vector3();
   const pos = vec(), vel = vec(), previous = vec(), heading = vec(), toward = vec();
   const anchorVelocity = vec(), normal = vec(), view = vec(), blade = vec(), right = vec();
-  const center = boss?.center || new THREE.Vector3(0, 0, -62);
-  const front = boss?.front || new THREE.Vector3(0, 0, 1);
   const clamp = THREE.MathUtils.clamp;
   const message = (text, seconds = 1.35) => callbacks.onMessage?.(text, seconds);
   const sound = name => callbacks.onSound?.(name);
@@ -41,7 +39,7 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
     if (s.gas < 2.5) { message('가스 부족 · 지면이나 지붕에서 충전'); return false; }
     const type = target.type || target.kind || 'roof';
     const point = type === 'titan' ? p : new THREE.Vector3(p.x, p.y, p.z);
-    s.hook = {type, id: target.id, label: target.label, point, previousPoint: vec().copy(point),
+    s.hook = {type, actor:target.actor, id: target.id, label: target.label, point, previousPoint: vec().copy(point),
       length: distance, tension: 0};
     if (s.grounded) { vel.y = Math.max(vel.y, 11); s.grounded = false; }
     s.gas -= 2.5;
@@ -71,7 +69,7 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
     if (!contact || contact.zone === 'miss' || !(contact.damage > 0)) return;
     hitThisCut = true; s.hits++; sound('hit');
     message((contact.zone === 'nape' ? '목덜미 명중' : '부위 타격') + '  −' + Math.round(contact.damage), 1);
-    if (contact.dead) finish(true, '초대형 거인의 목덜미를 제압했습니다.');
+    if (contact.killed) s.hook=null;
   }
   function cut() {
     if (ended || s.elapsed-cutStart < cutDuration+.09) return;
@@ -105,7 +103,7 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
   }
   function resolveCity() {
     let floor = world.groundY;
-    for (const block of world.blocks) {
+    for (const block of world.blocksAt(pos.x,pos.z)) {
       if (Math.abs(pos.x-block.x) > block.halfX+.28 || Math.abs(pos.z-block.z) > block.halfZ+.28) continue;
       const rise = block.roofRise || 0, ridge = block.top+(rise ? .12 : 0);
       const surface = ridge-rise*Math.min(1,Math.abs(pos.z-block.z)/block.halfZ);
@@ -113,13 +111,9 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
       if (previous.y >= lastSurface-.24 || pos.y >= surface) floor = Math.max(floor, surface);
       else pushOutOfBuilding(block);
     }
-    const wallFront = -98.55, wallTop = 32.2;
-    if (pos.z < wallFront) {
-      if (previous.y >= wallTop-.24 || pos.y >= wallTop) floor = Math.max(floor, wallTop);
-      else { pos.z = wallFront; vel.z = Math.max(0,vel.z); }
-    }
     s.grounded = pos.y <= floor+.04 && vel.y <= 0;
     if (s.grounded) { pos.y = floor+.03; vel.y = 0; }
+    if(world.resolveWallCollision(pos,previous,vel))s.grounded=true;
     const bounds = world.bounds;
     const limitedX = clamp(pos.x,bounds.minX,bounds.maxX), limitedZ = clamp(pos.z,bounds.minZ,bounds.maxZ);
     if (pos.x !== limitedX) { pos.x = limitedX; vel.x = 0; }
@@ -127,11 +121,14 @@ function createFlight(THREE, world, nape, callbacks = {}, boss) {
     if (pos.y > 88) { pos.y = 88; vel.y = Math.min(0,vel.y); }
   }
   function avoidBody() {
-    const height = pos.y-center.y;
-    if (height < 10 || height > nape.y-center.y+6) return;
-    const neck = clamp((pos.y-(nape.y-8))/6,0,1), chest = clamp((height-24)/15,0,1);
-    const width = (6+4.6*chest)*(1-neck)+3.8*neck;
-    const depth = (3.7+2.5*chest)*(1-neck)+2.85*neck;
+    const actor=boss.target;
+    if(!actor || !actor.alive)return;
+    const center=actor.center,front=actor.front,h=actor.height,nape=actor.nape;
+    const height=pos.y-center.y;
+    if(height<h*.13 || height>nape.y-center.y+h*.09)return;
+    const neck=clamp((pos.y-(nape.y-h*.13))/(h*.10),0,1);
+    const width=(actor.bodyRadius||h*.12)*(1-.55*neck);
+    const depth=width*.62;
     right.set(front.z, 0, -front.x);
     const dx = pos.x-center.x, dz = pos.z-center.z;
     const x = dx*right.x+dz*right.z, z = dx*front.x+dz*front.z;
