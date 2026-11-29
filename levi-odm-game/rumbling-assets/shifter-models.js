@@ -1,14 +1,16 @@
-/* Game rigs for four independently authored shifter sculpts. The packed data carries
-   the source surface and vertex colours in metres divided by the figure's height. */
+/* Rigged fan sculpts and textured AoTTG2 shifter models. */
 (() => {
   const licenseUrl = 'https://creativecommons.org/licenses/by/4.0/';
   const credits = [
     ['갑옷 거인 · Reiner vs Eren', 'thunderexe27', 'https://sketchfab.com/3d-models/reiner-vs-eren-787836d479f5424db8a021119eafebff', '라이너 형상을 분리하고 갑주 채색과 전투용 관절을 적용했습니다.'],
-    ['여성형 거인 · Female Titan – Tilt Brush', 'juliusprod', 'https://sketchfab.com/3d-models/female-titan-tilt-brush-f7da1238b6ae4e76944d1da72156c808', '주변 와이어와 광원을 제거하고 원래 붓 채색을 살려 전투용 메시로 변환했습니다.'],
     ['전퇴의 거인 · Hammer Titan', 'nicolasarroyav', 'https://sketchfab.com/3d-models/hammer-titan-9abd3172d99d4e0ebcc3f38bdb6e4b56', '원본 조각을 경량화하고 무기를 쥐는 관절과 전투 동작을 추가했습니다.'],
     ['전퇴의 전쟁망치', 'Bladeofsteel5', 'https://sketchfab.com/3d-models/warhammer-titanss-warhammer-caa28a76bd9d494591bf68f1f871e77c', '크기와 손잡이 중심을 조정해 전퇴의 거인에 장착했습니다.'],
     ['시조 거인 · Ymir Founding Titan', 'HiGuys920', 'https://sketchfab.com/3d-models/aot-4-ymir-founding-titan-fv-3d-model-fcb80738045449cab453a32555932dc9', '작가가 공개한 2024판 PMX의 색을 메시로 옮기고 전투 관절을 적용했습니다.']
   ].map(([title,author,url,changes]) => ({title,author,url,changes,license:'CC BY 4.0',licenseUrl}));
+  credits.push({title:'애니의 여성형 거인 · 에렌의 진격의 거인',author:'Attack on Titan Tribute Game 2 Team',
+    url:'https://github.com/AoTTG-2/Aottg2-Unity4/tree/main/AssetBundle/Assets/MainAssets/Characters/Shifters',
+    license:'MIT',licenseUrl:'https://github.com/AoTTG-2/Aottg2-Unity4/blob/main/LICENSE',
+    changes:'원본의 얼굴, 머리, 근육 텍스처와 관절 가중치를 유지하고 게임용 신체 비율과 전투 자세를 적용했습니다.'});
   const dataCache = new WeakMap();
   function decode(text, Type) {
     const bytes = Uint8Array.from(atob(text), ch => ch.charCodeAt(0));
@@ -16,16 +18,21 @@
   }
   function bindGeometry(T, kind, data) {
     const positions = Float32Array.from(decode(data.p,Int16Array), n => n/20000);
+    const geometry = new T.BufferGeometry();
+    geometry.setAttribute('position',new T.BufferAttribute(positions,3));
+    geometry.setIndex(new T.BufferAttribute(decode(data.i,Uint16Array),1));
+    geometry.computeVertexNormals();geometry.computeBoundingSphere();
+    if(data.uv){
+      geometry.setAttribute('uv',new T.BufferAttribute(Float32Array.from(decode(data.uv,Int16Array),v=>v/12000),2));
+      geometry.setAttribute('skinIndex',new T.Uint16BufferAttribute(decode(data.j,Uint8Array),4));
+      geometry.setAttribute('skinWeight',new T.BufferAttribute(Float32Array.from(decode(data.w,Uint8Array),v=>v/255),4));
+      return geometry;
+    }
     const colors = Float32Array.from(decode(data.c,Uint8Array), n => {
       const s = n/255;
       return s <= .04045 ? s/12.92 : ((s+.055)/1.055)**2.4;
     });
-    const geometry = new T.BufferGeometry();
-    geometry.setAttribute('position',new T.BufferAttribute(positions,3));
     geometry.setAttribute('color',new T.BufferAttribute(colors,3));
-    geometry.setIndex(new T.BufferAttribute(decode(data.i,Uint16Array),1));
-    geometry.computeVertexNormals();
-    geometry.computeBoundingSphere();
     if(kind==='hammer')return geometry;
     const pos=geometry.attributes.position, ids=new Uint16Array(pos.count*4), weights=new Float32Array(pos.count*4);
     // Bone order matches the two mirrored chains created below.
@@ -37,9 +44,7 @@
     for(let i=0;i<pos.count;i++){
       const x=pos.getX(i), y=pos.getY(i), a=Math.abs(x);
       const base=x<0?3:7, shoulder=pose.shoulder[0], elbow=pose.elbow[0];
-      if(pose.fightGuard && y>pose.shoulder[1]-.038 && a>shoulder-.015){
-        weightsAt(i,1,base,(a-shoulder+.015)/.065);
-      }else if(!pose.fightGuard && a>shoulder-.036 && y>pose.hand[1]-.058){
+      if(a>shoulder-.036 && y>pose.hand[1]-.058){
         if(a<shoulder+.044)weightsAt(i,1,base,(a-shoulder+.036)/.080);
         else {
           const dx=elbow-shoulder,dy=pose.elbow[1]-pose.shoulder[1];
@@ -58,14 +63,18 @@
   }
   const proportions={
     armored:{shoulder:[.169,.793],elbow:[.372,.791],hand:[.557,.783],hip:.47,knee:.242,neck:.873,nape:[0,.878,-.045],lower:1.13},
-    female:{shoulder:[.122,.765],elbow:[.197,.917],hand:[.106,.897],hip:.48,knee:.24,neck:.817,nape:[0,.837,-.047],lower:.02,fightGuard:true},
     warhammer:{shoulder:[.109,.808],elbow:[.213,.678],hand:[.300,.544],hip:.484,knee:.263,neck:.883,nape:[.009,.881,-.008],lower:.15},
     founding:{shoulder:[.126,.767],elbow:[.307,.765],hand:[.472,.754],hip:.45,knee:.224,neck:.832,nape:[0,.837,-.037],lower:1.14}
   };
   function create(kind,T){
-    const pose=proportions[kind], data=globalThis.ODMShifterData;
-    if(!pose || !data?.[kind])return null;
+    const data=globalThis.ODMShifterData, src=data?.[kind];if(!src)return null;
+    const native=src.piv;
+    const pose=native?{shoulder:native.upper_arm_l,elbow:native.forearm_l,hand:native.hand_l,
+      hip:native.thigh_l[1],knee:native.shin_l[1],neck:native.head[1],nape:[0,native.neck[1],native.neck[2]-.055],
+      lower:kind==='female'?.84:1.0}:proportions[kind];
+    if(!pose)return null;
     if(!dataCache.has(T))dataCache.set(T,{geometry:new Map(),
+      textures:new Map(),
       skin:new T.MeshStandardMaterial({vertexColors:true,skinning:true,roughness:.85,side:T.DoubleSide}),
       prop:new T.MeshStandardMaterial({vertexColors:true,roughness:.82,side:T.DoubleSide})});
     const cache=dataCache.get(T);
@@ -87,7 +96,15 @@
       const leg=bone('leg'+side,root,side*.064,pose.hip,0);
       bone('knee'+side,leg,0,pose.knee-pose.hip,0);
     }
-    const body=new T.SkinnedMesh(geometry(kind),cache.skin);
+    let material=cache.skin;
+    if(src.image){
+      if(!cache.textures.has(kind)){
+        const map=new T.TextureLoader().load(src.image);map.encoding=T.sRGBEncoding;map.anisotropy=4;
+        cache.textures.set(kind,new T.MeshStandardMaterial({map,skinning:true,roughness:.86,side:T.DoubleSide}));
+      }
+      material=cache.textures.get(kind);
+    }
+    const body=new T.SkinnedMesh(geometry(kind),material);
     body.add(root);body.bind(new T.Skeleton(bones));body.castShadow=true;body.receiveShadow=true;body.frustumCulled=false;
     const group=new T.Group();group.name=kind+'-fan-model';group.add(body);
     if(kind==='warhammer' && data.hammer){
@@ -108,8 +125,12 @@
         const stride=Math.sin(phase)*walk*side;
         const arm=joints['arm'+side],elbow=joints['elbow'+side];
         arm.rotation.z=-side*(pose.lower+.035*walk);
-        arm.rotation.x=-stride*(pose.fightGuard?.11:.51)-attack*(side===1?.98:.42);
+        arm.rotation.x=-stride*.51-attack*(side===1?.98:.42);
         elbow.rotation.x=-.105-Math.max(0,stride)*.195-attack*.25;
+        if(kind==='female'){
+          arm.rotation.y=-side*(.33+attack*.44);
+          elbow.rotation.y=-side*(.95+.16*stride-.67*attack);
+        }
         joints['leg'+side].rotation.x=stride*.46;
         joints['knee'+side].rotation.x=Math.max(0,-stride)*.42;
       }

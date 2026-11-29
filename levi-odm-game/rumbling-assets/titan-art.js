@@ -11,7 +11,7 @@ function createTitanArt(T){
     return g;
   }
   const imports={};
-  for(const k of ['attack','beast','eren'])imports[k]=loadPacked(k);
+  for(const k of ['beast','eren'])imports[k]=loadPacked(k);
   const importedMaterial=new T.MeshStandardMaterial({vertexColors:true,roughness:.87,metalness:0,side:T.DoubleSide,skinning:true});
   function importBody(kind){
     const g=imports[kind];if(!g)return null;
@@ -57,10 +57,9 @@ function createTitanArt(T){
   }
   const credits=[
     {title:'Eren Founding Titan',author:'self-study',url:'https://sketchfab.com/3d-models/eren-founding-titan-78ea8238926145bc8af89d82aca49e8a'},
-    {title:'Attack on Titan',author:'pickacode17',url:'https://sketchfab.com/3d-models/attack-on-titan-ba6ae277fcbb4352af37947c56250ee8'},
     {title:'Beast Titan',author:'pickacode17',url:'https://sketchfab.com/3d-models/beast-titan-4b9628ca1c734709ba44c01ef6c983d9'}
   ].map(c=>({...c,license:'CC BY 4.0',licenseUrl:'https://creativecommons.org/licenses/by/4.0/',changes:'메시 경량화, 게임용 색상·골격 및 애니메이션 적용'}));
-  credits.push(...ODMFieldModels.credits,...ODMShifterModels.credits,...ODMAllyModels.credits);
+  credits.push(...ODMFieldModels.credits,...ODMShifterModels.credits,...ODMCartModel.credits,...ODMAllyModels.credits);
   const ready=Promise.resolve();
   let colossal=null;
   function make(kind,variant=0){
@@ -70,11 +69,17 @@ function createTitanArt(T){
       if(!colossal)colossal=globalThis.createColossal(T);
       const view=colossal;return {group:view.group,height,napeLocal:view.weakPoint,ready:view.ready,animate(dt,t,m={}){view.animate(dt,t,{phase:t*1.5,stride:Math.min(1,(m.speed||0)/4),hunch:(m.attack||0)*.16});}};
     }
-    const replacement=ODMShifterModels.create(kind,T)||ODMFieldModels.create(kind,T,variant);
+    const replacement=kind==='cart'?ODMCartModel.create(T):ODMShifterModels.create(kind,T)||ODMFieldModels.create(kind,T,variant);
     const group=new T.Group();group.name=kind;
     if(replacement){
       replacement.group.scale.multiplyScalar(height);group.add(replacement.group);
-      return {group,height,napeLocal:replacement.napeLocal.clone().multiplyScalar(height),animate:replacement.animate,ready};
+      const napeLocal=replacement.napeLocal.clone().multiplyScalar(height);
+      const mouthLocal=replacement.mouthLocal?.clone().multiplyScalar(height);
+      return {group,height,napeLocal,mouthLocal,ready:replacement.ready||ready,animate(dt,t,motion){
+        replacement.animate(dt,t,motion);
+        napeLocal.copy(replacement.napeLocal).multiplyScalar(height);
+        if(mouthLocal)mouthLocal.copy(replacement.mouthLocal).multiplyScalar(height);
+      }};
     }
     const original=importBody(kind);
     if(!original)throw new Error('Unknown titan model '+kind);

@@ -14,7 +14,7 @@
     const scene=new T.Scene(), cam=new T.PerspectiveCamera(59,1,.17,2800);
     const world=buildDistrict(T,scene),hero=createLevi(T),art=createTitanArt(T);
     const cameraFocus=V(),centre=V(0,0,-62),preview=art.make('colossal',0);
-    preview.group.position.copy(centre);scene.add(hero.group,preview.group);hero.group.scale.setScalar(1.60/1.85);
+    preview.group.position.copy(centre);scene.add(hero.group,preview.group);
     const keys=new Set(), stick={x:0,z:0};
     let mode='brief', returnMode='brief', renderTime=0, last=0, modelReady=false, messageTime=0;
     let stickId=null, drag=null, lookUntil=0, muted=false, audioContext=null, uiClock=0;
@@ -39,7 +39,7 @@
       // A rescued pilot starts at the home base with fresh supplies on the next load.
       const pilot=unsafeSave?{}:{pos:flight.pos.toArray(),yaw:flight.yaw,hp:flight.hp,bandages:flight.bandages};
       try{localStorage.setItem(saveKey,JSON.stringify({version:1,ids:[...field.collected],done:finale.completed,
-        clock,tracked,...pilot}));}catch{}
+        clock,tracked,march:finale.checkpoint(),...pilot}));}catch{}
     }
     function track(id){tracked=id;save();}
     function onEvent(e){
@@ -56,7 +56,10 @@
     function toAtlas(){if(mode!=='play')return;setMode('atlas');atlas.setTracked(tracked);atlas.open();}
     function closeAtlas(){atlas.hide();setMode('play');canvas.focus({preventScroll:true});requestMouse();}
     const atlas=createScoutAtlas(world,field,finale,flight,site=>{
-      warp(site.travel);const goal=finale.active?finale.enemy.nape:field.actors.find(a=>a.id===tracked&&a.alive)?.nape;
+      const rally=finale.active&&site.id==='rally';
+      // Form up just beyond the tents so the column is visible on arrival.
+      warp(rally?{...site.travel,z:site.travel.z+41}:site.travel);
+      const goal=rally?finale.formationFocus:finale.active?finale.enemy.nape:field.actors.find(a=>a.id===tracked&&a.alive)?.nape;
       if(goal){const dx=goal.x-flight.pos.x,dz=goal.z-flight.pos.z;flight.yaw=Math.atan2(-dx,-dz);flight.pitch=clamp(Math.atan2(goal.y-flight.pos.y,Math.max(1,Math.hypot(dx,dz))),-.3,.65);cameraView(0,true);}
       flight.gas=100;save();banner(site.name+' 도착',2);
     },track,()=>{clock=daylight()>.45?21*60:8*60;flight.resupply();world.updateSky(daylight(),renderTime);save();drawHUD();
@@ -138,7 +141,7 @@
         const p=$('pilotCredit'),link=document.createElement('a'),lic=document.createElement('a');
         link.href=hero.credit.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=hero.credit.title;
         lic.href=hero.credit.licenseUrl;lic.target='_blank';lic.rel='noopener noreferrer';lic.textContent=hero.credit.license;
-        p.append('리바이 모델 · '+hero.credit.author+' / ',link,' · ',lic,'. 게임에 맞게 크기와 재질, 움직임을 조정했습니다.');
+        p.append('리바이 모델 · '+hero.credit.author+' / ',link,' · ',lic,'. '+(hero.credit.changes||''));
       }
       if(kind==='credits'){for(const c of art.credits||[]){const p=document.createElement('p'),a=document.createElement('a'),l=document.createElement('a');a.href=c.url;a.textContent=c.title;a.target='_blank';a.rel='noopener noreferrer';l.href=c.licenseUrl;l.textContent=c.license;l.target='_blank';l.rel='noopener noreferrer';p.append(c.author+' · ',a,' · ',l,'. '+(c.changes||''));$('menuBody').append(p);}}
       if(kind==='help'){
@@ -166,7 +169,7 @@
         flight.yaw=Number.isFinite(saved.yaw)?saved.yaw:0;
         if(Number.isFinite(saved.hp)&&saved.hp>0)flight.hp=Math.min(100,saved.hp);
         if(Number.isInteger(saved.bandages))flight.bandages=clamp(saved.bandages,0,flight.maxBandages);
-        finale.resume(!!saved.done);if(!saved.done&&field.collected.size===9)finale.begin(true);
+        finale.resume(!!saved.done);if(!saved.done&&field.collected.size===9)finale.begin(true,saved.march);
       }
       started=true;unsafeSave=false;setFocus(false);setMode('play');cameraView(0,true);drawHUD();
       banner('M · 원정 지도에서 거점을 선택하거나 성문 밖으로 출발하세요.',5);sound('start');canvas.focus({preventScroll:true});requestMouse();

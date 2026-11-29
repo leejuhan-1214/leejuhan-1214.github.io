@@ -6,7 +6,7 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     founding:['시조의 거인',15,104,3,'pulse'],attack:['진격의 거인',15,87,5.6,'lunge'],
     colossal:['초대형 거인',60,150,1.5,'steam'],armored:['갑옷 거인',15,120,3.6,'charge'],
     female:['여성형 거인',14,93,6.1,'spin'],beast:['짐승 거인',17,100,3.4,'rock'],
-    jaw:['턱 거인',5.5,71,8.5,'leap'],cart:['차력 거인',5.5,85,7.3,'salvo'],
+    jaw:['턱 거인',5.5,71,8.5,'leap'],cart:['차력 거인',5.5,85,7.3,'rush'],
     warhammer:['전퇴의 거인',15,111,3.9,'spikes']};
   const shifters=['attack','colossal','armored','female','beast','jaw','cart','warhammer','founding'];
   // Label, detection range, telegraph seconds, active seconds, recovery seconds, radius, damage.
@@ -14,12 +14,12 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     lunge:['돌진 주먹',22,.85,.62,2.1,6,19],pulse:['포효',37,1.5,2,3.6,38,22],
     steam:['증기 분출',35,1.65,2.1,4.1,35,28],charge:['장갑 돌진',41,1.28,1.05,3.3,6.5,25],
     spin:['회전차기',13,.88,.84,2.4,12,20],rock:['바위 투척',68,1.3,1.25,3,8.2,23],
-    salvo:['연속 포격',55,1.35,1.48,3.2,6.7,16],spikes:['경화 가시',44,1.17,1.05,2.9,3.2,21]};
+    rush:['사족 돌진',29,1.1,.88,2.7,2.55,19],spikes:['경화 가시',44,1.17,1.05,2.9,3.2,21]};
   const root=new T.Group();root.name='Field encounters';scene.add(root);
   const actors=[],anchors=[],drops=[],collected=new Set();
   const api={actors,anchors,drops,collected,target:null,update,strike,canStrikeNape,resetProgress,setActive};
   const diff=V(),dir=V(),right=V(),push=V();
-  const circle=new T.RingGeometry(.93,1,40),stone=new T.IcosahedronGeometry(1,0),thorn=new T.ConeGeometry(1,1,6);
+  const circle=new T.RingGeometry(.93,1,40),lane=new T.PlaneGeometry(1,1),stone=new T.IcosahedronGeometry(1,0),thorn=new T.ConeGeometry(1,1,6);
   const paint=(color)=>new T.MeshBasicMaterial({color,side:T.DoubleSide,transparent:true,opacity:.72,depthWrite:false});
   const warn=paint(0xff965f),shock=paint(0xffedb8),gold=paint(0xffcf7b);
   const granite=new T.MeshLambertMaterial({color:0x806d60}), crystal=new T.MeshLambertMaterial({color:0xdbe7e2});
@@ -45,6 +45,7 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     [-60,589],[44,680],[-192,658],[-625,-785],[-784,-978],[-664,-1010],[-117,-1134],[96,-1254],[488,-1127],[677,-316],[536,-102],[454,-20]];
   ordinary.forEach(([x,z],i)=>{const k=i%4===2?'abnormal':'normal';spawn(k,k+'-'+i,x,z,20+i);});
   function sites(a){
+    if(a.art?.napeLocal)a.localNape.copy(a.art.napeLocal);
     const h=a.height;a.front.set(Math.sin(a.yaw),0,Math.cos(a.yaw));right.set(a.front.z,0,-a.front.x);
     for(const s of a.anchors){
       const n=s.id==='nape',shoulder=s.id.endsWith('Shoulder'),sign=s.id.startsWith('left')?1:-1;
@@ -56,7 +57,7 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
   function ensure(a){
     if(a.art)return;a.art=visuals.make(a.kind,a.num);root.add(a.art.group);
     if(a.art.height){a.height=a.art.height;a.bodyRadius=a.height*(a.kind==='cart'?.24:.14);}
-    if(a.art.napeLocal)a.localNape.copy(a.art.napeLocal);sites(a);
+    sites(a);
   }
   function pose(a,dt){
     const g=a.art?.group;if(!g)return;g.position.copy(a.center);g.position.y+=a.jump;g.rotation.y=a.yaw;
@@ -91,13 +92,19 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     const s={label,range,warn:windup,active:activeTime,rest,radius,damage,start,dest,v,age:0,hit:false,meshes:[],zones:[],oldRadius:0};
     function mark(to,r){const m=ring(root,to,r,warn);s.meshes.push(m);return m;}
     if(a.move==='charge'||a.move==='leap'||a.move==='lunge')s.mark=mark(dest,radius);
-    else if(a.move==='rock'||a.move==='salvo'){
-      const count=a.move==='salvo'?3:1;
-      for(let i=0;i<count;i++){
-        const point=p.clone();if(i){point.x+=v.z*(i===1?5:-5);point.z-=v.x*(i===1?5:-5);}
-        const m=new T.Mesh(stone,granite);m.scale.setScalar(count===1?2.4:.9);root.add(m);m.visible=false;
-        s.meshes.push(m);s.zones.push({point,m,mark:mark(point,radius),hit:false});
-      }
+    else if(a.move==='rush'){
+      s.mark=mark(dest,radius);
+      s.mouth=a.art.mouthLocal||V(0,a.height*.52,a.height*.98);
+      const reach=s.mouth.z,travel=Math.max(0,Math.min(length,range)-reach+1.1);
+      s.dest.copy(start).addScaledVector(v,travel);
+      const muzzle=start.clone().addScaledVector(v,reach);
+      const stripe=new T.Mesh(lane,warn);
+      stripe.position.copy(muzzle).addScaledVector(v,travel*.5);stripe.position.y=floor(stripe.position.x,stripe.position.z)+.15;
+      stripe.rotation.set(-Math.PI/2,Math.atan2(v.x,v.z),0,'YXZ');stripe.scale.set(.38,travel,1);
+      root.add(stripe);s.meshes.push(stripe);s.lastMouth=V();
+    }else if(a.move==='rock'){
+      const m=new T.Mesh(stone,granite);m.scale.setScalar(2.4);root.add(m);m.visible=false;
+      s.meshes.push(m);s.zones.push({point:p,m,mark:mark(p,radius),hit:false});
     }else if(a.move==='spikes'){
       for(let i=1;i<=6;i++){
         const point=start.clone().addScaledVector(v,i*6.5);point.y=floor(point.x,point.z);
@@ -131,9 +138,15 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
       diff.lerpVectors(s.start,s.dest,u*u*(3-2*u));place(a,diff.x,diff.z);
       a.jump=a.move==='leap'?Math.sin(Math.PI*u)*Math.min(11,a.height*.8):0;a.walkSpeed=12;
       if(a.move!=='leap'||u>.55)area(a,f,a.center,s.radius,a.height+a.jump+2);
-    }else if(a.move==='rock'||a.move==='salvo'){
-      s.zones.forEach((zone,i)=>{
-        const q=a.move==='salvo'?clamp((u-i*.15)/.7,0,1):u;if(q<=0)return;
+    }else if(a.move==='rush'){
+      s.mark.material=shock;
+      const next=diff.lerpVectors(s.start,s.dest,u*u*(3-2*u));
+      const x=next.x-a.center.x,z=next.z-a.center.z,steps=Math.max(1,Math.ceil(Math.hypot(x,z)));
+      for(let i=0;i<steps&&!s.blocked;i++)s.blocked=!place(a,a.center.x+x/steps,a.center.z+z/steps);
+      a.walkSpeed=s.blocked?0:14;
+    }else if(a.move==='rock'){
+      s.zones.forEach(zone=>{
+        const q=u;if(q<=0)return;
         const src=diff.copy(s.start);src.y+=a.height*.84;zone.m.visible=q<1;
         zone.m.position.lerpVectors(src,zone.point,q);zone.m.position.y+=Math.sin(Math.PI*q)*14;zone.m.rotation.x+=dt*5;
         if(q>=.92&&!zone.hit){zone.hit=true;zone.mark.material=shock;if(f.pos.distanceTo(zone.point)<s.radius)hurt(a,f,zone.point);}
@@ -159,7 +172,21 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     }else if(a.move==='spin'){
       a.yaw+=Math.PI*2*dt/s.active;s.mark.material=shock;area(a,f,s.start,s.radius,a.height*.94,1);
     }else area(a,f,diff.copy(a.front).multiplyScalar(a.height*.30).add(a.center),s.radius,a.height*.95);
-    if(s.age>=s.warn+s.active){a.rest=s.rest;clearAction(a);a.status='빈틈';}
+    if(a.move!=='rush'&&s.age>=s.warn+s.active){a.rest=s.rest;clearAction(a);a.status='빈틈';}
+  }
+  function rushContact(a,f){
+    const s=a.action,local=s.mouth;
+    // Sample after the ground position, heading and original gallop have all advanced.
+    const tip=diff.set(a.center.x+a.front.z*local.x+a.front.x*local.z,a.center.y+local.y,
+      a.center.z-a.front.x*local.x+a.front.z*local.z);
+    if(s.age>=s.warn&&!s.hit){
+      const segment=dir.copy(tip).sub(s.lastMouth);
+      const u=clamp(right.copy(f.pos).sub(s.lastMouth).dot(segment)/Math.max(.0001,segment.lengthSq()),0,1);
+      const contact=right.copy(s.lastMouth).addScaledVector(segment,u);
+      if(f.pos.distanceToSquared(contact)<=s.radius*s.radius){s.hit=true;hurt(a,f,contact);}
+    }
+    s.lastMouth.copy(tip);
+    if(s.age>=s.warn+s.active){a.rest=s.rest;clearAction(a);a.walkSpeed=0;a.status='빈틈';}
   }
   function tickActor(a,dt,f,day){
     const d=a.center.distanceTo(f.pos),visible=d<(a.kind==='colossal'?465:a.isShifter?255:165);
@@ -167,7 +194,7 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     if(!a.alive){a.deadTime+=dt;if(visible&&a.deadTime<4.1)pose(a,0);if(!a.isShifter&&a.deadTime>110&&d>165)revive(a);return;}
     if(!visible){if(a.action)clearAction(a);a.alert=false;return;}
     a.sleep=a.kind==='normal'&&!day;
-    if(a.sleep){if(a.action)clearAction(a);a.status='야간 휴면';a.walkSpeed=0;a.alert=false;sites(a);pose(a,0);return;}
+    if(a.sleep){if(a.action)clearAction(a);a.status='야간 휴면';a.walkSpeed=0;a.alert=false;pose(a,0);sites(a);return;}
     a.clock+=dt;a.phase+=dt;a.rest=Math.max(0,a.rest-dt);a.stun=Math.max(0,a.stun-dt);a.resist=Math.max(0,a.resist-dt);
     const flat=Math.hypot(a.center.x-f.pos.x,a.center.z-f.pos.z),distanceHome=a.origin.distanceTo(f.pos);
     const notice=a.isShifter?100:a.kind==='abnormal'?76:48;a.alert=flat<notice && distanceHome<notice+54;
@@ -175,7 +202,7 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
     else if(a.action)perform(a,dt,f);
     else if(a.alert){
       const m=moves[a.move],alt=f.pos.y-a.center.y;
-      if(a.rest<=0&&flat<m[1]&&alt<(a.move==='rock'||a.move==='salvo'?a.height*3:a.height+10))launch(a,f);
+      if(a.rest<=0&&flat<m[1]&&alt<(a.move==='rock'?a.height*3:a.move==='rush'?a.height+1:a.height+10))launch(a,f);
       else if(flat>Math.max(4,Math.min(m[1]*.63,14))){a.status='추적';walk(a,f.pos,a.speed,dt);}
       else {a.walkSpeed=0;a.status=a.rest>m[4]*.55?'빈틈':'경계';turn(a,f.pos.x,f.pos.z,dt);}
     }else{
@@ -184,13 +211,15 @@ function createEncounters(T,scene,world,visuals,onEvent=()=>{}){
         a.way.set(a.origin.x+Math.sin(n)*r,0,a.origin.z+Math.cos(n)*r);a.patrolTime=6+a.num%4;}
       walk(a,a.way,a.speed*.38,dt);
     }
-    sites(a);pose(a,dt);
+    pose(a,dt);sites(a);
+    if(a.action&&a.move==='rush')rushContact(a,f);
   }
   function revive(a){
     clearAction(a);a.center.copy(a.origin);a.hp=a.maxHp;a.alive=true;a.deadTime=0;
     a.status='배회';a.stun=a.resist=a.walkSpeed=0;a.rest=1.6;a.alert=false;
-    a.sleep=a.kind==='normal'&&!lastDay;a.yaw=a.num*2.4;a.way.copy(a.origin);a.patrolTime=0;sites(a);
+    a.sleep=a.kind==='normal'&&!lastDay;a.yaw=a.num*2.4;a.way.copy(a.origin);a.patrolTime=0;
     if(a.art){a.art.group.rotation.x=0;pose(a,0);}
+    sites(a);
   }
   function dropSample(a){
     const group=new T.Group(),point=a.center.clone();point.y=floor(point.x,point.z)+1.15;
