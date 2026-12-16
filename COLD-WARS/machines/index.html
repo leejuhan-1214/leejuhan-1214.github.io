@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111820">
+<meta name="author" content="leejuhan-1214">
+<meta name="robots" content="noimageindex, noarchive">
+<title>COLD WARS · 기계형 사면도</title>
+<link rel="icon" href="../cw.svg">
+<style>
+*{box-sizing:border-box}
+html{font:15px Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:#0d131c;color:#f5f7fc}
+body{margin:0;min-height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;min-width:300px}
+button,a{display:flex;align-items:center;justify-content:center;gap:.68em;color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:hover,a:hover{color:#9aedff}
+:focus-visible{outline:2px solid #70dcfc;outline-offset:-2px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1.25em;padding:1em 3.2vw;background:#101925}
+header a:first-child{font:bold italic 1.45em Arial;letter-spacing:-.055em;gap:.23em}
+header a:first-child b{color:#fe573a}
+header h1{display:flex;align-items:center;gap:1.05em;color:#ccdaea;font-size:.98em;margin:0 auto 0 0;font-weight:500}
+header h1:before{content:"";width:1px;height:1.2em;background:#596e7c}
+header button,header #rights{padding:.68em .95em;border:1px solid #405369;font-size:.91em}
+header #rights{color:#bbd4e5;white-space:nowrap}
+header #rights:hover{border-color:#9aedff;color:#9aedff}
+main{display:grid;grid-template-columns:clamp(225px,19.4vw,320px) minmax(0,1fr);min-height:0;gap:1px;border-block:1px solid #253443;background:#233040}
+aside{background:#0b121b;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.65em;padding:1em;overflow:auto}
+aside>small{font:bold .68em/1.6 Arial;letter-spacing:.18em;color:#95acbe;margin:0 0 .6em}
+nav{display:flex;flex-direction:column;gap:.28em;min-height:0}
+nav a{justify-content:flex-start;position:relative;padding:clamp(7px,1.12vh,20px) .9em;gap:1em;border-left:3px solid transparent;background:#131f2d}
+nav a:hover{background:#203146}
+nav span{font-size:.84em;color:#9bafc2}
+nav a b{font-size:clamp(14px,1.19vw,25px);letter-spacing:.025em}
+nav a[aria-current="true"]{background:linear-gradient(112deg,#3d2528,#1c1d28);border-color:#ff5e43}
+nav a[aria-current="true"] span{color:#ff9c84}
+#viewport{margin:0;min-width:0;position:relative;background:#d9d7d6;display:grid;place-items:center;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#viewport img{width:100%;height:100%;min-height:0;min-width:0;object-fit:contain;cursor:zoom-in;display:block;user-select:none}
+#viewport.zoom{display:block;cursor:grab}
+#viewport.zoom img{width:max(155%,1536px);height:auto;cursor:grab}
+#viewport.moving img{cursor:grabbing}
+footer{padding-block:1.05em;line-height:1.5}
+#desc{color:#bed0dd;font-size:.94em;word-break:keep-all}
+footer strong{font-size:1em;white-space:nowrap}
+footer div:last-child{display:flex;align-items:center;gap:.98em;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9em}
+footer button{width:2.3em;height:1.95em;border:1px solid #405369;font-size:1.25em}
+nav a{gap:.8em;justify-content:space-between;min-height:2.7em}
+nav a span{font-variant-numeric:tabular-nums;white-space:nowrap}
+nav b{white-space:nowrap}
+nav a[aria-current="true"]{color:#fff;border-color:var(--unit);background:linear-gradient(103deg,color-mix(in srgb,var(--unit) 20%,#0b101b),#1a202f)}
+nav a[aria-current="true"] span{color:var(--unit)}
+nav a:nth-child(6){margin-top:.7em}
+#views{display:flex;align-items:center;justify-content:center;gap:2px;min-height:3.1em;background:#0f1824}
+#views button{padding:.52em 1.35em;color:#adc3d4;font-size:.9em}
+#views [aria-pressed=true]{background:#25394e;color:white}
+#views button:hover{color:#fff}
+#count{min-width:4.6em;text-align:center}
+article{display:grid;grid-template-rows:minmax(0,1fr) auto;min-width:0;min-height:0}
+@media(max-height:690px) and (min-width:861px){
+ aside{padding:8px}
+ aside>small{display:none}
+ nav a{min-height:2.2em}
+}
+@media(max-width:860px),(max-height:540px){
+ html{font-size:13px}
+ header,footer{padding:9px 2.5vw;gap:.65em}
+ header button,header #rights{padding:.7em}
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+ aside{padding:0;overflow:visible}
+ aside>small{display:none}
+ nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px}
+ nav a{flex-direction:column;justify-content:center;padding:.65em 0;gap:.28em;border:0;border-bottom:2px solid transparent}
+ nav a:nth-child(6){margin:0}
+ nav a b{font-size:clamp(10px,2.65vw,14px)}
+ nav a span{font-size:clamp(9px,2.55vw,12px)}
+ footer{flex-wrap:wrap}
+ #desc{order:3;width:100%;font-size:1em}
+ #viewport{background:#d6d5d3}
+ #views{gap:0}
+ #views button{padding:.7em 0;flex:1}
+ footer div:last-child{gap:.5em}
+}
+@media(max-width:540px){header h1{display:none}header button{margin-left:auto}header a:first-child{font-size:1.22em}footer strong{font-size:.92em}}
+@media(max-height:540px){
+ #desc,nav span{display:none}
+ header,footer{padding-block:4px}
+ nav a{min-height:2.2em;padding:.45em 0}
+ #views{min-height:2.1em}
+ #views button{padding:.35em 0}
+}
+@media(min-width:640px) and (max-height:540px){nav{grid-template-columns:repeat(10,minmax(0,1fr))}nav a b{font-size:1.45vw}}
+#viewport.single{display:block;overflow:hidden;background:#d8d4d1}
+#viewport.single img{position:absolute;left:50%;top:50%;width:auto;height:100%;cursor:zoom-in;clip-path:inset(0 var(--end) 0 var(--start));transform:translate(var(--center),-50%)}
+#inspect{font-weight:bold;font-size:.91em;background:#193745;color:#a6f3ff;padding:.55em 1em;white-space:nowrap}
+@media(max-width:540px){#inspect{padding:.55em .6em}}
+</style>
+</head>
+<body>
+<header><a href="../" aria-label="게임으로 돌아가기">COLD <b>WARS</b></a><h1>기계형 2D 사면도</h1><button id="zoom" aria-pressed="false">확대</button><a id="rights" href="../COPYRIGHT.txt" target="_blank" rel="noopener">© leejuhan-1214</a></header>
+<main>
+<aside><small>MACHINE SERIES　 /　 10</small><nav aria-label="캐릭터"></nav></aside>
+<article><figure id="viewport"><img id="sheet" draggable="false" alt=""></figure>
+<div id="views" role="group" aria-label="방향별로 크게 보기">
+<button>전체</button><button>정면</button><button>왼쪽</button><button>뒷면</button><button>오른쪽</button><a id="inspect" target="_blank" rel="noopener">3D 보기 ↗</a>
+</div></article>
+</main>
+<footer><strong id="role"></strong><span id="desc"></span><div><button id="prev" aria-label="이전 사면도">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="다음 사면도">→</button></div></footer>
+<script>const t=[["K-13","MIRAGE","암살자","반사판으로 몸을 숨기고, 등 뒤의 투사기로 분신을 만들어 적의 뒤를 노린다.","#88ebac","IAN","서이안"],["K-44","MASON","공병","양팔의 방벽을 펼치고 등 뒤의 보조 팔로 손상된 구조물을 복구한다.","#ffc155","HARIN","유하린"],["K-32","FROST","냉각술사","냉각판으로 주변을 얼려 이동을 늦추고 얼음 장벽으로 길을 막는다.","#78dbff","SEOLA","백설아"],["K-55","PULSE","전투 의무관","주변 아군을 함께 치료하고 전투 불능에 빠진 동료를 구조한다.","#ff977e","YUJIN","차유진"],["K-86","CIPHER","해커","기계를 교란하고 적의 시야를 가린 뒤 아군에게 적 위치를 알린다.","#ec91ff","SION","강시온"],["K-27","VERGE","설치형 저격수","붉은 쌍안 센서와 흰 위장 망토로 구분되는 장거리 정찰 기체.","#ff948d"],["K-09","SHRIKE","고속 검사","여우형 감지기와 붉은 케이블 다발을 갖춘 고속 근접 기체.","#ff695b"],["K-35","KESTREL","공중 기동형","매의 부리를 닮은 전면 장갑과 접이식 금속 날개를 단 비행 기체.","#f0ab9a"],["K-58","HALO","집중 복구형","머리 뒤의 푸른 고리와 네 개의 치료 패널로 아군을 지원한다.","#70f3fa"],["K-18","LUNE","쌍낫 반격형","금빛 초승달 장식과 양팔 바깥쪽으로 휘어지는 쌍낫을 갖춘 근접 기체.","#efd092"]],e=t=>document.getElementById(t),n=e("viewport"),o=e("sheet");let i,r=0,s=0;const c=[...document.querySelectorAll("#views button")],l=t.map(([t,e,n,o,i])=>{const r=document.createElement("a");return r.href="#"+t,r.style.setProperty("--unit",i),r.innerHTML="<b>"+e+"</b><span>"+t+"</span>",r.title=t+" "+e+" · "+n,document.querySelector("nav").append(r),r}),a=[[0,445,745,1184,1536],[0,460,751,1209,1536],[0,418,766,1182,1536],[0,443,758,1190,1536],[0,457,750,1187,1536],[0,437,760,1165,1536],[0,438,766,1162,1536],[0,427,754,1179,1536],[0,432,754,1170,1536],[0,476,724,1214,1536]],h=t=>t/1536*100+"%";function p(t,i=.5,l=.5,p=-1){if(s=t?p:0,c.forEach((t,e)=>t.setAttribute("aria-pressed",String(e===s))),n.classList.toggle("zoom",t&&s<0),n.classList.toggle("single",s>0),s>0){const t=a[r][s-1],e=a[r][s];o.style.setProperty("--start",h(t)),o.style.setProperty("--end",h(1536-e)),o.style.setProperty("--center",h(-(t+e)/2));const i=o.naturalWidth?1536*o.naturalHeight/o.naturalWidth:1024;o.style.maxHeight=Math.min(n.clientHeight,i*n.clientWidth/(e-t))+"px"}else o.style.maxHeight="";e("zoom").setAttribute("aria-pressed",String(t&&s<0)),e("zoom").textContent=t&&s<0?"한눈에 보기":"확대",n.scrollLeft=s>0?0:i*n.scrollWidth-n.clientWidth/2,n.scrollTop=s>0?0:l*n.scrollHeight-n.clientHeight/2}function d(){i=null;const n=location.hash.slice(1).toUpperCase();r=Math.max(0,t.findIndex(([t,e,,,,o])=>n===t||n===o||n===e));const[s,c,a,h,,d=s,f]=t[r];document.title="COLD WARS · "+s+" "+c+" 사면도",e("inspect").href="../?unit="+s,e("role").textContent=s+" "+c+"　/　"+a,e("desc").textContent=(f?f+"　·　":"")+h,e("count").textContent=String(r+1).padStart(2,"0")+" / 10",l.forEach((t,e)=>t.setAttribute("aria-current",String(r===e))),o.alt=s+" "+c+" 기계형 정면, 왼쪽, 뒷면, 오른쪽",o.src="./"+d+".webp",p(!1)}function f(t){if(!t)return p(!1);p(!0,(t-.5)/4,.5,t)}function u(e){location.hash=t[(r+e+t.length)%t.length][0]}c.forEach((t,e)=>t.onclick=()=>f(e)),addEventListener("resize",()=>{s>0&&f(s)}),e("prev").onclick=()=>u(-1),e("next").onclick=()=>u(1),e("zoom").onclick=()=>p(!n.classList.contains("zoom"),s>0?(a[r][s-1]+a[r][s])/3072:.5),o.onpointerdown=t=>{t.isPrimary&&(i={x:t.clientX,y:t.clientY,left:n.scrollLeft,top:n.scrollTop},"mouse"===t.pointerType&&o.setPointerCapture(t.pointerId))},o.onpointermove=t=>{i&&"mouse"===t.pointerType&&n.classList.contains("zoom")&&(n.scrollLeft=i.left+i.x-t.clientX,n.scrollTop=i.top+i.y-t.clientY,n.classList.add("moving"))},o.onpointercancel=()=>{i=null,n.classList.remove("moving")},o.onpointerup=t=>{if(!i)return;const e=o.getBoundingClientRect(),r=n.classList.contains("zoom"),s=o.naturalWidth||1536,c=o.naturalHeight||1024,l=r?1:Math.min(e.width/s,e.height/c);Math.hypot(i.x-t.clientX,i.y-t.clientY)<7&&p(!r,.5+(t.clientX-e.left-e.width/2)/(s*l),.5+(t.clientY-e.top-e.height/2)/(c*l)),o.onpointercancel()},addEventListener("hashchange",d),addEventListener("keydown",t=>{"ArrowLeft"===t.key&&u(-1),"ArrowRight"===t.key&&u(1),"Escape"===t.key&&p(!1),/^[0-4]$/.test(t.key)&&f(Number(t.key))}),d();</script>
+</body></html>

@@ -1,0 +1,15 @@
+# 3D 캐릭터 출처
+
+이 앱의 튜터 캐릭터는 VRoid Project가 제작하고 pixiv Inc.가 배포한 **AvatarSample_B v1.1**입니다. pixiv의 ChatVRM 저장소에서 원본 VRM 파일을 가져왔습니다. 앱은 실행 중 카메라, 조명, 표정과 손동작을 제어합니다.
+
+| 항목 | 내용 |
+|---|---|
+| 제작자 · 저작권 | VRoid Project · © pixiv Inc. |
+| 포함 파일 | frontend/public/tutor-vroid.vrm, frontend/dist/tutor-vroid.vrm |
+| 원본 리비전 | b542aa00e19dccf9fc48ba340cf7eee011d2329a |
+| 원본 SHA-256 | ffbd8c92a9e67c0a948f69c7a2eec91e5c282c9ae70e9184309fc164d74cbc27 |
+
+원본 파일에 포함된 권한 정보는 모든 사용자의 아바타 이용과 재배포를 허용합니다. VRM Public License 1.0, 파일 내 권한 설정, pixiv의 VRoidPreset 이용 조건이 함께 적용됩니다. 모델 데이터 자체의 유상 재배포와 pixiv의 제품 보증을 암시하는 표현 등은 pixiv가 제한합니다. 앱에 모델을 포함해 다시 배포할 때도 해당 조건을 확인하세요.
+
+[공식 원본](https://github.com/pixiv/ChatVRM/blob/b542aa00e19dccf9fc48ba340cf7eee011d2329a/public/AvatarSample_B.vrm) · [VRM Public License 1.0](https://vrm.dev/licenses/1.0/) · [pixiv 모델 이용 조건](https://vroid.pixiv.help/hc/en-us/articles/4402394424089-VRoidPreset-A-Z)
+

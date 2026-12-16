@@ -1,0 +1,52 @@
+COLD WARS  /  Korean cockpit radio
+=================================
+
+The audio clips contain original dialogue synthesized offline with MyShell.ai
+MeloTTS Korean, followed by individual timing, pitch, radio EQ and delay.
+No synthesis model, code or voice requests to other services are used in play.
+
+https://huggingface.co/myshell-ai/MeloTTS-Korean
+https://huggingface.co/hana-apps/melotts-korean
+
+ID        출격  /  궁극기  /  위험
+K-27      고지대로 이동한다.  /  위성 연결 완료.  /  장갑 손상. 은폐한다.
+K-81      중포대, 준비 완료.  /  유성우, 쏟아진다!  /  장갑이 버티질 못해.
+K-09      먼저 간다!  /  따라와 봐!  /  아직 움직여.
+K-64      내 뒤에 붙어라.  /  여기선 못 지나간다!  /  장갑이 깨진다.
+K-35      상공으로 간다.  /  하늘은 내 거야!  /  고도를 낮춘다.
+K-52      구조대 출동합니다.  /  다시 일어나요.  /  수리 장치 손상.
+K-14      광학 장치, 이상 무.  /  궤도 광선 전개.  /  차폐율 저하.
+K-73      중력장 동기화.  /  대지를 가른다!  /  중력장 불안정.
+K-18      달이 뜰 시간이야.  /  칼날 폭풍!  /  여기서 끝낼 순 없어.
+K-90      내가 앞장서지.  /  대지 강타!  /  충격 한계 도달.
+K-46      전력 충전 완료.  /  호위 편대, 출격!  /  전력 손실 감지.
+K-58      모두 무사히 돌아와요.  /  빛이여, 깨어나라!  /  신호가 약해져요.
+ECHO-00   잔영, 기동.  /  잔영폭격!  /  잔상 소실.
+M-07      한서린, 작전 개시.  /  불꽃으로 되돌려 줄게!  /  불씨는 남았어.
+K-13      내 그림자도 숨었어.  /  벌써 네 뒤야.  /  위장이 풀린다.
+K-44      오늘은 뭘 세울까?  /  여기가 우리 성벽이다!  /  균열이 커진다.
+K-32      첫눈이 내릴 거야.  /  백야의 폭풍!  /  냉기가 새고 있어.
+K-55      모두 데리고 돌아갈게요.  /  제 손 잡으세요!  /  맥박이 흐려져요.
+K-86      신호 잡았다.  /  접속을 끊는다.  /  회선이 불안해.
+
+MeloTTS and the source model use the MIT license.
+
+Copyright (c) 2024 MyShell.ai
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

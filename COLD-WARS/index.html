@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#09121b"><link rel="icon" href="./cw.svg"><meta name="author" content="leejuhan-1214">
+<meta name="robots" content="noimageindex, noarchive">
+<title>COLD WARS</title>
+<meta name="description" content="COLD WARS · 폐허 지구 07에서 캠프를 사냥해 레벨을 올리고 세 거점과 상대 코어를 공략하세요. 브라우저에서 바로 플레이하는 7대7 3인칭 거점전.">
+  <script type="module" crossorigin src="./assets/index-hyidzFGE.js" integrity="sha384-eSR8U0aVxqZnPC9HhTr6j5Sdeyi+hU9/XV2Kkxn8bh4ib+tj3ktxKxy3ZLXVfhqe"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D7MQ_0Go.css" integrity="sha384-avVP+GN/c4wZRCuXWohLblM2ooM2Y+V6zmnZOZcG1pO1fdjtRkNcTkJO7hPFgPdz">
+</head><body>
+<div id="sky"></div><canvas id="world"></canvas>
+<main id="lobby" class="launch">
+<div id="shade"></div><div id="embers"></div>
+<header><div class="brand"><img src="./cw.svg" alt="">DISTRICT 07</div>
+<nav>
+<button class="icon" id="sound" aria-label="소리 끄기"></button>
+<button class="icon" id="fullscreen" aria-label="전체 화면"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
+<button id="rankOpen" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v4c0 10-12 10-12 0ZM6 5H2q0 6 5 6m11-6h4q0 6-5 6m-5 4v5m-5 1h10"/></svg>랭킹</button>
+<button id="partsOpen" disabled><svg viewBox="0 0 24 24"><path d="M12 2 22 7v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/></svg>부품 도감</button>
+<button id="help"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zM5 9h2m2 0h2m2 0h2m2 0h2M5 12h2m2 0h2m2 0h2m2 0h2M8 15h8"/></svg>조작법</button>
+</nav></header>
+<section id="launchPanel">
+ <div class="eyebrow"><i class="slashes"></i> DISTRICT 07　 /　 7 VS 7</div>
+ <h1>COLD <span>WARS</span></h1>
+ <p>원형 도시의 세 거점을 점령하고 적 코어를 파괴하세요.</p>
+ <button id="gameStart" class="cta" disabled><span>불러오는 중</span><svg viewBox="0 0 36 24"><path d="M2 12h28M19 2l11 10-11 10"/></svg></button>
+ <button id="atlasSelect" hidden>기체 선택으로 이동 <span aria-hidden="true">›</span></button>
+ <div class="startNote">기체 선택　 /　 AI전 · 자유 훈련</div>
+ <a class="rights" href="./COPYRIGHT.txt" target="_blank" rel="noopener" aria-label="COLD WARS 저작권 및 이용 안내">© leejuhan-1214</a>
+</section>
+<div id="launchBadge"><b></b>　 <span></span></div>
+<section id="select">
+<div id="dossier">
+<div class="eyebrow"><i class="slashes"></i><span id="code"></span><span id="className"></span><em></em><span id="role"></span><em></em><span id="baseHp"></span></div>
+<h1 id="name"></h1><div id="bio"></div>
+<div id="kitRow"><button id="kitInfo">스킬 설명 <span>↗</span></button><button id="skinOpen" disabled aria-haspopup="dialog">스킨 · 칭호 <span>↗</span></button></div>
+<div id="qdesc"><kbd>Q</kbd><b id="power"></b><kbd>E</kbd><b id="altName"></b><kbd>R</kbd><b id="ultName"></b></div>
+</div>
+<div class="roster"><div class="legend"><strong id="perk">기체 선택</strong><span></span><small id="selectCount"></small></div><div id="choices"></div></div>
+</section>
+<footer>
+<button class="cta" id="deploy" disabled><i></i><span>불러오는 중</span><svg viewBox="0 0 36 24"><path d="M2 12h28M19 2l11 10-11 10"/></svg></button>
+<button id="practice" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/><path d="M12 0v8m0 8v8M0 12h8m8 0h8"/></svg>자유 훈련</button>
+<div id="mode"><svg viewBox="0 0 36 36"><path d="M18 2 34 18 18 34 2 18zM18 9l9 9-9 9-9-9z"/><circle cx="18" cy="18" r="2"/></svg><div><strong>7 <small>VS</small> 7 &nbsp;거점전</strong><p>폐허 지구 07 &nbsp; / &nbsp; AI · 온라인 &nbsp; / &nbsp; 15분</p></div></div>
+
+<button id="inspectMotion" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M3 10l5-3 7 3 5-3M12 9l-3 6-6 1m6-1 6 1 3 6"/></svg>동작 보기</button>
+<button id="zoom" aria-pressed="false">전신 보기</button>
+</footer>
+<section id="studio" hidden aria-label="기체 동작 보기">
+ <div class="labTitle"><i class="slashes"></i> MOTION LAB</div>
+ <button id="returnLobby">선택 화면 <span>×</span></button>
+ <div class="labPilot"><strong></strong><b></b><p></p><div><button id="prevPilot" aria-label="이전 기체">‹</button><span></span><button id="nextPilot" aria-label="다음 기체">›</button></div></div>
+ <div id="ortho" role="group" aria-label="사면도"><button>정면</button><button>왼쪽</button><button>후면</button><button>오른쪽</button></div>
+ <div id="pair">
+  <label><span></span><select aria-label="첫 번째 기체"></select></label>
+  <label><span></span><select aria-label="두 번째 기체"></select></label>
+ </div>
+ <div class="labDeck">
+  <div id="pairActions"></div>
+  <div id="labActions"><button></button><button></button><button></button><button hidden></button></div>
+  <div id="labTime"><button id="compareMotion" aria-pressed="false">동작 비교</button><button id="freeze"></button><input type="range" id="phase" aria-label="동작 진행도" min="0" max="1000" value="0"><button id="slow">1×</button></div>
+ </div>
+ <div class="labHint">드래그하여 회전 <i></i> 휠로 확대</div>
+</section>
+</main>
+<dialog id="wardrobe" aria-labelledby="skinName">
+ <div id="skinStage"><span>드래그하여 회전</span></div>
+ <section class="skinPanel">
+  <div class="skinTop"><b id="skinID"></b><button id="skinExit" aria-label="취소하고 닫기">×</button></div>
+  <h2 id="skinName"></h2>
+  <div id="skinForms" class="skinOptions" hidden>
+    <button data-form="0">인간형 · 전투복</button><button data-form="1">기계형</button>
+  </div>
+  <h3>도색</h3>
+  <div class="skinOptions coats">
+   <button data-paint="0"><i></i>기본</button>
+   <button data-paint="1"><i></i>빙하</button>
+   <button data-paint="2"><i></i>흑금</button>
+  </div>
+  <h3>전용 칭호</h3>
+  <div class="skinOptions titles"><button data-title="0"></button><button data-title="1"></button><button data-title="2"></button></div>
+  <div class="skinLine skinActions"><a id="skinSeries" target="_blank" rel="noopener">기계형 사면도 ↗</a><button id="skinSave" class="cta">장착</button></div>
+ </section>
+</dialog>
+<dialog id="rankDialog" aria-labelledby="rankTitle">
+<section class="rk-shell">
+ <div class="rk-top">
+  <div><small><i class="slashes"></i> DISTRICT 07</small><h2 id="rankTitle">전적과 랭킹</h2></div>
+  <div id="rankAccount"></div>
+  <button id="rankClose" aria-label="랭킹 닫기">×</button>
+ </div>
+ <div id="rankTabs" role="group" aria-label="순위 종류"></div>
+ <div id="rankStatus" role="status" hidden></div>
+ <div id="rankBody"></div>
+</section>
+</dialog>
+<dialog id="kitSheet" aria-labelledby="sheetTitle"><div class="sheetTop"><i class="slashes"></i><b id="sheetTitle"></b><button aria-label="닫기">×</button></div><div class="specs"></div></dialog>
+<div id="hud" hidden><div id="jamSignal" hidden aria-hidden="true"></div><canvas id="labels"></canvas>
+<div id="quarry" hidden><div><b></b><strong></strong><span></span></div><small></small><i></i></div>
+<canvas id="radar" width="320" height="320"></canvas>
+<div id="scores"><b id="blue">0</b><div><span id="time">15:00</span><small>성장</small></div><b id="red">0</b></div>
+<div id="sectors"><span id="core0" hidden></span><span id="core1" hidden></span><b id="zoneB"><i></i>B</b><b id="zoneA"><i></i>A</b><b id="zoneC"><i></i>C</b></div>
+<div id="coverHint" hidden></div><div id="online" hidden></div><div id="event"></div><div id="prompt"></div>
+<div class="vitals"><img alt="" id="avatar"><div class="status">
+<b id="hp"></b><span id="cap"></span><div id="health"><i></i></div>
+<div id="progress"><b id="level"></b><span id="xp"></span></div><div id="xpTrack"><i></i></div>
+</div></div><div id="levelFlash" hidden></div>
+<div id="powerKeys" role="group" aria-label="정예 스킬" hidden></div>
+<div id="abilityBar"><button id="skill"><strong></strong><span></span></button><button id="alt"><strong></strong><span></span></button><button id="ultimate"><strong></strong><span></span></button></div>
+<div id="energy"><small></small><b></b><span></span></div><div id="equipment"></div>
+<div id="revive" hidden></div><div id="killFeed"></div><div id="teamLog"></div><div id="effects"></div>
+<button id="buildKey"></button><button id="transit" hidden></button>
+<div id="social"><button id="boardKey">전적</button><button id="teamKey">채팅</button><button id="rallyKey">집결</button><button id="alertKey">위험</button></div><div id="esc">TAB &nbsp; 지도 &nbsp; / &nbsp; ESC &nbsp; 일시 정지</div></div>
+<div id="overlay" hidden><section class="modal"><div class="legend"><i class="slashes"></i> DISTRICT &nbsp; 07 <span></span>COLD WARS</div>
+<div class="pauseTitle"><h2></h2><button id="pauseFull" hidden><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5M15 20h5v-5"/></svg><span>전체 화면</span></button></div><div id="guide">
+<section id="practiceTools" hidden>
+<p>레벨 15 · 시간 무제한 · 스킬 즉시 재사용</p>
+<div><button data-practice="reset">표적 복귀</button><button data-practice="raid">아틀라스 소환</button><button id="practiceRescue" data-practice="rescue" hidden>동반 구조 연습</button><button data-practice="assist" id="practiceLink">연계 준비</button></div>
+<div><button data-practice="1">곤충 · 쌍침</button><button data-practice="2">조류 · 천익</button><button data-practice="3">포유 · 철갑</button><button data-practice="4">해양 · 심해</button></div>
+<p id="practiceNote"></p>
+<div id="atlasPhase" role="group" aria-label="아틀라스 단계">
+ <strong>아틀라스 공격 연습</strong>
+ <label><input type="radio" name="raidPhase" id="raidNormal" checked><span>1단계</span></label>
+ <label><input type="radio" name="raidPhase" id="raidHot"><span>2단계</span></label>
+ <label><input type="radio" name="raidPhase" id="raidBreach"><span>3단계</span></label>
+</div>
+<div id="atlasMoves" role="group" aria-label="연습할 공격 선택">
+ <button data-attack="4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 3 6 18m0-18 2 18m6-18-2 18m8-18-6 18"/></svg>천수광선</button>
+ <button data-attack="5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 14h6l-1 8 9-13h-7z"/></svg>천벌</button>
+ <button data-attack="6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3v9l8 5 8-5V3M8 3v7m4-7v10m4-10v7M2 20h20"/></svg>압살</button>
+ <button data-attack="7"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M3 14a9 9 0 0 1 12-10m-4-3 4 3-4 2M21 10A9 9 0 0 1 9 20m4 3-4-3 4-2"/></svg>중력장</button>
+ <button data-attack="8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3zM4 4l2 2m12 0 2-2M4 20l2-2m12 0 2 2"/></svg>신의 심판</button>
+ <button data-attack="9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9a9 9 0 0 1 16 0M4 15a9 9 0 0 0 16 0M2 12h5l5-5 5 5h5M7 12l5 5 5-5"/></svg>코어 붕괴</button>
+</div>
+<div id="zonePractice"><button data-zone="hall">실내 계단</button><button data-zone="bridge">옥상 통로</button><button data-zone="metro">지하철</button></div>
+</section>
+<details id="controlsHelp"><summary>조작법과 승리 조건</summary>
+<div class="how">지름 640m 원형 도시의 남쪽과 북쪽에서 출발합니다. 코어를 잇는 선과 직각으로 서쪽 B, 중앙 A, 동쪽 C 거점이 놓여 있습니다. <b>민트색 캠프</b>에서 경험치와 크레딧을 모으고 <b>A·B·C 거점</b>을 점령하세요. 점령한 거점마다 매초 1점, 적 기체 처치 시 1점을 얻습니다. 12분에 거점 점수로 코어 내구도를 정합니다. 100점 차이까지 10점당 1%, 이후 30점당 1%씩 앞선 팀은 늘고 뒤진 팀은 줄어듭니다(최대 ±15%). <b>12분부터 상대 코어를 파괴하면 즉시 승리</b>합니다. 15분이 지나면 점수가 높은 팀이 이깁니다.</div>
+<div id="keys"></div>
+<div class="how"><b>3·6·9·12레벨</b>에 능력치를 선택하세요. 6레벨부터 궁극기를 쓸 수 있습니다. 정예를 직접 처치해 부품을 모으세요. <b>Z·X·C·V·B</b>로 부위별 스킬을 사용하세요. 각 스킬의 대기시간은 독립적입니다.</div>
+<div class="how"><b>같은 계열 정예 부품 3개</b>로 각성합니다. I에서 연계 상대를 확인하세요. 22m 안에서 두 사람이 3초 이내에 각각 Q·E·R 중 하나를 쓰면 연계기가 발동합니다. 청록색 발판 위에 2초간 서면 옥상으로 올라갑니다. 추락하면 높이에 따라 피해를 받습니다. 건물이 무너지기 전에 F 또는 하강 버튼으로 대피하세요.</div>
+<div class="how"><b>7분에 팔이 여덟 개인 아틀라스가 등장합니다.</b> 공격 경고를 피해 팔을 하나씩 파괴하세요. 체력이 절반으로 줄면 2단계, 20%가 되면 3단계에 진입합니다. 두 번의 충격파를 점프로 피하고 노출된 흉부 코어를 노리세요. 격파한 팀은 코어에 20% 더 큰 피해를 줍니다. 자유 훈련에서는 일시 정지 메뉴에서 단계와 공격을 골라 연습할 수 있습니다.</div>
+</details>
+<div id="viewSettings"><button id="detailMode"></button></div>
+<label for="sense">시점 감도 <input type="range" min="30" max="200" id="sense" value="100"><output>100%</output></label>
+</div><div id="results"></div>
+<div class="actions"><button id="back">선택 화면</button><button id="ok" class="cta"></button></div></section></div>
+<div id="loading" hidden><i class="slashes"></i> 폐허 지구 07 &nbsp; / &nbsp; 전장 진입 중</div></body></html>

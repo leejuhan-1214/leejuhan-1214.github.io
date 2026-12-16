@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111820">
+<meta name="author" content="leejuhan-1214">
+<meta name="robots" content="noimageindex, noarchive">
+<title>COLD WARS · 인간형 사면도</title>
+<link rel="icon" href="../cw.svg">
+<style>
+*{box-sizing:border-box}
+html{font:15px Arial,"Noto Sans KR","Apple SD Gothic Neo",sans-serif;background:#0d131c;color:#f5f7fc}
+body{margin:0;min-height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative;min-width:300px}
+button,a{display:flex;align-items:center;justify-content:center;gap:.68em;color:inherit;font:inherit;text-decoration:none;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:hover,a:hover{color:#9aedff}
+:focus-visible{outline:2px solid #70dcfc;outline-offset:-2px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:1.25em;padding:1em 3.2vw;background:#101925}
+header a:first-child{font:bold italic 1.45em Arial;letter-spacing:-.055em;gap:.23em}
+header a:first-child b{color:#fe573a}
+header h1{display:flex;align-items:center;gap:1.05em;color:#ccdaea;font-size:.98em;margin:0 auto 0 0;font-weight:500}
+header h1:before{content:"";width:1px;height:1.2em;background:#596e7c}
+header button,header #rights{padding:.68em .95em;border:1px solid #405369;font-size:.91em}
+header #rights{color:#bbd4e5;white-space:nowrap}
+header #rights:hover{border-color:#9aedff;color:#9aedff}
+main{display:grid;grid-template-columns:clamp(225px,19vw,335px) minmax(0,1fr);min-height:0;gap:1px;border-block:1px solid #253443;background:#233040}
+aside{background:#0b121b;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:.65em;padding:1.4em;overflow:auto}
+aside>small{font:bold .68em/1.6 Arial;letter-spacing:.18em;color:#95acbe;margin:0 0 .6em}
+nav{display:flex;flex-direction:column;gap:.42em;min-height:0}
+nav a{justify-content:flex-start;position:relative;padding:clamp(9px,2vh,24px) .9em;gap:1em;border-left:3px solid transparent;background:#131f2d}
+nav a:hover{background:#203146}
+nav span{font-size:.84em;color:#9bafc2}
+nav a b{font-size:clamp(14px,1.19vw,25px);letter-spacing:.025em}
+nav a[aria-current="true"]{background:linear-gradient(112deg,#3d2528,#1c1d28);border-color:#ff5e43}
+nav a[aria-current="true"] span{color:#ff9c84}
+#viewport{margin:0;position:relative;background:#d9d7d6;display:grid;place-items:center;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#viewport img{width:100%;height:100%;min-height:0;object-fit:contain;cursor:zoom-in;display:block;user-select:none}
+#viewport.zoom{display:block;cursor:grab}
+#viewport.zoom img{width:max(155%,1536px);height:auto;cursor:grab}
+#viewport.moving img{cursor:grabbing}
+footer{padding-block:1.05em;line-height:1.5}
+#desc{color:#bed0dd;font-size:.94em;word-break:keep-all}
+footer strong{font-size:1em;white-space:nowrap}
+footer div:last-child{display:flex;align-items:center;gap:.98em;margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.9em}
+footer button{width:2.3em;height:1.95em;border:1px solid #405369;font-size:1.25em}
+@media(max-width:850px),(max-height:520px){
+ html{font-size:13px}
+ header,footer{padding:9px 2.5vw;gap:.65em}
+ header button,header #rights{padding:.7em}
+ main{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+ aside{padding:0;overflow:visible}
+ aside>small{display:none}
+ nav{flex-direction:row;gap:1px}
+ nav a{flex-direction:column;flex:1;justify-content:center;padding:.8em 0;gap:.25em;border:0;border-bottom:3px solid transparent}
+ nav a b{font-size:clamp(10px,2.65vw,13px)}
+ footer{flex-wrap:wrap}
+ #desc{order:3;width:100%}
+ #viewport{background:#c7c4c3}
+}
+@media(max-width:520px){header h1{display:none}header button{margin-left:auto}header a:first-child{font-size:1.22em}}
+@media(max-width:480px) and (orientation:portrait){
+ #viewport:not(.zoom) img{width:100%;height:100%;object-fit:contain}
+ #viewport.zoom img{height:100%;width:auto}
+}
+@media(max-height:520px){#desc,nav span{display:none}nav a{padding:.55em 0}header,footer{padding-block:4px}}
+</style>
+</head>
+<body>
+<header><a href="../" aria-label="게임으로 돌아가기">COLD <b>WARS</b></a><h1>인간형 2D 사면도</h1><button id="zoom" aria-pressed="false">확대</button><a id="rights" href="../COPYRIGHT.txt" target="_blank" rel="noopener">© leejuhan-1214</a></header>
+<main>
+<aside><small>HUMAN SERIES　 /　 01</small><nav aria-label="캐릭터"></nav></aside>
+<figure id="viewport"><img id="sheet" draggable="false" alt=""></figure>
+</main>
+<footer><strong id="role"></strong><span id="desc"></span><div><button id="prev" aria-label="이전 사면도">←</button><span id="count" aria-live="polite"></span><button id="next" aria-label="다음 사면도">→</button></div></footer>
+<script>const t=[["K-27","VERGE","설치형 저격수","은백색 머리와 흰 목도리, 왼쪽 어깨부터 길게 내려오는 설원 위장 망토."],["K-09","SHRIKE","고속 검사","붉게 땋은 포니테일과 깃털처럼 겹친 어깨 장갑, 허리의 검은 칼집."],["K-35","KESTREL","공중 기동형","짧은 금발과 호박색 고글, 등 뒤로 겹쳐 접히는 금속 날개."],["K-58","HALO","집중 복구형","백색 단발과 푸른 의료복, 등 뒤의 발광 고리와 치료 패널 네 개."],["K-18","LUNE","쌍낫 반격형","검보라색 긴 머리와 초승달 장식, 양팔 바깥으로 휘는 은빛 쌍낫."]],e=t=>document.getElementById(t),n=e("viewport"),o=e("sheet");let i,c=0;const l=t.map(([t,e])=>{const n=document.createElement("a");return n.href="#"+t,n.innerHTML="<span>"+t+"</span><b>"+e+"</b>",document.querySelector("nav").append(n),n});function s(t,o=.5,i=.5){n.classList.toggle("zoom",t),e("zoom").setAttribute("aria-pressed",String(t)),e("zoom").textContent=t?"한눈에 보기":"확대",n.scrollLeft=o*n.scrollWidth-n.clientWidth/2,n.scrollTop=i*n.scrollHeight-n.clientHeight/2}function r(){c=Math.max(0,t.findIndex(t=>t[0]===location.hash.slice(1)));const[n,i,r,a]=t[c];document.title="COLD WARS · "+i+" 사면도",e("role").textContent=n+"　/　"+r,e("desc").textContent=a,e("count").textContent="0"+(c+1)+" / 05",l.forEach((t,e)=>t.setAttribute("aria-current",String(c===e))),o.alt=i+" 인간형 정면, 왼쪽, 뒷면, 오른쪽",o.src="./"+n+".webp",s(!1)}function a(e){location.hash=t[(c+e+t.length)%t.length][0]}e("prev").onclick=()=>a(-1),e("next").onclick=()=>a(1),e("zoom").onclick=()=>s(!n.classList.contains("zoom")),o.onpointerdown=t=>{t.isPrimary&&(i={x:t.clientX,y:t.clientY,left:n.scrollLeft,top:n.scrollTop},"mouse"===t.pointerType&&o.setPointerCapture(t.pointerId))},o.onpointermove=t=>{i&&"mouse"===t.pointerType&&n.classList.contains("zoom")&&(n.scrollLeft=i.left+i.x-t.clientX,n.scrollTop=i.top+i.y-t.clientY,n.classList.add("moving"))},o.onpointercancel=()=>{i=null,n.classList.remove("moving")},o.onpointerup=t=>{if(!i)return;const e=o.getBoundingClientRect(),c=n.classList.contains("zoom"),l=o.naturalWidth||1536,r=o.naturalHeight||1024,a=c?1:Math.min(e.width/l,e.height/r);Math.hypot(i.x-t.clientX,i.y-t.clientY)<7&&s(!c,.5+(t.clientX-e.left-e.width/2)/(l*a),.5+(t.clientY-e.top-e.height/2)/(r*a)),o.onpointercancel()},addEventListener("hashchange",r),addEventListener("keydown",t=>{"ArrowLeft"===t.key&&a(-1),"ArrowRight"===t.key&&a(1),"Escape"===t.key&&s(!1)}),r();</script>
+</body></html>
