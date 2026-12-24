@@ -56,7 +56,7 @@ i.air{font:500 21px/10px "Segoe UI",sans-serif;transform:rotate(-8deg);margin-to
 .row strong,.row b{color:white;font-size:14px;font-variant-numeric:tabular-nums}
 .row+.row{margin-top:9px}
 .area{padding:13px 16px}
-#area{font-size:14px;font-weight:600}
+#area{font-size:14px;font-weight:600;word-break:keep-all;text-wrap:balance}
 #extent{font-size:12px;color:var(--muted);margin-top:5px}
 #grid{padding:5px 10px;line-height:1.6;font-size:12px;border:1px solid var(--line)}
 #grid[aria-pressed=true]{color:#84f5d8;background:#265654}
@@ -656,7 +656,7 @@ header .top button{font-size:13px;padding:11px 14px}
 
 #labOpen{color:#99fce1;background:#26726665}
 #labOpen:hover{background:#297267}
-#lab{width:min(850px,96vw);max-width:96vw;max-height:94dvh;background:#0c2232f7;padding:18px 24px 20px;border-radius:19px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#487385 #0d2434;line-height:1.52}
+#lab{width:min(1020px,96vw);max-width:96vw;max-height:94dvh;background:#0c2232f7;padding:18px 24px 20px;border-radius:19px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#487385 #0d2434;line-height:1.52}
 #lab::backdrop{background:#04192996}
 #lab [hidden]{display:none!important}
 #lab h2{font-size:21px;margin:3px 0}
@@ -686,7 +686,7 @@ header .top button{font-size:13px;padding:11px 14px}
 #labProgress{width:100%;height:5px;accent-color:#65f5d5;display:block}
 #lab a{color:#82efd7}
 .labWrap{overflow-x:auto;border:1px solid #304c5c;border-radius:12px;scrollbar-width:thin}
-#labTable{width:100%;border-collapse:collapse;table-layout:fixed;min-width:529px;font-size:12px;font-variant-numeric:tabular-nums;text-align:center;background:#102a3b}
+#labTable{width:100%;border-collapse:collapse;table-layout:fixed;min-width:664px;font-size:12px;font-variant-numeric:tabular-nums;text-align:center;background:#102a3b}
 #labTable tr>*{border-bottom:1px solid #c3f3ff12;padding:5px 3px}
 #labTable thead{background:#1b3a4d}
 #labTable tbody th{font-weight:400;color:#b6cfd9}
@@ -711,8 +711,8 @@ header .top button{font-size:13px;padding:11px 14px}
  header .top button[data-abbr]::after{content:attr(data-abbr);font:600 clamp(10px,3.05vw,12px) "Malgun Gothic",sans-serif;letter-spacing:-.4px}
  #lab .labWrap{scroll-snap-type:x proximity}
  #labTable tr>:nth-child(4){scroll-snap-align:center}
- #labTable tr>:nth-child(5){scroll-snap-align:end}
- #lab .labWrap::before{content:'표를 좌우로 밀어 네 배치를 확인하세요  ↔';position:sticky;left:10px;padding:4px 0;display:block;font-size:11px;color:#a7cdde}
+ #labTable tr>:nth-child(6){scroll-snap-align:end}
+ #lab .labWrap::before{content:'표를 좌우로 밀어 다섯 배치를 확인하세요  ↔';position:sticky;left:10px;padding:4px 0;display:block;font-size:11px;color:#a7cdde}
  #area{font-size:10px}
 }
 @media(min-width:761px) and (max-width:860px){
@@ -722,7 +722,7 @@ header .top button{font-size:13px;padding:11px 14px}
 #lab .searchControls{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 #lab .searchControls select{width:auto;margin:0 0 0 9px;padding:4px 9px;min-height:28px;font-size:12px}
 #lab .searchControls label{display:flex;align-items:center}
-#labFinding{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#labFinding{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
 #labFinding div{background:linear-gradient(112deg,#164343,#173647);border-radius:10px;padding:10px 14px}
 #labFinding div+div{background:linear-gradient(112deg,#293b59,#19374c)}
 #labFinding b,#labFinding small{display:block;color:#d0e1ec;font-size:12px;font-weight:500}
@@ -744,6 +744,27 @@ header .top button{font-size:13px;padding:11px 14px}
 #lab .searchControls{gap:6px}
 #labFinding{gap:5px}#labFinding div{padding:8px}#labFinding strong{font-size:15px}#labFinding b,#labFinding small{font-size:11px}
 #lab .searchControls select{padding:4px;font-size:11px;margin-left:4px}
+}
+#lab #labRule{margin:10px 0 6px}
+#labRule b,#labTable tr>:nth-child(6){color:#ffdb93}
+#labTable tr>:nth-child(6){background:#ffd1790b}
+#labFinding div:nth-child(3){background:linear-gradient(125deg,#4b4132,#273744);box-shadow:inset 0 0 0 1px #ffc86b4f}
+#labFinding div:nth-child(3) b{color:#ffdf9e;font-weight:600}
+#labFinding p{grid-column:1/-1;margin:0;color:#c3dce8;word-break:keep-all;font-size:12px}
+#labFinding div{position:relative}
+#labFinding small{word-break:keep-all}
+#labFinding p+p{margin-top:-4px}
+#labFinding p:last-child{color:#c8e6e6}
+#labFinding em{display:block;font-size:11px;font-style:normal;color:#bed4de;margin:5px 0 1px}
+#labFinding #labView{font-size:12px;padding:3px 8px;float:right;background:#ffdb93;color:#223545}
+@media(max-width:760px){
+ #labFinding{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #labFinding div:nth-child(3){grid-column:1/-1}
+ #labFinding div{padding:8px}
+ #labFinding strong{font-size:16px}
+ #labFinding em{font-size:10px}
+ #labFinding b,#labFinding small{font-size:11px}
+ #labTable tr>:first-child{position:sticky;left:0;background:#173548}
 }
 
 </style>
@@ -899,8 +920,9 @@ header .top button{font-size:13px;padding:11px 14px}
    <label>우선 목표<select id="labGoal"><option value="balanced">균형</option><option value="water" selected>침수 면적 최소</option><option value="heat">열섬 완화</option><option value="wind">바람길</option><option value="air">초미세먼지</option></select></label>
   </div>
   <div class="searchControls"><label>침수 기준<select id="labLevel"><option value="1">1 cm</option><option value="5" selected>5 cm</option><option value="10">10 cm</option><option value="30">30 cm</option></select></label>
-    <label>예산 조건별 탐색<select id="labRounds"><option value="4">빠르게 · 4회</option><option value="8" selected>표준 · 8회</option><option value="16">정밀 · 16회</option></select></label>
+    <label>조건별 탐색<select id="labRounds"><option value="4">빠르게 · 4회</option><option value="8" selected>표준 · 8회</option><option value="16">정밀 · 16회</option></select></label>
    </div>
+  <p class="labNote" id="labRule">예산 무시 AI에는 철거와 면적 한도가 적용됩니다. <b>무제한 AI</b>는 세 한도를 모두 풀고 침수 면적을 최소화합니다.</p>
   <details><summary>가정 단가 및 예산 계산</summary>
    <div class="labGrid labFour">
     <label>지상 (만원/m²)<input id="labGround" type="number" value="5" min="0" max="1000" step=".01"></label>
@@ -921,7 +943,7 @@ header .top button{font-size:13px;padding:11px 14px}
    <div class="trialScroll"><table><thead><tr><th>조건</th><th>생성 방식</th><th>억 원</th><th>철거</th><th>시가지 최대 m²</th><th>원본 대비</th><th>최대 m³</th></tr></thead><tbody id="labTrialRows"></tbody></table></div>
   </details>
   <div class="labWrap">
-   <table id="labTable"><thead><tr><th>공통 지표</th><th>원본</th><th>내 배치</th><th>예산 AI</th><th>예산 무시 AI</th></tr></thead><tbody></tbody></table>
+   <table id="labTable"><thead><tr><th>공통 지표</th><th>원본</th><th>내 배치</th><th>예산 AI</th><th>예산 무시 AI</th><th>무제한 AI</th></tr></thead><tbody></tbody></table>
   </div>
   <div id="labDifference"></div>
   <details id="labTimeline" hidden><summary>시간별 시가지 침수와 위치 변화</summary>
@@ -930,7 +952,7 @@ header .top button{font-size:13px;padding:11px 14px}
     <div id="labReadout"></div>
     <p id="labWhen" class="labNote"></p>
   </details>
-  <p class="labNote">예산 무시 AI도 철거·면적 한도를 지킵니다. 수동안에는 한도를 강제하지 않습니다. AI가 상류 유입과 침수 위험을 바탕으로 여러 배치를 만들고 매번 침수·온도·바람·먼지를 계산합니다. 침수 목표는 시가지 최대 침수 면적, 누적 침수 면적×시간, 최대 지표수량 순으로 비교합니다. 탐색한 후보 중에서 고릅니다.</p>
+  <p class="labNote">무제한 AI는 강우 중과 종료 후 30분의 수심 변화를 추적해 유입 경로와 침수 경계 주변을 재배치합니다. 무제한 안은 남은 건물의 옥상·벽면 녹화율을 설정대로 적용합니다. 도로·수역·보호 구역은 유지하고 철거 전 시가지 전체를 매분 측정합니다. 최대 침수 면적이 같으면 누적 침수 면적×시간, 최대 지표수량 순으로 비교합니다. 모든 후보는 침수·온도·바람·먼지 모형으로 검증하며, 결과는 탐색한 후보 중 최선입니다.</p>
   <details><summary>분석 기준과 지도 읽는 법</summary><p class="labNote">초록은 추가 녹지, 파랑은 침수 해소, 주황은 새 침수입니다. 색점은 위치를 나타내며 면적과 비례하지 않습니다. 작은 지도에서 녹지 위치로 이동하거나 열 아래 버튼으로 현재 시점에 배치를 적용하세요. AI 결과는 이 창에서만 보존합니다. 원본은 추가 녹화가 없습니다. 지상 필지는 중심부 20 m, 외곽 80 m입니다. 모든 안은 동일한 80 m 격자에서 평가합니다. 침수는 비가 그친 뒤 30분까지 1분마다 선택한 기준 수심 이상인 면적의 최댓값입니다. 기온과 토양 수분을 고정해 별도 열 실험을 하고, 동일한 차량 위치에서 교통 기여분을 10분간 계산합니다. 지표 온도·풍속·먼지는 기존 시가지에서 평균합니다.</p></details>
  </section>
  <section id="labEnv" hidden>
@@ -1250,7 +1272,7 @@ header .top button{font-size:13px;padding:11px 14px}
 <dialog class="box" id="guide">
  <div class="row"><h2>3D 도시환경 실험실</h2><button id="close" aria-label="닫기">×</button></div>
  <p>같은 면적의 녹지를 물길 주변에 모으거나 도시 곳곳에 나누면 침수와 바람길이 어떻게 달라질까요? 같은 지형과 기상 조건에서 배치만 바꿔 비교해 보세요.</p>
- <p>‘AI 배치’에서 예산·철거·면적 한도를 정하고 두 안을 계산하세요. 예산 무시안도 철거와 면적 한도를 따릅니다. 작은 지도를 누르면 녹지로 이동합니다. 4번 자리는 확인 중인 안으로 바뀝니다. ‘AI 배치 → 내 배치 → 지도에 적용’으로 돌아갈 수 있습니다.</p>
+ <p>‘AI 배치’에서 세 가지 AI 안을 계산하세요. 예산 AI는 세 한도를 모두 적용하고, 예산 무시 AI는 철거와 면적만 제한합니다. 무제한 AI는 허용 필지 전체에서 세 한도 없이 시가지 최대 침수를 줄입니다. 작은 지도를 누르면 녹지로 이동합니다. 4번 자리는 확인 중인 안으로 바뀝니다. ‘AI 배치 → 내 배치 → 지도에 적용’으로 돌아갈 수 있습니다.</p>
  <p>‘환경 설정’에서 관측값, 수종, 옥상·벽면 녹화율, 시각을 바꿔 보세요. ‘미세먼지’는 10분 동안 교통으로 더해지는 PM2.5 추정치입니다. 학교·지역의 실측 농도와 다를 수 있습니다.</p>
  <dl><dt>회전 · 기울기</dt><dd>드래그</dd><dt>이동</dt><dd>우클릭 드래그 · WASD</dd>
  <dt>확대 · 축소</dt><dd>휠 · 두 손가락</dd><dt>셀 정보</dt><dd>실험 구역 안을 클릭</dd>
@@ -2306,17 +2328,36 @@ function createCoast(scene) {
     ctx.fillStyle='black';
     ctx.fillRect(0,0,2048,2048);
     ctx.setTransform(1/6,0,0,1/6,1024,1024);
+    // Blue marks paved forecourts outside the study mesh. Draw these first
+    // to preserve the footprint and shadow channels sampled by the water.
+    function forecourt(b){
+      if(b.cell>=0)return 0;
+      if(b.style==='tower')return 16;
+      if(b.style==='warehouse')return 13;
+      return b.style==='commercial'&&b.h>22?10:0;
+    }
+    ctx.fillStyle='rgb(0,0,229)';
+    for(const b of buildings){
+      const apron=forecourt(b);
+      if(!apron)continue;
+      ctx.save();
+      ctx.translate(b.x,b.y);
+      ctx.rotate(b.angle||0);
+      ctx.fillRect(-b.w/2-apron,-b.d/2-apron,b.w+2*apron,b.d+2*apron);
+      ctx.restore();
+    }
     for(const b of buildings){
       ctx.save();
       ctx.translate(b.x,b.y);
       ctx.rotate(b.angle||0);
       const width=b.w+9,depth=b.d+9;
-      ctx.fillStyle='rgb(188,0,0)';
+      const paved=forecourt(b)>0;
+      ctx.fillStyle=paved?'rgb(188,0,229)':'rgb(188,0,0)';
       ctx.fillRect(-width/2,-depth/2,width,depth);
-      ctx.strokeStyle='rgb(110,0,0)';
+      ctx.strokeStyle=paved?'rgb(110,0,229)':'rgb(110,0,0)';
       ctx.lineWidth=1.5;
       ctx.strokeRect(-width/2,-depth/2,width,depth);
-      ctx.fillStyle='rgb(165,126,0)';
+      ctx.fillStyle=paved?'rgb(165,126,229)':'rgb(165,126,0)';
       ctx.fillRect(-b.w/2-1.2,-b.d/2-1.2,b.w+2.4,b.d+2.4);
       ctx.restore();
     }
@@ -2372,6 +2413,18 @@ function createCoast(scene) {
   const analysis={value:0};
   const illumination=typeof cityRadiance!=='undefined'?cityRadiance:{};
   const uniforms={...illumination,uShade:{value:shadeMap},uNoise:{value:tex},uCover:{value:landMap},uStudy:{value:0},uAnalysis:analysis,uParcels:{value:pavingMap},uPlanting:{value:treeMap}};
+  // Continuous material field on both sides of the waterline. A sandy
+  // inlet gets a light bottom, while the same rocky point extends offshore.
+  // Metres, east/north. Independent of the moving wave texture and the DEM.
+  const coastalShader=`
+    vec4 coastBed(vec2 metres){
+      vec2 p=mat2(.8,.6,-.6,.8)*metres;
+      vec4 cape=texture2D(uNoise,p*.000012+vec2(.41,.32));
+      vec4 banks=texture2D(uNoise,p*.000043+.006*(cape.ba-.5));
+      float exposed=smoothstep(.378,.578,.58*cape.x+.42*banks.y);
+      return vec4(exposed,banks.r,.59*cape.g+.41*banks.a,banks.b);
+    }
+  `;
   land.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,uniforms);
     shader.vertexShader='attribute vec4 shelter; attribute vec2 fringe; uniform vec3 uSolarDir; varying vec2 vFringe,vShelter; varying vec3 terrainP;\n'+shader.vertexShader.replace(
@@ -2384,9 +2437,10 @@ function createCoast(scene) {
       uniform sampler2D uNoise, uCover, uParcels, uPlanting, uShade;
       varying vec2 vShelter;
       varying vec2 vFringe;
-      uniform float uStudy, uAnalysis, uLightDay, uCloudCover;
+      uniform float uStudy, uAnalysis, uLightDay, uCloudCover, uWet;
       uniform vec3 uSolarDir;
       varying vec3 terrainP;
+      ${coastalShader}
       float fbm(vec2 p){
         return dot(vec4(texture2D(uNoise,p*.00034).r, texture2D(uNoise,p*.0013).g,
              texture2D(uNoise,p*.0052).b, texture2D(uNoise,p*.016).a), vec4(.4,.28,.2,.12));
@@ -2406,43 +2460,47 @@ function createCoast(scene) {
       vec3 forest=mix(vec3(.038,.109,.102),vec3(.284,.348,.193),variation);
       float woods=smoothstep(.28,.78,broad.g+large*.34+min(1.,elevation*.009)*.73-.25);
       vec3 grass=mix(meadow,forest,woods);
-      // Warped contours change material and vegetation at exposed ridges.
-      vec2 fold=(q+63.*(broad.gb-.5))*vec2(.000097,.000071);
-      float lode=texture2D(uNoise,fold+vec2(.00017*elevation,.02*large)).g;
-      vec2 scaleUV=vec2(.672*q.x+.74*q.y,elevation*1.45+.17*q.y+16.*(lode-.5)+8.*(large-.5));
-      float veins=texture2D(uNoise,scaleUV*vec2(.00034,.00154)+.0026*lode).b;
-      // Bent bedding planes on exposed stone. The high-frequency surface
-      // relief fades with the pixel footprint to limit noise at altitude.
-      vec2 strike=vec2(scaleUV.x+18.*lode,scaleUV.y*.41+q.x*.07);
-      vec4 shale=texture2D(uNoise,strike*vec2(.00109,.0038));
+      // Outcrops cut across slopes. Vegetation gathers in sheltered folds
+      // and the rock face breaks into tilted strata along the same strike.
+      vec2 strata=mat2(.72,.694,-.694,.72)*(q+87.*(broad.ba-.5));
+      vec4 fold=texture2D(uNoise,strata*vec2(.000051,.000103)+vec2(.11,.07));
+      float lode=fold.g;
+      float gully=1.-smoothstep(.025,.24,abs(lode-.44+.2*(large-.5)));
+      vec2 strike=strata+vec2(22.*fold.b,.49*elevation+47.*fold.r+7.*large);
+      float veins=texture2D(uNoise,strike*vec2(.000196,.000472)).b;
+      vec4 shale=texture2D(uNoise,(strike+8.*veins)*vec2(.00085,.0024));
       float seam=1.-smoothstep(.01,.19,abs(.6*shale.r+.4*veins-.48));
-      float apron=smoothstep(.34,.78,veins+.16*(lode-.5))*(1.-steep);
-      vec3 cliff=mix(vec3(.142,.157,.175),vec3(.648,.592,.492),veins*.38+large*.25+.37*lode);
-      cliff*=.82+.34*shale.g+.23*apron-.18*seam;
-      float rock=smoothstep(.218,.568,steep*.78+lode*.223+elevation*.00052+.285*(veins-.5));
+      float apron=smoothstep(.35,.76,veins+.19*(lode-.5))*(1.-steep);
+      vec3 cliff=mix(vec3(.166,.194,.205),vec3(.594,.555,.489),veins*.36+large*.25+.39*lode);
+      cliff*=.846+.31*shale.g+.147*apron-.137*seam;
+      float rock=smoothstep(.192,.521,steep*.83+elevation*.00052+.193*fold.b+.168*(veins-.5)-.103*gully);
       float canopy=texture2D(uNoise,q*.00086+.002*large).g;
       vec4 grove=texture2D(uNoise,q*.000394+vec2(.008*canopy,.005*large));
       float crowns=smoothstep(.18,.84,.53*grove.x+.31*canopy+.16*mottling);
       grass*=.78+.32*fine.g+.115*canopy+woods*(crowns-.5)*.56;
       grass=mix(grass,cliff,rock);
-      float ravine=.5+.55*dot(upN,uSolarDir)*uLightDay;
-      grass*=mix(1.,.57+.62*ravine,smoothstep(20.,120.,elevation));
-      grass*=1.-.14*vShelter.y;
-      float surfSlope=steep*.92+.33*grove.z+.31*large+.24*broad.g;
-      float headland=smoothstep(.455,.715,surfSlope)*(1.-smoothstep(8.,24.,elevation));
-      vec3 dry=mix(vec3(.843,.793,.671),vec3(.605,.554,.447),mottling);
+      float ravine=.5+.5*dot(upN,uSolarDir)*uLightDay;
+      float upland=smoothstep(21.,125.,elevation);
+      grass*=mix(1.,(.64+.63*ravine)*(1.-.18*gully),upland);
+      grass*=1.-.21*vShelter.y;
+      vec4 bed=coastBed(q);
+      float surfSlope=steep*1.9+.79*bed.x+.26*grove.z+.31*(large-.5);
+      float headland=smoothstep(.28,.76,surfSlope);
+      vec3 dry=mix(vec3(.877,.815,.698),vec3(.59,.539,.438),mottling);
       float margin=min(min(q.x,q.y),min(640.-q.x,640.-q.y));
-      float tideMark=1.-smoothstep(.06,.81,elevation+.37*(fine.r-.5)+.35*(grove.x-.5));
-      vec3 damp=dry*mix(vec3(1.),vec3(.61,.655,.682),tideMark);
-      damp=mix(damp,cliff*(.61+.31*grove.g),headland);
-      vec3 soil=mix(damp,grass,smoothstep(.36,3.7,elevation+4.4*(large-.5)+1.2*(mottling-.5)-1.7*(broad.b-.5)));
-      // A walking and cycling route follows the dry bank, with occasional
-      // meandering connections towards the nearby neighbourhood.
+      float tideMark=1.-smoothstep(.04,1.15,elevation+.37*(fine.r-.5)+.57*(grove.x-.5));
+      vec3 damp=dry*mix(vec3(1.),vec3(.56,.618,.66),tideMark);
+      vec3 shingle=cliff*(.63+.58*grove.g-.25*tideMark);
+      damp=mix(damp,shingle,headland);
+      float zone=elevation+4.4*(large-.5)+1.2*(mottling-.5)-2.1*(bed.w-.5)+headland;
+      vec3 soil=mix(damp,grass,smoothstep(.45,3.2,zone));
+      // Promenades follow the gentle developed banks. Exposed outcrops,
+      // steep ravines and unbuilt stretches interrupt the manicured verge.
       if(margin<0.&&vFringe.y<385.&&vFringe.x<210.){
         float inland=vFringe.x;
-        float beach=(1.-smoothstep(15.,38.,inland+24.*(large-.5)+24.*(broad.g-.5)))*(1.-headland);
-        float access=(1.-smoothstep(250.,384.,vFringe.y))*(1.-smoothstep(.026,.083,steep));
-        soil=mix(soil,mix(vec3(.63,.581,.463),damp,.79),beach*access*.87);
+        float beach=(1.-smoothstep(14.,39.,inland+21.*(large-.5)+47.*(bed.w-.5)))*(1.-headland);
+        float access=(1.-smoothstep(183.,371.,vFringe.y))*(1.-smoothstep(.022,.078,steep))*(1.-smoothstep(.39,.92,bed.x));
+        soil=mix(soil,mix(vec3(.63,.581,.463),damp,.79),beach*access*.85);
         float promenade=inland-52.+9.*sin(q.x*.016)+6.*sin(q.y*.023)+12.*(broad.g-.5);
         float grassVerge=1.-smoothstep(10.,24.,abs(promenade)+6.*large);
         soil=mix(soil,vec3(.32,.402,.20)*(.72+large*.48),grassVerge*access*.43);
@@ -2454,10 +2512,48 @@ function createCoast(scene) {
         soil=mix(soil,vec3(.7,.626,.522),access*max(walk,branch));
         soil=mix(soil,vec3(.492,.278,.195),access*cycle*.83);
       }
+      // The channel widens across the sandbar. Mottled mud and reed patches
+      // soften the bank where the ribbon meets the tidal shelf.
+      if(q.y< -190.&&q.y> -580.&&abs(q.x)<440.){
+        float axis=-8.+192.*sin(14.*(42.+q.y/20.)/128.);
+        float toBank=abs(q.x-axis)+44.*(bed.w-.5)+31.*(grove.z-.5);
+        float silt=(1.-smoothstep(92.,166.,toBank))*(1.-smoothstep(1.4,5.1,elevation))*
+                   smoothstep(-580.,-450.,q.y)*(1.-smoothstep(-345.,-190.,q.y));
+        vec3 marsh=mix(vec3(.235,.244,.193),vec3(.395,.416,.262),crowns);
+        soil=mix(soil,marsh*(.78+.43*large),silt);
+      }
       vec2 parcelUV=(q+vec2(6144.))/12288.;
-      vec2 property=texture2D(uParcels,parcelUV).rg;
-      if(min(parcelUV.x,parcelUV.y)<0.||max(parcelUV.x,parcelUV.y)>1.)property=vec2(0.);
-      soil=mix(soil,vec3(.51,.508,.475),property.r);
+      vec3 property=texture2D(uParcels,parcelUV).rgb;
+      if(min(parcelUV.x,parcelUV.y)<0.||max(parcelUV.x,parcelUV.y)>1.)property=vec3(0.);
+      float paved=smoothstep(.103,.824,property.b)*(1.-uAnalysis)*float(margin<0.);
+      float footprint=max(length(dFdx(q)),length(dFdy(q)));
+      float approach=property.r;
+      float thresholdAA=min(.21,.5*fwidth(approach));
+      vec3 plaza=mix(vec3(.372,.384,.392),vec3(.536,.524,.491),.52*large+.31*broad.a+.17*mottling);
+      soil=mix(soil,plaza,smoothstep(.103,.824,property.b));
+      soil=mix(soil,vec3(.51,.508,.475),approach);
+      if(paved>.001){
+        // The footprint falls away from each facade into the public walk.
+        // A granite edge and a narrow drainage course follow that perimeter.
+        float course=abs(approach-.24);
+        float trim=1.-smoothstep(.021,.063+thresholdAA,course);
+        float groove=1.-smoothstep(.008,.034+thresholdAA,abs(approach-.14));
+        float edging=(.136*trim-.142*groove)*(1.-smoothstep(.09,.21,thresholdAA));
+        float joints=0.;
+        if(footprint<1.1){
+          // 1.2 m x 0.8 m staggered paving units. Fade the seams before
+          // their projected width is too small to sample at skyline scale.
+          vec2 slab=q/vec2(1.2,.8);
+          slab.x+=.5*mod(floor(slab.y),2.);
+          vec2 edgeDist=(.5-abs(fract(slab)-.5))*vec2(1.2,.8);
+          float grout=1.-smoothstep(.007,.022+.48*footprint,min(edgeDist.x,edgeDist.y));
+          float tone=fract(dot(floor(slab),vec2(.4471,.7821)))-.5;
+          joints=(.066*tone-.19*grout/(1.+6.*footprint))*(1.-smoothstep(.22,1.1,footprint));
+        }
+        float contact=smoothstep(.023,.401,property.g);
+        float apronShade=.078*smoothstep(.17,.69,approach)+.24*contact;
+        soil*=1.+paved*(edging+joints-apronShade-.125*uWet);
+      }
       vec2 atlasUV=(q+vec2(1160.,840.))/2560.;
       vec2 wideUV=(q+vec2(4640.,3920.))/10240.;
       bool inner=all(greaterThanEqual(atlasUV,vec2(0.)))&&all(lessThan(atlasUV,vec2(1.)));
@@ -2466,6 +2562,7 @@ function createCoast(scene) {
       if(design>.5&&margin<0.){
         soil=mix(grass,vec3(.08,.38,.15),.67);
         property.g=0.;
+        paved=0.;
       }
       if(margin>=-.001){
         vec4 tag=texture2D(uCover,q/640.);
@@ -2503,7 +2600,8 @@ function createCoast(scene) {
       // Screen derivatives of relief yield a consistent tangent frame on
       // the plain, mountain folds, and steep cliffs, including grid seams.
       float relief=mix(.22*grove.x+.43*crowns,1.7*shale.g+.84*veins-.48*seam,rock);
-      float lift=relief*(1.-property.r)*(1.-uAnalysis)*(1.-uStudy)*smoothstep(.1,4.,elevation);
+      relief+=upland*(2.7*fold.b-3.7*gully+1.4*veins);
+      float lift=relief*(1.-max(property.r,paved))*(1.-uAnalysis)*(1.-uStudy)*smoothstep(.1,4.,elevation);
       vec3 dPdx=dFdx(-vViewPosition),dPdy=dFdy(-vViewPosition);
       vec3 Ucross=cross(dPdy,normal),Vcross=cross(normal,dPdx);
       float detP=dot(dPdx,Ucross);
@@ -2552,6 +2650,10 @@ function createCoast(scene) {
       uniform float uAnalysis, uCloudCover,uTide,uWet;
       uniform sampler2D uParcels,uShade;
       uniform vec4 uFerry;
+      ${coastalShader}
+      #ifdef STREAM
+        varying float bankEdge;
+      #endif
       void main(){
         vec2 uv=eye.xz;
         #ifdef STREAM
@@ -2572,7 +2674,11 @@ function createCoast(scene) {
         float foot=max(length(dFdx(uv)),length(dFdy(uv)));
         vec2 fetch=mat2(.83,.558,-.558,.83)*uv;
         vec4 chops=texture2D(uNoise,(fetch-vec2(1.6,.45)*uTide+mid.rb*2.2)*vec2(.003,.0011));
+        // Long, wind-aligned facets still resolve when the individual ripples
+        // have mipmapped away. Keep their wavelength in world coordinates.
+        vec4 facets=texture2D(uNoise,(fetch-vec2(1.25,2.15)*uTide+9.*(big.ba-.5))*vec2(.000224,.000384));
         vec2 disp=(big.xy-.5)*.045+(mid.xy-.5)*.105+(wave.xy-.5)*.16+(detail.zw-.5)*.20;
+        disp+=(facets.xy-.5)*vec2(.072,.094)*(.57+.43*aerial);
         disp+=(chops.rg-.5)*vec2(.166,.087)*(1.+.39*uWet);
         disp+=vec2(sin(p)+.65*sin(q),cos(p)-.65*cos(q))*.041*(1.-smoothstep(180.,850.,rangeM));
         if(uWet>.01&&rangeM<125.){
@@ -2590,18 +2696,30 @@ function createCoast(scene) {
         vec3 reflected=reflect(-v,normal);
         float fresnel=.018+.982*pow(1.-clamp(dot(normal,v),0.,1.),4.5);
         float d=max(0.,depth+(big.r-.5)*.73+(mid.g-.5)*.47+(chops.z-.5)*.33);
-        float shelf=texture2D(uNoise,uv*.000054+big.xy*.0057).r;
-        float reef=mid.r*.29+big.g*.39+chops.g*.32;
-        float clarity=clamp(.4+.7*shelf+.61*(reef-.5),0.,1.);
-        float attenuation=max(.0,d*(.82+.98*(1.-clarity))*(1.-.18*v.y)+.54*(reef-.5));
-        vec3 sand=mix(vec3(.192,.401,.36),vec3(.454,.692,.594),clarity);
-        vec3 lagoon=mix(vec3(.043,.285,.359),vec3(.042,.475,.5),clarity);
-        vec3 deep=mix(vec3(.026,.17,.282),vec3(.056,.304,.454),.26*big.b+.58*shelf+.16*mid.y);
+        vec2 en=eye.xz*vec2(1.,-1.);
+        vec4 bed=coastBed(en);
+        float shelf=bed.z;
+        float reef=.24*bed.w+.37*big.g+.39*bed.y;
+        float rocks=bed.x*smoothstep(.29,.69,reef+.13*(big.a-.5));
+        float clarity=clamp(.29+.92*shelf+.76*(reef-.5)-.29*rocks,0.,1.);
+        float attenuation=max(.0,d*(.86+.99*(1.-clarity))*(1.-.18*v.y)+.76*(reef-.5));
+        vec3 sand=mix(vec3(.211,.418,.372),vec3(.512,.724,.625),clarity);
+        vec3 lagoon=mix(vec3(.045,.294,.353),vec3(.043,.543,.562),clarity);
+        vec3 deep=mix(vec3(.023,.163,.281),vec3(.05,.31,.469),.19*big.b+.67*shelf+.14*mid.y);
         vec3 shallows=mix(lagoon,sand,exp(-.57*attenuation));
-        vec3 sea=mix(deep,shallows,exp(-.112*attenuation));
+        shallows=mix(shallows,vec3(.063,.173,.201)+.069*big.g,rocks*.79);
+        vec3 sea=mix(deep,shallows,exp(-.103*attenuation));
+        // Fine suspended sediment fans out past the river mouth. Its plume
+        // crosses the seam between the channel and sea in map coordinates.
+        vec2 delta=en-vec2(157.,-452.);
+        float reach=-delta.y;
+        float plumeEdge=abs(delta.x-.31*reach+47.*(bed.y-.5)+12.*(big.b-.5));
+        float plume=(1.-smoothstep(.33,1.,plumeEdge/(103.+.32*max(0.,reach))))*
+                    smoothstep(-120.,-22.,reach)*(1.-smoothstep(66.,413.,reach));
+        sea=mix(sea,vec3(.112,.324,.331)+.046*big.g,plume*.76);
         float caustics=1.-smoothstep(.02,.12,abs(chops.z*.65+wave.g*.35-.45));
         sea+=vec3(.072,.087,.049)*caustics*exp(-.26*d)*(1.-aerial)*(1.-uCloudCover);
-        sea*=.91+.09*wave.b+.087*chops.x;
+        sea*=.879+.09*wave.b+.087*chops.x+.065*facets.g;
         vec3 skyWater=mix(vec3(.157,.41,.675),vec3(.695,.814,.902),1.-smoothstep(.01,.56,reflected.y));
         sea=mix(sea,skyWater,.069+.75*fresnel+.25*(1.-smoothstep(-.28,.2,reflected.y)));
         vec3 sunray=uSolarDir.y>=0.?uSolarDir:-uSolarDir;
@@ -2610,31 +2728,37 @@ function createCoast(scene) {
         float tilt=clamp(dot(halfDir,normal),0.,1.);
         float waveSlope=1.-tilt*tilt;
         float unresolved=smoothstep(.45,11.,foot);
-        float spread=.006+.046*unresolved+.023*uWet;
-        float glimmer=exp(-waveSlope/spread)*mix(.82,.12,unresolved);
+        float spread=.007+.058*unresolved+.023*uWet;
+        float glimmer=exp(-waveSlope/spread)*mix(.82,.16,unresolved);
         float flash=exp(-waveSlope/(.001+.005*unresolved));
-        float reflection=exp(-max(0.,1.-halfDir.y)*9.);
-        float shear=smoothstep(.23,.89,.58*chops.y+.42*mid.r);
-        // Distinct wave facets break up the broad specular path at altitude.
+        float reflection=exp(-max(0.,1.-halfDir.y)*8.);
+        float shear=smoothstep(.21,.84,.42*facets.y+.32*chops.y+.26*mid.r);
         vec3 sparkle=mix(vec3(.46,.66,1.),uSkyTint,uLightDay);
-        // A long-tailed lobe approximates the occasional steeper facets
-        // between wave crests. Its orientation follows the real sun path.
-        float glintLobe=.118/(.118+waveSlope);
+        float glintLobe=.137/(.137+waveSlope);
+        float facetsLit=smoothstep(.616,.817,.56*facets.z+.29*big.w+.15*mid.x);
         float flecks=smoothstep(.64,.88,mid.y*.62+chops.b*.38)*(.041+.225*reflection);
-        flecks+=glintLobe*glintLobe*(.048+.39*shear*shear+3.2*flecks)*(.54+.46*aerial);
-        sea+=sparkle*(glimmer+flash*(.21+.73*shear)+flecks+reflection*(.026+.059*shear))*(1.-uCloudCover*.97);
-        float breaker=smoothstep(.68,.93,detail.g*.42+wave.b*.29+mid.y*.38)*smoothstep(.8,5.,d);
-        sea+=vec3(.073,.086,.092)*breaker*(.6+1.5*uWet);
+        flecks+=glintLobe*glintLobe*(.045+.37*shear*shear+3.2*flecks)*(.54+.46*aerial);
+        flecks+=facetsLit*facetsLit*(.047+glintLobe*.24+.26*reflection)*unresolved;
+        sea+=sparkle*(glimmer+flash*(.21+.73*shear)+flecks+reflection*(.022+.073*shear))*(1.-uCloudCover*.97);
+        float breaker=smoothstep(.707,.918,facets.b*.51+wave.b*.21+mid.y*.33)*smoothstep(.8,5.,d);
+        sea+=vec3(.073,.086,.092)*breaker*(.56+1.55*uWet);
         sea=mix(sea,vec3(.124,.234,.296)+.089*big.x,uCloudCover*.51);
-        float foam=(1.-smoothstep(.012,.39,abs(depth-.055)))*(.25+.22*detail.y)*(1.-.33*aerial);
-        float surge=depth*4.16+mid.b*3.2+uTide*1.59+chops.r*1.15;
+        // Wave crests run up the depth gradient and break over the reef.
+        // Integrate narrow bands into a mean froth cover in distant views.
+        float wash=depth+.32*(big.y-.5)+.22*(mid.g-.5);
+        float foam=(1.-smoothstep(.03,.54,abs(wash-.102)))*(.17+.26*detail.y+.14*bed.x);
+        float surge=wash*4.12+mid.b*2.36+uTide*1.59+facets.r*1.55;
         float curl=.5+.5*cos(surge);
         float curlAA=1.-smoothstep(1.25,4.1,fwidth(surge));
-        foam+=smoothstep(.49,.82,reef)*(1.-smoothstep(.06,.72,d))*.39;
-        foam+=mix(.13,smoothstep(.76,1.,curl),curlAA)*(1.-smoothstep(.18,1.8,d))*(.13+.42*detail.g);
+        float broken=smoothstep(.354,.695,.45*big.r+.3*facets.b+.25*chops.a);
+        foam+=broken*(1.-smoothstep(.1,1.92,d))*(.124+.24*rocks);
+        foam+=mix(.17,smoothstep(.735,.994,curl),curlAA)*(1.-smoothstep(.19,2.72,d))*(.094+.55*broken);
+        foam*=1.-.82*plume;
         #ifdef STREAM
-          foam+=.31*smoothstep(.65,.95,wave.b)*smoothstep(.22,.55,mid.r);
-          sea=mix(sea,vec3(.057,.232,.243),.29);
+          foam+=.23*smoothstep(.65,.95,wave.b)*smoothstep(.22,.55,mid.r);
+          sea=mix(sea,vec3(.088,.266,.255),.43*(1.-plume));
+          float wetEdge=smoothstep(.57,.995,bankEdge+.26*(big.b-.5)+.2*(mid.x-.5));
+          sea=mix(sea,vec3(.181,.268,.22)+.062*big.a,wetEdge*.79);
         #endif
         sea=mix(sea,vec3(.82,.942,.952),min(.84,foam));
         // Short, wave-distorted hull reflection and lee-side shadow.
@@ -2680,11 +2804,13 @@ function createCoast(scene) {
             sea=mix(sea,skyline,.48*cover*(1.-smoothstep(690.,1050.,rangeM))*(1.-smoothstep(.42,.73,v.y)));
           }
         }
-        vec3 haze=mix(vec3(.075,.14,.239),vec3(.745,.85,.919),uLightDay);
+        vec3 haze=mix(vec3(.075,.14,.239),mix(vec3(.669,.805,.915),vec3(.58,.67,.736),uCloudCover),uLightDay);
         sea=mix(sea,mix(haze,vec3(.975,.582,.408),.56*uTwilight),fogAmt);
         float alpha=1.;
         #ifdef STREAM
-          alpha=smoothstep(-492.,-368.,-eye.z+wave.a*9.);
+          float mouth=smoothstep(-493.,-355.,en.y+19.*(big.b-.5)+9.*(mid.a-.5));
+          float edge=bankEdge+.057*(big.r-.5)+.044*(mid.b-.5);
+          alpha=mouth*(1.-smoothstep(mix(.61,.943,mouth),1.,edge));
         #endif
         gl_FragColor=vec4(pow(mix(sea,vec3(.095,.195,.291),uAnalysis*.86),vec3(2.2)),alpha);
         #include <colorspace_fragment>
@@ -2708,12 +2834,13 @@ function createCoast(scene) {
     const half=(56+3*noise(y*.024,8)+3*noise(y*.054,5)+41*(1-smoothstep(y,-505,-350)))/Math.sqrt(1+slope*slope);
     path.push({x,y,z,dx:half,dy:-slope*half});
   }
-  const riverVertices=[],riverIndices=[],riverDepth=[];
+  const riverVertices=[],riverIndices=[],riverDepth=[],riverEdge=[];
   path.forEach(({x,y,z,dx,dy},i)=>{
     for (let j=0;j<=6;j++) {
       const f=j/3-1;
       const px=x+f*dx,py=y+f*dy;
       riverVertices.push(px,z+.02,-py);
+      riverEdge.push(Math.abs(f));
       const bed=ground(px,py);
       const riverWeight=smoothstep(y,-455,-300);
       riverDepth.push(lerp(-bed,Math.max(2,11-6*f*f),riverWeight));
@@ -2726,16 +2853,19 @@ function createCoast(scene) {
   const riverGeo=new THREE.BufferGeometry();
   riverGeo.setAttribute('position',new THREE.Float32BufferAttribute(riverVertices,3));
   riverGeo.setAttribute('riverDepth',new THREE.Float32BufferAttribute(riverDepth,1));
+  riverGeo.setAttribute('riverEdge',new THREE.Float32BufferAttribute(riverEdge,1));
   riverGeo.setIndex(riverIndices);
   riverGeo.computeVertexNormals();
   const riverMat=new THREE.ShaderMaterial({
     defines:{STREAM:1},uniforms:ocean.uniforms,fragmentShader:ocean.fragmentShader,
     vertexShader:`
-      attribute float riverDepth;
+      attribute float riverDepth,riverEdge;
+      varying float bankEdge;
       varying vec3 eye;
       varying float depth;
       void main(){
         depth=riverDepth;
+        bankEdge=riverEdge;
         eye=position;
         gl_Position=projectionMatrix*viewMatrix*vec4(eye,1.);
       }`
@@ -2764,7 +2894,7 @@ function createCoast(scene) {
       varying vec3 direction;
       void main(){
         vec3 d=normalize(direction);
-        vec3 blue=mix(vec3(.745,.85,.919),vec3(.116,.398,.735),pow(smoothstep(.0,.76,d.y),.55));
+        vec3 blue=mix(vec3(.669,.805,.915),vec3(.106,.362,.721),pow(smoothstep(.0,.76,d.y),.55));
         vec2 uv=d.xz/max(.015,d.y+.019);
         float cloud=texture2D(uNoise,uv*.009).r*.54+texture2D(uNoise,uv*.018).r*.26+
           texture2D(uNoise,uv*.036).a*.14+texture2D(uNoise,uv*.073).g*.06;
@@ -2836,11 +2966,14 @@ function createCoast(scene) {
           float cloud=.307+.71*(n-.45)-length(p*vec3(.84,1.093,.97));
           float a=clamp(cloud*3.4,0.,1.)*(1.-density);
           float glow=.5*dot(p,uSolarDir)+.55*p.y+.34*(n-.5);
-          color+=a*mix(vec3(.265,.414,.604),vec3(1.,.994,.989),smoothstep(-.24,.194,glow));
+          color+=a*mix(vec3(.29,.431,.619),vec3(1.,.994,.989),smoothstep(-.24,.186,glow));
           density+=a;
         }
+        // High, distant puffs pick up more of the same blue horizon haze.
+        float cameraRange=1./gl_FragCoord.w;
         color*=mix(vec3(.009,.021,.054),vec3(1.),uLightDay)*uSkyTint;
-        gl_FragColor=vec4(color/max(.01,density),density*.83*(1.-uAnalysis)*smoothstep(850.,2250.,1./gl_FragCoord.w));
+        color=mix(color,vec3(.405,.627,.83)*density,.38*smoothstep(3300.,9900.,cameraRange)*uLightDay);
+        gl_FragColor=vec4(color/max(.01,density),density*.83*(1.-uAnalysis)*smoothstep(850.,2250.,cameraRange));
         #include <colorspace_fragment>
       }`
   });
@@ -3089,7 +3222,8 @@ function createArchitecture(scene, buildings) {
   const brick = ['#cd8366','#a9654c','#bc9476','#c3ada1','#9c6559','#d1ad98'];
   const steel = ['#b6cbd0','#ebebdf','#8b9eae','#e1d3b7','#9bada7'];
   const metal = ['#305677','#6598af','#807b71','#d1d6d3','#9a4f3e','#366875'];
-  const roofing = ['#6a757f', '#889298', '#ded8c9', '#8d9f9f', '#c1c9c7', '#b8b8b1'];
+  const roofing = ['#63717c', '#808a91', '#b6aa95', '#79908f', '#a2aaa9', '#a09e99',
+                   '#82817a', '#a89a86', '#798272', '#798894', '#726f6c', '#b7b8b4'];
   const tiles = ['#7f564a', '#b17b62', '#675346', '#7e4036', '#696967', '#405669', '#847667'];
 
   // Each address receives a stable stream, independent of draw or loading order.
@@ -3228,8 +3362,13 @@ function createArchitecture(scene, buildings) {
       ctx.fillText(signs[i],128,27);
       ctx.setTransform(1,0,0,1,x,y+512);
       const roof=roofing[Math.floor(random()*roofing.length)];
-      box(0,0,256,128,'#d6d6ce');
+      box(0,0,256,128,i%3===0?'#aeb4b3':'#bab9b1');
       box(6,5,244,118,roof);
+      // Runoff collects along the parapet, particularly around downpipes.
+      for (let v=0;v<14;v++){
+        box(6+v,5+v,1,118-2*v,'#222f40'+(29-v*2).toString(16).padStart(2,'0'));
+        box(6+v,123-v,244-2*v,1,'#222f40'+(42-v*3).toString(16).padStart(2,'0'));
+      }
       box(6,5,244,6,'#17212e4a');
       box(6,11,7,112,'#17212e38');
       for(let col=1;col<6;col++)box(43*col,11,1,111,'#171f2b33');
@@ -3344,7 +3483,12 @@ function createArchitecture(scene, buildings) {
           float buildingVariant = floor(vFrontage.z+.5);
           float tile = mod(buildingVariant,16.);
           if(isWall<.5) {
-            face = detailTile(16.+mod(buildingVariant*5.+floor(buildingVariant/16.),16.),vLocalUV);
+            // Independent tile choice and orientation avoid repeating the
+            // same rooftop plant on every property along a street.
+            float roofKey=floor(roomSeed(floor(vAddress+.5)+vec2(3.72,-.83))*64.);
+            vec2 slab=mod(roofKey,4.)<2. ? vLocalUV : vLocalUV.yx;
+            if(mod(roofKey,2.)<1.) slab=1.-slab;
+            face = detailTile(16.+floor(roofKey*.25),slab);
           } else if(vFrontage.y>.5 && vEnvelope.w>.0 && clearance<4. && uUse<4.5 && (uUse<3.5 || tile<3.)) {
             float doorWidth = min(7.3,vFrontage.x*.78);
             vec2 entrance = vec2(.5+(vLocalUV.x-.5)*vFrontage.x/doorWidth,
@@ -3358,9 +3502,16 @@ function createArchitecture(scene, buildings) {
           float ao=1.;
           if(isWall>.5){
             float podium=vEnvelope.w>.001?1.:0.;
-            float falloff=mix(1.12,min(14.,vEnvelope.y*.58),podium);
-            ao=1.-(.19+.32*podium)*(1.-smoothstep(.0,falloff,clearance));
-            ao*=1.-.25*podium*(1.-smoothstep(.0,.83,clearance));
+            // Apply the contact gradient to each facade, including its
+            // reflected light. It disappears with that building's instances.
+            float falloff=mix(1.24,clamp(vEnvelope.y*.73,2.2,13.),podium);
+            float recess=1.-smoothstep(.0,falloff,clearance);
+            float foot=1.-smoothstep(.0,1.34,clearance);
+            float corner=smoothstep(.0,.11,min(vLocalUV.x,1.-vLocalUV.x));
+            ao=1.-(.22+.36*podium)*recess;
+            ao*=1.-podium*(.25+.18*corner)*foot;
+            // Open corners receive more skylight than recessed shopfronts.
+            ao*=1.-.14*podium*corner*recess;
           }
           float topShade = smoothstep(.0, .42, vEnvelope.y-clearance);
           diffuseColor.rgb = face * mix(1.,.74+.26*topShade,isWall);
@@ -3370,6 +3521,7 @@ function createArchitecture(scene, buildings) {
           // Filter the secondary skin before its bays become subpixel.
           vec2 panel = vMapUv*8.;
           vec2 footprint = fwidth(panel);
+          float wallPixel=fwidth(vLocalUV.x);
           float trimVisibility = 1.-smoothstep(.15,.68,max(footprint.x,footprint.y));
           vec2 address=floor(vAddress+.5);
           float family = floor(buildingVariant/16.);
@@ -3377,17 +3529,52 @@ function createArchitecture(scene, buildings) {
           float facadeBand=roomSeed(address+vec2(5.83,-9.92));
           if(isWall<.5){
             // A roof membrane is independent of the tint of the curtain wall.
-            diffuseColor.rgb=mix(face*.89,diffuseColor.rgb,.19);
+            diffuseColor.rgb=mix(face*(.75+.19*tenant),diffuseColor.rgb,.16);
             vec2 edgeRoof=min(vLocalUV,1.-vLocalUV);
             vec2 edgeGrad=fwidth(vLocalUV);
             float shading=(1.-smoothstep(.017,.086,min(edgeRoof.x,edgeRoof.y)))*
               (1.-smoothstep(.05,.24,max(edgeGrad.x,edgeGrad.y)));
             diffuseColor.rgb*=1.-.21*shading;
           }else if(uUse<4.5){
+            // Recessed plinth with a narrow fascia above the storefront.
+            if(vEnvelope.w>.01 && clearance<4.21 && trimVisibility>.01){
+              float plinth=1.-smoothstep(.16,.48,clearance);
+              float awning=1.-smoothstep(.04,.19,abs(clearance-min(3.82,vEnvelope.y*.92)));
+              float reveal=1.-smoothstep(.05,.47,abs(clearance-3.52));
+              diffuseColor.rgb*=1.-trimVisibility*(.35*reveal+.48*plinth);
+              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.155,.174,.179),awning*trimVisibility);
+              windowMask*=1.-max(plinth,awning)*trimVisibility;
+            }
             float canopyShade=1.-smoothstep(.5,8.,clearance);
             float recess=1.-smoothstep(.0,1.,vLocalUV.y);
             float wallGradient=mix(1.-.085*recess,1.-.16*canopyShade,step(.001,vEnvelope.w));
             diffuseColor.rgb*=wallGradient*(.94+.12*facadeBand);
+          }
+          // Large-scale features survive after the fine frame lines fade.
+          // Vary the exposed cores on office and residential blocks to avoid
+          // a continuous stack of identical horizontal bands on every street.
+          if(isWall>.5 && clearance>3.85 && wallPixel<.32 && uUse<=3.){
+            float widthFade=(1.-smoothstep(.065,.32,wallPixel))*smoothstep(7.,18.,vEnvelope.y);
+            float edgeDist=min(vLocalUV.x,1.-vLocalUV.x);
+            float axis=mix(vLocalUV.x,1.-vLocalUV.x,step(.5,tenant));
+            float strip=family==0.?abs(axis-.18):family==1.?edgeDist:abs(axis-.67);
+            float rib=1.-smoothstep(.044,.063+wallPixel*.62,strip);
+            float inset=1.-smoothstep(.071,.123+wallPixel*.55,strip);
+            if(uUse==1.){
+              // Recessed dark channels and a glazed return at the corner.
+              float jamb=1.-smoothstep(.009,.027+wallPixel*.45,abs(strip-.064));
+              float weight=widthFade*step(.56,facadeBand);
+              diffuseColor.rgb*=1.-.35*weight*inset;
+              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.38,.42,.42),weight*jamb*.66);
+              windowMask*=1.-weight*jamb*.76;
+            }else if(family<3.){
+              vec3 stone=mix(vec3(.128,.150,.152),vec3(.421,.390,.337),facadeBand);
+              vec3 metal=mix(vec3(.049,.078,.102),vec3(.280,.342,.365),tenant);
+              float solidBay=rib*widthFade;
+              diffuseColor.rgb*=1.-.34*widthFade*inset;
+              diffuseColor.rgb=mix(diffuseColor.rgb,uUse==2.?stone:metal,solidBay*.9);
+              windowMask*=1.-solidBay;
+            }
           }
           if(isWall>.5 && clearance>3.7 && trimVisibility>.01){
             float pilaster = 1.-smoothstep(.033,.087+footprint.x*.38,abs(fract(panel.x+.5)-.5));
@@ -3417,8 +3604,22 @@ function createArchitecture(scene, buildings) {
               windowMask*=1.-mechanical;
               diffuseColor.rgb*=1.-.26*trimVisibility*(1.-smoothstep(.1,.19,fract(panel.y)));
             } else if(uUse==2.){
-              float spine=1.-smoothstep(.075,.093+footprint.x*.12,abs(vLocalUV.x-(family<2.?.35:.65)));
-              diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.33,.365,.36),spine*trimVisibility*.7);
+              // Stairwells, bay setbacks and balcony fascias vary by address.
+              float span=abs(vLocalUV.x-.5);
+              float channel=family==0. ? abs(span-.34) :
+                family==1. ? span : abs(vLocalUV.x-(family==2.?.26:.73));
+              float core=1.-smoothstep(.045,.065+footprint.x*.11,channel);
+              float reveal=1.-smoothstep(.053,.114+footprint.x*.12,channel);
+              vec3 trim=mix(vec3(.097,.129,.151),vec3(.46,.398,.318),tenant);
+              diffuseColor.rgb*=1.-.35*trimVisibility*reveal;
+              diffuseColor.rgb=mix(diffuseColor.rgb,trim,.76*trimVisibility*core);
+              windowMask*=1.-core*trimVisibility;
+              if(family>1.){
+                float balcony=1.-smoothstep(.22,.26,abs(vLocalUV.x-(family==2.?.64:.36)));
+                float soffit=1.-smoothstep(.0,.29,fract(panel.y));
+                diffuseColor.rgb*=1.-.46*balcony*soffit*trimVisibility;
+                diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.52,.53,.499),balcony*ribbon*trimVisibility*.57);
+              }
             } else if(uUse==3.){
               float frame=family<2. ? pilaster : ribbon;
               diffuseColor.rgb*=1.-.38*frame*trimVisibility;
@@ -3639,8 +3840,9 @@ function createArchitecture(scene, buildings) {
         });
       }
       const rounded=shape==='oval'||shape==='octagon'||shape==='shaft';
-      const grid=use==='tower'?2.12:use==='commercial'?2.72:use==='warehouse'?5.25:3.35;
-      const floorH=use==='tower'||use==='commercial'?3.83:3.14;
+      const grid=use==='tower'?1.92+.14*pattern:use==='commercial'?2.41+.23*pattern:
+        use==='warehouse'?5.25:3.03+.20*pattern;
+      const floorH=use==='tower'||use==='commercial'?3.48+.09*shop:3.14;
       const perimeter=Math.PI*(sx+sy)*.5;
       const variant=use==='tower'?12+shop%4:use==='residential'?8+shop%4:shop;
       list[list.length-1].modules=[
@@ -3721,7 +3923,18 @@ function createArchitecture(scene, buildings) {
         topShape=random()<.58?'oval':'octagon';
         topW=w*.94;topD=d*.94;
         facade(podium,h,topW,topD,topShape);
-        solid(topShape,h-.72,h+.25,topW+.4,topD+.4,'#d2d6d2');
+        if(pattern===1){
+          solid(topShape,h-.65,h+.25,topW+.28,topD+.28,'#798c94');
+        }else if(pattern===2){
+          // A narrower glazed mechanical crown with a recessed louvre belt.
+          const cap=Math.min(6.4,h*.053);
+          solid(topShape,h,h+.92,topW*.82,topD*.82,'#374853');
+          topW*=.76;topD*=.76;
+          facade(h+.92,h+cap,topW,topD,topShape,'tower','#72919c');
+          solid(topShape,h+cap-.13,h+cap+.12,topW+.22,topD+.22,roofColor);
+          if(shop%3===0)mast(h+cap,Math.min(12,h*.096));
+          continue;
+        }
       } else if(type<.36) {
         // Steep asymmetric crown on a rectangular podium.
         const shoulder=h*(.64+.13*random());
@@ -3758,9 +3971,22 @@ function createArchitecture(scene, buildings) {
         }
       }
       if(h>95 && random()<.34){
-        const tip=Math.min(h*.08,Math.min(topW,topD)*.83);
-        solid(topShape==='box'?'pyramid':'cone',h,h+tip,topW,topD,pick(steel),cx,cy);
-        if(random()<.64)mast(h+tip-.35,Math.min(17,h*.108),cx,cy);
+        const tip=Math.min(h*.064,Math.min(topW,topD)*.72);
+        let mastX=cx;
+        if(pattern===0&&topShape==='box'){
+          solid('pyramid',h,h+tip,topW*.88,topD*.88,'#68808e',cx,cy);
+        }else{
+          // Asymmetric service decks fit the upper footprint of split towers.
+          mastX+=topW*(shop%2===0?-.11:.11);
+          const offset=topShape==='box'?mastX:cx;
+          const screen=pattern===2?'#5f727f':'#415360';
+          solid(topShape,h,h+tip*.43,topW*.81,topD*.81,screen,cx,cy);
+          solid(topShape,h+tip*.43,h+tip,topW*.52,topD*.52,roofColor,offset,cy);
+          if(pattern===3 && topShape==='box'){
+            solid('box',h+tip*.43,h+tip*1.08,.52,topD*.55,'#9eaea9',offset-topW*.26,cy);
+          }
+        }
+        if(random()<.47)mast(h+tip-.35,Math.min(17,h*.108),mastX,cy);
         continue;
       }
     } else if(h>=17 && (home||random()<.23)) {
@@ -3769,7 +3995,17 @@ function createArchitecture(scene, buildings) {
       const balcony=home && (detailed || random()<.044);
       topW=w*(.86+.10*random());topD=d*(balcony?.79:.91);
       facade(embed,shopH,w,d,'box','commercial',pick(office));
-      facade(shopH,h,topW,topD,'box',style,wallColor);
+      if(!balcony && h>=23 && pattern===2){
+        // Top-floor maisonettes open onto a terrace rather than another
+        // monolithic slab. Keep the plot, total height and floor plan stable.
+        const shoulder=h-(shop<3?6.28:3.14);
+        facade(shopH,shoulder,topW,topD,'box',style,wallColor);
+        cx=topW*(shop%2===0?-.105:.105);
+        cy=topD*.08;
+        topW*=.74;
+        topD*=.81;
+        facade(shoulder,h,topW,topD,'box',style,pick(office),cx,cy);
+      }else facade(shopH,h,topW,topD,'box',style,wallColor);
       if(balcony){
         const floors=Math.max(1,Math.round((h-shopH)/3.14));
         const dy=-topD/2-.47;
@@ -3787,28 +4023,33 @@ function createArchitecture(scene, buildings) {
 
     const inset=topShape==='box'?1:.69;
     terraces.push({x:b.x+cx*cos-cy*sin,y:b.y+cx*sin+cy*cos,
-      z:base+h+(topShape==='box'?0:.25),w:topW*inset,d:topD*inset,
+      z:base+h+(topShape!=='box'&&pattern===1?.25:0),w:topW*inset,d:topD*inset,
       angle,plotId,seed,detailed});
     if(detailed){
       block(fittings,0,-d/2-.48,Math.min(3.83,h*.91),Math.min(7.6,w*.81),1.25,.17,
         tower?'#788e9c':'#d3d1c5');
       if(topShape==='box'){
+        // Lower-contrast parapet cappings avoid sparkling outlines at distance.
         for(const sign of [-1,1]){
-          block(fittings,cx+sign*(topW-.15)/2,cy,h+.21,.21,topD,.43,'#cfceca');
-          block(fittings,cx,cy+sign*(topD-.15)/2,h+.21,topW,.21,.43,'#c9c9c7');
+          block(fittings,cx+sign*(topW-.15)/2,cy,h+.21,.24,topD,.43,'#a8aaa7');
+          block(fittings,cx,cy+sign*(topD-.15)/2,h+.21,topW,.24,.43,'#a6a8a8');
         }
         for(const dx of [-.19,.09]){
           const sx=Math.min(3.7,topW*.19);
-          block(fittings,cx+dx*topW,cy-topD*.23,h+.54,sx,Math.min(2.3,topD*.38),1.1,'#c1c5c3');
+          block(fittings,cx+dx*topW,cy-topD*.23,h+.54,sx,Math.min(2.3,topD*.38),1.1,'#9fa6a6');
           block(fittings,cx+dx*topW,cy-topD*.23,h+1.12,sx*.63,Math.min(1.4,topD*.28),.08,'#56646c');
         }
       }
     }
-    if(detailed||h>=65||(h>=15&&random()<.09)){
+    if(detailed||h>=65||(h>=15&&random()<.22)){
       const coreH=tower?2.3+random()*2.7:1.55+random()*.87;
-      const x=cx-topW*.12,y=cy+topD*.13;
+      const x=cx+topW*(shop%2===0?-.13:.13),y=cy+topD*(pattern<2?.12:-.12);
       solid(topShape,h,h+coreH,topW*.40,topD*.32,roofColor,x,y);
-      if(detailed)solid(topShape,h+coreH,h+coreH+.18,topW*.43,topD*.35,'#b5bdc1',x,y);
+      if(tower && pattern===3){
+        const side=shop%2===0?.23:-.23;
+        block(fittings,cx+topW*side,cy,h+coreH*.21,topW*.16,topD*.38,coreH*.42,'#4b616e');
+      }
+      if(detailed)solid(topShape,h+coreH,h+coreH+.18,topW*.43,topD*.35,'#969fa2',x,y);
       if(tower&&h>=88&&random()<.31)mast(h+coreH,Math.min(16,h*.115),x,y);
     }
   }
@@ -4161,13 +4402,55 @@ function shadeCanopy(shader) {
     light+=vec3(.86,.84,.23)*transmission*leaves.b;
     light*=mix(vec3(.72,.81,.91),vec3(1.07,1.03,.93),leaves.b);
     light=mix(vec3(.019,.041,.079),light,uLightDay);
-    diffuseColor.rgb *= light * (0.26 + 1.11 * leaves.b);
+    // Diffuse skylight reaches the top of a crown more strongly than the understory.
+    float slope = 1. - abs(viewMatrix[1].z);
+    float bounce = mix(1., .62 + .49 * smoothstep(.10,.92,fract(vMapUv.y*2.)), slope);
+    diffuseColor.rgb *= light * bounce * (0.25 + 1.07 * leaves.b);
     diffuseColor.a *= leaves.a;
   `);
 }
 
 function createTrees(scene, points, capacity = points.length) {
   if (!createTrees.atlas) createTrees.atlas = makeCanopyAtlas();
+  // City-scale plantings span several islands. Keep all crowns, but cull
+  // off-screen neighbourhoods and omit sub-pixel trunks on distant ones.
+  // Normal park edits retain their single pre-allocated instance buffer.
+  if (points.length < 16000) return treeBatch(scene, points, capacity, capacity >= 900);
+  const group = new THREE.Group();
+  group.name = 'Trees';
+  const batches = [];
+  let analyzing = false;
+  function analysis(enabled) {
+    analyzing = enabled;
+    for (const batch of batches) batch.analysis(enabled);
+  }
+  function clear() {
+    for (const batch of batches) batch.dispose();
+    batches.length = 0;
+  }
+  function setPoints(next) {
+    if (next.length > capacity) throw new RangeError('수목 배치 한도를 초과했습니다.');
+    clear();
+    const tiles = new Map();
+    for (const p of next) {
+      const id = Math.floor(p.x/1500) + ',' + Math.floor(p.y/1500);
+      if (!tiles.has(id)) tiles.set(id, []);
+      tiles.get(id).push(p);
+    }
+    for (const tile of tiles.values()) batches.push(treeBatch(group, tile, tile.length, true));
+    group.visible = next.length > 0;
+    analysis(analyzing);
+  }
+  function dispose() {
+    clear();
+    group.removeFromParent();
+  }
+  setPoints(points);
+  scene.add(group);
+  return {group, analysis, dispose, setPoints};
+}
+
+function treeBatch(scene, points, capacity, useLod = false) {
   const group = new THREE.Group();
   group.name = 'Trees';
   const material = new THREE.MeshBasicMaterial({
@@ -4200,8 +4483,8 @@ function createTrees(scene, points, capacity = points.length) {
       `);
   };
   const trunks = new THREE.InstancedMesh(trunkShape, bark, capacity);
-  const colors = ['#395534', '#435e46', '#527040', '#62804b',
-                  '#485f39', '#667a43', '#335644', '#7c8e49'];
+  const colors = ['#354f39', '#435948', '#4b683e', '#60744a',
+                  '#465d3b', '#637242', '#305045', '#758048'];
   const matrix = new THREE.Matrix4();
   const color = new THREE.Color();
   function writeTree(p, i) {
@@ -4219,14 +4502,26 @@ function createTrees(scene, points, capacity = points.length) {
     crowns.setMatrixAt(i, matrix);
     const tile=pine?6+(seed&1):(seed>>>0)%6;
     tiles.setXY(i,tile&3,tile>>2);
-    if(pine)color.set(seed&4?'#2a6549':'#33593b');
-    else if(bush)color.set(seed&4?'#769a38':'#619047');
-    else color.set(colors[(seed >>> 19) & 7]);
+    if(pine)color.set(seed&4?'#285944':'#304f3c');
+    else if(bush)color.set(seed&4?'#6d863f':'#537c45');
+    else {
+      // Correlated stands break up the evenly speckled look at city scale.
+      const stand = Math.sin(.027*p.x+.016*p.y) + Math.sin(.019*p.y-.006*p.x);
+      const palette = stand>.55 ? 4 : stand<-.45 ? 0 : 2;
+      color.set(colors[seed&8 ? palette+((seed>>>19)&3) : (seed>>>19)&7]);
+    }
     crowns.setColorAt(i, color.multiplyScalar((.78+((seed>>>22)&255)/840)*(1-.33*THREE.MathUtils.smoothstep(p.z,27,76))));
     matrix.makeScale(p.h, p.h, p.h);
     matrix.setPosition(p.x, p.z + 0.24 * p.h, -p.y);
     trunks.setMatrixAt(i, matrix);
   }
+  const lod = useLod ? new THREE.LOD() : null;
+  if (lod) {
+    lod.addLevel(trunks, 0);
+    lod.addLevel(new THREE.Group(), 490, .08);
+    group.add(lod);
+  } else group.add(trunks);
+
   // Reuse one allocation for all park layouts, including an empty layout.
   // Three.js computes the bounds lazily, so clear them after moving trees.
   function setPoints(next) {
@@ -4241,9 +4536,17 @@ function createTrees(scene, points, capacity = points.length) {
       mesh.instanceMatrix.needsUpdate = true;
       mesh.boundingSphere = mesh.boundingBox = null;
     }
+    if (lod) {
+      // Bounds follow edits, so the neighbourhood remains visible when the
+      // user moves plantings. The opposite offset preserves world positions.
+      trunks.computeBoundingSphere();
+      lod.position.copy(trunks.boundingSphere.center);
+      trunks.position.copy(lod.position).negate();
+      lod.levels[1].distance = trunks.boundingSphere.radius + 490;
+    }
   }
   setPoints(points);
-  group.add(trunks, crowns);
+  group.add(crowns);
   scene.add(group);
   function analysis(enabled) {
     if (enabled) material.color.setRGB(1.38, 1.75, 1.1);
@@ -4314,6 +4617,28 @@ function buildStreets(scene,graph,coast,block,segment){
         block((x+endX)*.5,(y+endY)*.5,(z+z1)*.5+.48,len-l-h+.15,.3,1.01,'#979d9d',angle);
       }
     }
+    // The fixed furniture belongs to public sidewalks, never building lots.
+    // Reserve the inner walking line and keep junctions and raised decks clear.
+    if(!raised && width>=11 && len>l+h+8 && Math.abs(B.z-A.z)<len*.035){
+      const key=(Math.imul(a,8191)^Math.imul(b,5333))>>>0;
+      const pos=(l+len-h)*.5;
+      if(key%5===0 && junction(along+pos)>9){
+        const sign=key&4?1:-1, offset=sign*(r+.48);
+        const x=A.x+sy*pos+sx*offset,y=A.y-sx*pos+sy*offset;
+        const z=A.z+(B.z-A.z)*pos/len+.105;
+        if(key&8){
+          // Slatted bench on a pair of steel pedestals facing the pavement.
+          for(const d of [-.59,.59])
+            block(x+sy*d,y-sx*d,z+.19,.13,.42,.44,'#364145',angle);
+          block(x,y,z+.443,1.76,.48,.097,'#926e51',angle);
+          block(x-sign*sx*.20,y-sign*sy*.20,z+.685,1.76,.085,.41,'#805e43',angle);
+        }else{
+          block(x,y,z+.40,.48,.42,.82,'#465758',angle);
+          block(x,y,z+.85,.425,.375,.10,'#1f292c',angle);
+          block(x,y,z+.933,.50,.44,.076,'#808e8e',angle);
+        }
+      }
+    }
     if(raised){
       band(0,len,-r-sidewalk,r+sidewalk,-1.5,-1.5,2);
       if(Math.round(along/len)%2===0&&A.z-A.base>1.7){
@@ -4381,10 +4706,12 @@ function buildStreets(scene,graph,coast,block,segment){
   mat.onBeforeCompile=shader=>{
     shader.uniforms.roadNoise=coast.uniforms.uNoise;
     shader.uniforms.roadShade=coast.uniforms.uShade;
+    shader.uniforms.uRoadWet=typeof cityRadiance!=='undefined' && cityRadiance.uWet || {value:0};
     shader.vertexShader='attribute vec4 roadData;attribute float junction;varying vec4 road;varying float distanceJ;varying vec2 roadPos;\n'+
       shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nroad=roadData;distanceJ=junction;roadPos=position.xz;');
     shader.fragmentShader=`
       uniform sampler2D roadNoise,roadShade;
+      uniform float uRoadWet;
       varying vec4 road;
       varying float distanceJ;
       varying vec2 roadPos;
@@ -4421,10 +4748,16 @@ function buildStreets(scene,graph,coast,block,segment){
           float tread=abs(lateral-.71);
           float tracks=1.-smoothstep(.06,.53+spanRoad.y*.4,tread);
           float fine=1.-distanceFade;
-          paint*=1.-.12*tracks*fine;
+          // Resurfacing follows individual lanes, while wheel marks wear
+          // through the paint. Filter patch edges at aerial distances.
+          float edge=1.-smoothstep(.28,.41+spanRoad.y*.14,abs(lateral/laneWidth-.24));
+          float pavementRepair=smoothstep(.57,.67,grit.r)*edge*fine;
+          paint*=1.-.12*tracks*fine-.15*pavementRepair;
+          float film=clamp(.28+.48*grit.g+.35*tracks*fine,0.,1.)*uRoadWet;
+          paint*=mix(vec3(1.),vec3(.68,.73,.79),film);
           paint*=1.-.37*smoothstep(r-.58,r,d);
           paint*=1.-.12*(1.-smoothstep(1.5,10.,abs(distanceJ-4.3)))*tracks*fine;
-          float age=clamp(.80+.21*grain+.11*(broad-.5),.57,.94);
+          float age=clamp(.76+.25*grain+.13*(broad-.5)-.16*tracks*fine,.43,.9);
           if(distanceJ>3.6){
             float line=stripeCoverage(d-.145,.119,spanRoad.y);
             if(road.z>6.9)paint=mix(paint,vec3(.91,.667,.195),line*age);
@@ -4432,23 +4765,31 @@ function buildStreets(scene,graph,coast,block,segment){
             float dash=stripeCoverage(d-r*.5,.128,spanRoad.y);
             float dashPhase=stripeCoverage(mod(road.x+1.7,8.)-4.,4.6,spanRoad.x);
             dash*=road.z>=12.?mix(.575,dashPhase,axialVisibility):0.;
-            float stop=(distanceJ<4.2&&road.z>8.)?axialVisibility:0.;
+            float stop=road.z>8.?stripeCoverage(distanceJ-3.88,.47,spanRoad.x)*axialVisibility:0.;
             float marking=max(max(dash,stop),shoulder);
             paint=mix(paint,vec3(.86,.873,.825),age*marking);
           }else if(distanceJ>.7&&distanceJ<3.1&&d<r-.33&&road.z>=8.){
             float zebra=stripeCoverage(mod(road.y+.2,1.13)-.27,.54,spanRoad.y);
             zebra=mix(.45,zebra,1.-smoothstep(.3,1.25,spanRoad.y));
-            paint=mix(paint,vec3(.865,.875,.836),zebra*axialVisibility*age);
+            paint=mix(paint,vec3(.815,.815,.764),zebra*axialVisibility*age);
           }
         }else if(road.w<1.5){
           float walk=(road.z<7.?.29:road.z<11.?1.35:1.92);
           float widthFromCurb=d-r;
           float joint=abs(mod(road.x+.6,1.2)-.6);
           float pavers=abs(mod(widthFromCurb+.2,.4)-.2);
-          paint=vec3(.52,.512,.476)*(.80+.16*grit.g+.18*broad);
+          paint=vec3(.495,.487,.456)*(.79+.17*grit.g+.18*broad-.13*uRoadWet);
           paint*=1.-(1.-smoothstep(0.,.045,min(joint,pavers)))*.24*(1.-distanceFade);
           float curb=stripeCoverage(widthFromCurb-.115,.22,spanRoad.y);
           paint=mix(paint,vec3(.655,.654,.618),curb);
+          if(road.z>=11. && elevated<.5){
+            // Tactile paving remains narrow and fades before it can alias.
+            float pathTile=stripeCoverage(widthFromCurb-1.31,.28,spanRoad.y);
+            float ribs=stripeCoverage(mod(widthFromCurb,.074)-.037,.026,spanRoad.y);
+            float warning=1.-smoothstep(.09,.24,abs(distanceJ-1.8));
+            float guide=max(pathTile,warning*axialVisibility)*(1.-smoothstep(.16,1.1,spanRoad.y));
+            paint=mix(paint,vec3(.67,.563,.299)*(.92+.11*ribs+.09*grain),guide*.78);
+          }
           paint*=.73+.27*smoothstep(0.,.36,walk-widthFromCurb);
         }else if(road.w<2.5)paint=vec3(.377,.392,.393)*(.91+grit.g*.15);
         paint*=mix(vec3(1.),vec3(.72,.78,.86),blockLight);
@@ -10368,7 +10709,7 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
 // Session settings. Only hand-painted plots are persisted by design.js.
 const experiment={hour:14,day:180,lat:37.5,air:28,cloud:0,solar:800,autoSun:false,roof:0,wall:0,species:'broadleaf',height:10,density:1};
 let activeProposal=1,retrofitScale=1;
-const proposalNames=['원본','내 배치','예산 AI','예산 무시 AI'];
+const proposalNames=['원본','내 배치','예산 AI','예산 무시 AI','무제한 AI'];
 function planLabel(){return proposalNames[activeProposal];}
 function envSettings(){
   return {...experiment,roof:experiment.roof*retrofitScale,wall:experiment.wall*retrofitScale};
@@ -10600,11 +10941,11 @@ function createDaylight(scene,effects,city,coast,sun,skyLight,renderer,traffic){
     if(!analysis&&sunPos.elevation<0)sun.color.setHex(0x859fda);
     const sunlight=settings.autoSun?1:Math.sqrt(clamp((sunPos.irradiance??800)/800,0,1.25));
     sun.intensity=analysis?1.99:(.16+(3.47*strength+1.26*dawn*day)*sunlight)*(1-.82*cloud);
-    skyLight.intensity=analysis?1.62:.278+day*(.872+cloud*.47);
-    skyLight.color.setHex(0x9ab7e7).lerp(new THREE.Color(0xcee5ff),day);
-    skyLight.groundColor.setHex(0x665989).lerp(new THREE.Color(0x958d7c),day);
-    scene.fog.color.setHex(0x172b4d).lerp(new THREE.Color(0x9bbede),day)
-      .lerp(new THREE.Color(0xf99877),dawn*.55).lerp(new THREE.Color(0x93a7bb),cloud*day);
+    skyLight.intensity=analysis?1.62:.278+day*(.831+cloud*.51);
+    skyLight.color.setHex(0x9ab7e7).lerp(new THREE.Color(analysis?0xcee5ff:0xc1dfff),day);
+    skyLight.groundColor.setHex(0x665989).lerp(new THREE.Color(analysis?0x958d7c:0x958d80),day);
+    scene.fog.color.setHex(0x172b4d).lerp(new THREE.Color(analysis?0x9bbede:0xaacde9),day)
+      .lerp(new THREE.Color(0xf99877),dawn*.55).lerp(new THREE.Color(0x94abbc),cloud*day);
     scene.background?.isColor&&scene.background.copy(scene.fog.color);
     const key=[dir.x.toFixed(2),dir.y.toFixed(2),dir.z.toFixed(2),analysis].join('/');
     if(key!==solarKey){
@@ -11342,7 +11683,7 @@ function searchGreen(data,base,open,targeted=false){
   return {...result,ids:best.ids};
 }
 
-function evaluateGreen(data,plan,index,progress,atMinute=0){
+function evaluateGreen(data,plan,index,progress,atMinute=0,retain=false){
   const {grid,weather,vehicles,plots}=data,mode=index?3:0;
   const env={...data.env,roof:data.env.roof*plan.scale,wall:data.env.wall*plan.scale};
   const set=new Set(plan.ids),cells=grid.cells.map(c=>({...c,green_custom:0,roofFraction:0}));
@@ -11358,7 +11699,7 @@ function evaluateGreen(data,plan,index,progress,atMinute=0){
   const aligned=new Float64Array(cells.length),minutesInFlood=new Uint16Array(cells.length);
   const area=grid.dx**2, limit=(weather.threshold??5)/100;
   let peakArea=0,peakLand=0,peakMinute=0,urbanWater=0,areaMinutes=0;
-  const curve=[],land=[],urban=[];
+  const curve=[],land=[],urban=[],history=retain?[]:null;
   for(let k=0;k<cells.length;k++){
     const c=cells[k];
     if(c.land_type!=='sea'&&c.land_type!=='river')land.push(k);
@@ -11367,6 +11708,7 @@ function evaluateGreen(data,plan,index,progress,atMinute=0){
   for(let t=1;t<=weather.minutes+30;t++){
     hydro.step(60,t<=weather.minutes?weather.rate:0);
     const stamp=hydro.metrics(),h=hydro.depth;
+    if(history)history.push(Float32Array.from(h));
     let flood=0,total=0,water=0;
     for(const k of land){
       if(h[k]>=limit)total+=area;
@@ -11393,7 +11735,7 @@ function evaluateGreen(data,plan,index,progress,atMinute=0){
     roofStored:m.roofStored,residual:m.residual,temp:heat.urbanMean,speed:flow.mean*weather.speed,pm:air.mean};
   if(![result.temp,result.speed,result.pm,result.urbanWater].every(Number.isFinite))
     throw Error('환경 계산값을 확인하세요.');
-  return {result,critical,aligned:index?aligned:critical,minutesInFlood,depth,wind:flow.speed,heat:heat.temperature,field:air.field,peak:air.peak};
+  return {result,history,critical,aligned:index?aligned:critical,minutesInFlood,depth,wind:flow.speed,heat:heat.temperature,field:air.field,peak:air.peak};
 }
 
 // Rank actual simulation outputs. In water mode a smaller peak dominates
@@ -11582,9 +11924,173 @@ function greenCandidates(data,base,open){
   return {next,extend,empty:pack([],'지상 추가 없음')};
 }
 
+
+// Candidate proposal only. Trace the sensitivity of a smoothed flood
+// threshold backwards over minute samples of the actual run. Linearize
+// soil losses and Manning transfers, freezing pipe flows and the river.
+// Neither this estimate nor the smooth threshold is used for scoring.
+function floodPreference(data,plan,history,width=.11,spread=.022,tilt=0){
+  const {weather:w,plots,env,grid}=data,{cells,dx,side:n}=grid;
+  const len=cells.length,vec=()=>new Float64Array(len),z=vec(),rough=vec(),dn=vec(),ks=vec(),frac=vec();
+  const land=[],urban=[],a=[],b=[],sea=[];
+  const grass=cells.find(c=>c.land_type==='grass')||cells[0],L=w.threshold/100;
+  const leaf=Math.sqrt(env.density)*Math.pow(env.height/10,.28)*({pine:1.08,shrub:.75}[env.species]||1);
+  for(const k of plan.ids)frac[plots[k].i]+=plots[k].area/(dx*dx);
+  for(let i=0;i<len;i++){
+    const c=cells[i];z[i]=c.elevation_m;
+    if(c.land_type==='sea'||c.land_type==='river')continue;
+    land.push(i);if(c.land_type==='urban')urban.push(i);
+    dn[i]=w.greenEffect==='infiltration'?0:grass.manning_n*(.65+.35*leaf)-c.manning_n;
+    rough[i]=c.manning_n+frac[i]*dn[i];
+    ks[i]=w.greenEffect==='resistance'?0:(grass.ksat_mm_h*(1-grass.impervious_fraction)*(.8+.2*leaf)-c.ksat_mm_h*(1-c.impervious_fraction))/3600000;
+  }
+  for(const i of land)for(const j of [i-1,i+1,i-n,i+n]){
+    if(!cells[j]||Math.abs(i%n-j%n)>1)continue;
+    if(rough[j]&&j>i){a.push(i);b.push(j);}
+    if(!rough[j]&&w.boundary==='open')sea.push(i);
+  }
+  const lam=vec(),delta=vec(),grad=vec(),rate=vec();
+  const m=a.length,x=new Uint16Array(m),y=new Uint16Array(m);
+  const flux=new Float64Array(m),d1=new Float64Array(m),d2=new Float64Array(m);
+  const unit=2/(dx*Math.sqrt(dx)),sigma=Math.max(.0004,L*width);
+  for(let t=history.length-1;t>=0;t--){
+    const h=history[t],peak=Math.max(dx*dx,plan.peakArea);
+    const weight=Math.exp((plan.curve[t]-peak)/(spread*peak));
+    for(const i of urban){
+      const r=(h[i]-L)/sigma;
+      if(Math.abs(r)<9)lam[i]+=weight*Math.exp(-Math.abs(r))*(r<0?1-tilt:1+tilt);
+    }
+    rate.fill(0);let active=0;
+    for(let j=0;j<m;j++){
+      let u=a[j],v=b[j],drop=z[u]+h[u]-z[v]-h[v];
+      if(drop<0){const tmp=u;u=v;v=tmp;drop=-drop;}
+      const depth=h[u]+Math.min(0,z[u]-z[v]);
+      if(depth<=0||drop<1e-9)continue;
+      const k=active++;x[k]=u;y[k]=v;
+      const f=unit*depth*Math.cbrt(depth*depth)*Math.sqrt(drop)/(rough[u]+rough[v]);
+      flux[k]=f/(rough[u]+rough[v]);
+      d2[k]=.5*f/drop;d1[k]=d2[k]+(5/3)*f/depth;
+      rate[u]+=d1[k];rate[v]+=d2[k];
+    }
+    for(let step=0;step<4;step++){
+      delta.fill(0);
+      for(let k=0;k<active;k++){
+        const i=x[k],j=y[k],v=lam[i]-lam[j];
+        const s=15*v/Math.max(1,16*rate[i],16*rate[j]);
+        delta[i]-=d1[k]*s;delta[j]+=d2[k]*s;
+        grad[i]+=s*flux[k]*dn[i];grad[j]+=s*flux[k]*dn[j];
+      }
+      for(const i of sea){
+        const outlet=15*.5*unit*Math.cbrt(h[i]*h[i])*Math.sqrt(Math.max(0,z[i]+h[i]))/rough[i];
+        const s=lam[i]*Math.min(.12,outlet);
+        delta[i]-=(5/3)*s;grad[i]+=s*h[i]*dn[i]/rough[i];
+      }
+      for(const i of land){
+        lam[i]=h[i]>0?Math.max(0,lam[i]+delta[i]):0;
+        grad[i]-=15*lam[i]*ks[i];
+      }
+    }
+  }
+  return grad;
+}
+
+// Blend the neighbourhoods that actually reduced depth at the original
+// peak. Keep the incumbent outside of sensitive blocks. Every composite
+// must still survive all minutes of a new storm + drawdown simulation.
+function mergeCatchments(data,pool,incumbent,radius){
+  const {grid:{side:n,cells},plots,weather}=data,L=weather.threshold/100;
+  const ref=new Array(cells.length),score=new Float64Array(cells.length);
+  const winners=new Map();
+  for(let i=0;i<cells.length;i++){
+    if(cells[i].land_type!=='urban')continue;
+    let low=Infinity,high=-Infinity,pick;
+    for(const ev of pool){
+      const v=ev.aligned[i];
+      const risk=Math.max(-1,Math.min(1,(v-L)/(.08*L)))+(v>=L?.5:0);
+      if(risk<low||risk===low&&ev.depth[i]<pick.depth[i]){low=risk;pick=ev;}
+      high=Math.max(risk,high);
+    }
+    if(low===high||incumbent.aligned[i]<L||pick.aligned[i]>=L)continue;
+    if(!winners.has(pick))winners.set(pick,new Set(pick.result.ids));
+    const x=i%n,y=Math.floor(i/n);
+    for(let u=Math.max(0,x-radius);u<=Math.min(n-1,x+radius);u++)
+      for(let v=Math.max(0,y-radius);v<=Math.min(n-1,y+radius);v++){
+        const w=(high-low)/(1+Math.hypot(u-x,v-y)),j=v*n+u;
+        if(w>score[j]){score[j]=w;ref[j]=winners.get(pick);}
+      }
+  }
+  const keep=new Set(incumbent.result.ids),ids=[];
+  plots.forEach((p,k)=>{if(p&&(ref[p.i]||keep).has(k))ids.push(k);});
+  return ids;
+}
+
+async function unlimitedGreen(data,base,cache,streams,account,order,pair,rounds){
+  const {plots}=data,all=[];
+  plots.forEach((p,k)=>{if(p)all.push(k);});
+  // The domain is the editable map. No cost, demolition or planting
+  // ceiling is used in this search, including when all three inputs are 0.
+  const free={free:true,history:[],seen:new Set(),best:null};
+  const make=(ids,label)=>({ids,label,...account.quote(ids,1),retain:true});
+  const previous=[make([],'지상 추가 없음'),make(data.manual,'내 배치 검증'),
+    ...streams.map((s,i)=>make(s.best.ids,i?'예산 무시안 검증':'예산안 검증'))];
+  // A cooling or wind winner need not be the least-flooded design.
+  // Also carry over the water winners, with the requested roof/wall rates.
+  if(data.limits.goal!=='water')for(const s of streams){
+    let best=null;
+    for(const {result:r} of s.history)if(preferGreen(r,best,'water'))best=r;
+    if(best)previous.push(make(best.ids,'다른 목표의 침수 우수안'));
+  }
+  for(let j=0;j<previous.length;j+=2)await pair(previous[j],previous[j+1],free);
+  function propose(ev,width,spread,tilt,cut){
+    const g=floodPreference(data,ev.result,ev.history,width,spread,tilt);
+    return all.filter(k=>g[plots[k].i]<-cut);
+  }
+  // Build the next generation from the last measured winner. Alternate
+  // broad upstream changes with local repairs to still-flooded cells.
+  const presets=[[.17,.06,.1,1e-5],[.09,.03,.1,1e-5],[.04,.005,.97,0],
+    [.024,.01,.3,1e-6],[.11,.008,.8,0],[.055,.05,.25,5e-6],
+    [.15,.035,.6,1e-6],[.08,.03,0,1e-4],[.22,.02,.45,1e-5]];
+  const pool=[base],batch=rounds-1;
+  function remember(p){
+    const ev=cache.get(order(p));
+    if(!pool.includes(ev))pool.push(ev);
+    const leader=cache.get(order(free.best));
+    for(const item of cache.values())if(item!==base&&item!==leader)item.history=null;
+  }
+  for(let j=0;j<batch;j++){
+    postMessage({freeStep:j+1,batch,minimum:free.best.peakArea});
+    if(j===0){
+      const initial=make(propose(base,...presets[0]),'유입 경로 분석');
+      await pair(make(all,'전 필지 녹화'),initial,free);
+      remember(initial);
+      if(!all.length||!base.result.peakArea&&!free.best.peakArea&&!free.best.urbanWater)break;
+      continue;
+    }
+    const parent=cache.get(order(free.best)),source=parent.history?parent:base;
+    const step=Math.ceil(j/2);
+    let p;
+    if(j%2)p=make(propose(source,...presets[step]),'수심 피드백 '+step);
+    else if(step<=3)p=make(mergeCatchments(data,pool,parent,[1,2,1][step-1]),'구역별 우수안 조합 '+step);
+    else{
+      // A wide change can improve the rest of the storm while losing the
+      // peak. Restore the incumbent's successful blocks in that proposal.
+      const alt=pool[pool.length-1];
+      p=make(mergeCatchments(data,[parent,alt],alt,[3,4,2,1][step-4]),'최대 침수 구역 보완 '+(step-3));
+    }
+    // Convergence can produce a repeat. Try a different spatial scale.
+    for(let k=0;k<4&&free.seen.has(order(p));k++){
+      const ids=k===0?mergeCatchments(data,pool,parent,step%4+1):
+        propose(k===2?base:source,.035+.014*(step+k),.01+.006*k,.18*k,10**(-3-k));
+      p=make(ids,'대안 탐색');
+    }
+    await pair(p,null,free);remember(p);
+  }
+  postMessage({index:4,result:free.best});
+}
+
 function greenWorkerSource(){
   return [createDrainNetwork,createHydroModel,solarPosition,computeClimate,climateSunlight,climateTrial,
-    solveWideWind,simulateAir,ledger,searchGreen,evaluateGreen,greenCandidates,preferGreen,describeGreen];
+    solveWideWind,simulateAir,ledger,searchGreen,evaluateGreen,greenCandidates,preferGreen,describeGreen,floodPreference,mergeCatchments,unlimitedGreen];
 }
 function createPlannerThread(src){
   const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
@@ -11603,12 +12109,13 @@ async function runGreen(event){
     if(![1,5,10,30].includes(weather.threshold))throw Error('침수 기준을 확인하세요.');
     const rounds=[4,8,16].includes(l.rounds)?l.rounds:8;
     const empty={ids:[],cost:0,count:0,area:0,scale:0,roof:0,wall:0,ground:0,demo:0,retrofitCost:0};
-    const base=evaluateGreen(data,empty,0,(i,t)=>postMessage({i,t}));
+    const base=evaluateGreen(data,empty,0,(i,t)=>postMessage({i,t}),0,!!l.unlimited);
     const order=p=>p.ids.slice().sort((a,b)=>a-b).join('.')+'/'+(env.roof||env.wall?p.scale:0);
     const cache=new Map([[order(empty),base]]);
     const account=ledger(data);
     const manual={...account.quote(data.manual),ids:data.manual};
     const plans=[describeGreen(data,base,base),manual,null,null];
+    if(l.unlimited)plans.push(null);
     postMessage({plans});
     postMessage({i:1,t:0});
     if(!cache.has(order(manual)))cache.set(order(manual),evaluateGreen(data,manual,1,(i,t)=>postMessage({i,t}),base.result.peakMinute));
@@ -11620,13 +12127,13 @@ async function runGreen(event){
       try{
         helper=createPlannerThread(greenWorkerSource().map(String).join('\n')+
           '\nlet shared;onmessage=({data:p})=>{if(p.setup){shared=p.setup;return;}'+
-          'postMessage(evaluateGreen(shared,p.plan,3,()=>{},p.minute));};');
+          'postMessage(evaluateGreen(shared,p.plan,3,()=>{},p.minute,p.plan.retain));};');
         helper.onerror=()=>{helper?.terminate();helper=null;};
         helper.postMessage({setup:data});
       }catch{helper?.terminate();helper=null;}
     }
     const noProgress=()=>{},at=base.result.peakMinute;
-    const solve=p=>evaluateGreen(data,p,3,noProgress,at);
+    const solve=p=>evaluateGreen(data,p,3,noProgress,at,p.retain);
     const solveAsync=p=>new Promise(resolve=>{
       helper.onmessage=e=>resolve(e.data);
       helper.onerror=e=>{e.preventDefault();helper?.terminate();helper=null;resolve(null);};
@@ -11638,19 +12145,19 @@ async function runGreen(event){
       if(s.seen.has(order(p)))return;
       s.seen.add(order(p));
       const r={...describeGreen(data,base,ev),...p,serial:++seq,reuse};
-      if(s.best==null||preferGreen(r,s.best,l.goal))s.best=r;
+      if(s.best==null||preferGreen(r,s.best,s.free?'water':l.goal))s.best=r;
       s.history.push({result:r,minutesInFlood:ev.minutesInFlood,depth:ev.depth});
-      const index=s.open?3:2;
+      const index=s.free?4:s.open?3:2;
       postMessage({trial:r,indexOfTrial:index,winner:s.best.serial,computed:cache.size});
     }
-    async function pair(a,b){
+    async function pair(a,b,free=null){
       const ka=a&&order(a),kb=b&&order(b);
       const runA=a&&!cache.has(ka),runB=b&&!cache.has(kb)&&ka!==kb;
       const pending=helper&&runA&&runB?solveAsync(b):null;
       if(runA)cache.set(ka,solve(a));
-      if(a)accept(streams[0],a,cache.get(ka),!runA);
+      if(a)accept(free||streams[0],a,cache.get(ka),!runA);
       if(runB)cache.set(kb,(pending&&await pending)||solve(b));
-      if(b)accept(streams[1],b,cache.get(kb),!runB);
+      if(b)accept(free||streams[1],b,cache.get(kb),!runB);
     }
     await pair(...streams.map(s=>s.gen.empty));
     // A feasible hand-painted portfolio is also a candidate. Infeasible
@@ -11680,6 +12187,7 @@ async function runGreen(event){
     if(!b.seen.has(order(extension)))await pair(null,extension);
     if(extension.cost<=l.budget&&account.scale===1&&!a.seen.has(order(extension)))await pair(extension,null);
     for(const s of streams)postMessage({index:s.open?3:2,result:s.best});
+    if(l.unlimited)await unlimitedGreen(data,base,cache,streams,account,order,pair,rounds);
     postMessage({done:true,computed:cache.size});
   }catch(e){postMessage({error:String(e.message)});}
   finally{helper?.terminate();}
@@ -11701,7 +12209,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
   const cap=s=>s[0].toUpperCase()+s.slice(1);
   const factor=k=>['roof','wall','cloud'].includes(k)?100:1;
   function read(){
-    const limits={goal:ui('Goal').value,rounds:num('labRounds')};
+    const limits={unlimited:true,goal:ui('Goal').value,rounds:num('labRounds')};
     for(const k of ['budget','max','area','ground','demolition','top','face'])limits[k]=+ui(cap(k)).value;
     limits.budget=Math.round(limits.budget*1e8);limits.area=Math.round(limits.area*10000);
     const weather={threshold:num('labLevel'),rate:num('rgRain'),minutes:num('rgMinutes'),clogging:Math.round(clamp(num('rgClogging'),0,100)),
@@ -11728,7 +12236,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     last=null;done=false;plans=[];trials=[];winners={};computed=0;
     ui('TrialRows').replaceChildren();
     ui('Trials').hidden=ui('Timeline').hidden=ui('Finding').hidden=true;
-    status.textContent=message||'두 AI 안을 함께 계산하고 직접 그린 녹지와 비교하세요.';
+    status.textContent=message||'AI 세 가지와 직접 그린 녹지를 비교하세요.';
     if(dlg.open)render();
   }
   function valid(panel){
@@ -11828,7 +12336,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     ['지표 온도 (°C)','temp',3],['풍속 (m/s)','speed',3],['교통 PM (µg/m³)','pm',5]];
   function render(){
     const data=last||read(),{weather:w,limits:l,env:e}=data;
-    ui('Conditions').textContent='강우 '+w.rate+' mm/h × '+w.minutes+'분　·　기준 '+w.threshold+' cm　·　배수 '+w.drainage+'%　·　풍속 '+w.speed+' m/s　·　기온 '+e.air+'°C　·　열 실험 '+w.heatMinutes+'분　·　옥상 '+format(e.roof*100,1)+'% / 벽면 '+format(e.wall*100,1)+'%';
+    ui('Conditions').textContent='강우 '+w.rate+' mm/h × '+w.minutes+'분　·　기준 '+w.threshold+' cm　·　배수 '+w.drainage+'%　·　풍속 '+w.speed+'\u00a0m/s　·　기온 '+e.air+'°C　·　열 실험 '+w.heatMinutes+'분　·　옥상 '+format(e.roof*100,1)+'% / 벽면 '+format(e.wall*100,1)+'%';
     ui('Save').disabled=!done;
     if(plans.length<3){
       const cost=ledger(data);
@@ -11837,7 +12345,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     tbody.replaceChildren();ui('Difference').replaceChildren();
     const row=(name,draw)=>{
       const r=tbody.insertRow(),th=document.createElement('th');th.textContent=name;r.append(th);
-      for(let i=0;i<4;i++){
+      for(let i=0;i<5;i++){
         const c=r.insertCell();
         if(plans[i])draw(c,i,plans[i]);else c.textContent='—';
       }
@@ -11855,6 +12363,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
       });
     }
     if(done){
+      row('시가지 누적 (m²·분)',(c,i,p)=>{c.textContent=format(p.areaMinutes);});
       row('시가지 최대 시점',(c,i,p)=>{c.textContent=p.peakArea?p.peakMinute+'분':'침수 없음';});
       row('해소 / 신규 (칸)',(c,i,p)=>{c.textContent=i?p.saved.length+' / '+p.added.length:'기준';});
     }
@@ -11864,7 +12373,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     });
     if(done)summary();
     if(plans[1]?.area>0)ui('Match').disabled=false;else ui('Match').disabled=true;
-    for(let i=2;i<=3;i++){
+    for(let i=2;i<=4;i++){
       const p=plans[i];if(p?.temp==null)continue;
       const delta=(k,d)=>{const v=p[k]-plans[1][k];return (v>0?'+':'')+format(v,d);};
       const r=document.createElement('div');
@@ -11881,7 +12390,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
       const tr=ui('TrialRows').insertRow(),selected=winners[i]===p.serial;
       if(selected)tr.className='chosen';
       const delta=p.peakArea-plans[0].peakArea;
-      const values=[(selected?'★ ':'')+(i===2?'예산':'자유'),(p.reuse?'↺ ':'')+p.label,format(p.cost/1e8,2),p.count,
+      const values=[(selected?'★ ':'')+(i===2?'예산':i===3?'예산 무시':'무제한'),(p.reuse?'↺ ':'')+p.label,format(p.cost/1e8,2),p.count,
         format(p.peakArea),signed(delta),format(p.urbanWater,1)];
       for(const v of values)tr.insertCell().textContent=v;
       if(delta)tr.cells[5].style.color=delta<0?'#83ebd2':'#ffb08e';
@@ -11896,22 +12405,50 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
       '강우(mm/h)','강우 시간(분)','침수 기준(cm)','필지 목록','시가지 침수(m²) 1분부터 매분']];
     for(const {i,p} of trials)out.push([proposalNames[i],p.serial,p.label,+(winners[i]===p.serial),+p.reuse,p.cost,p.count,p.area,p.peakArea,
       p.peakArea-plans[0].peakArea,p.areaMinutes,p.peakLand,p.peakMinute,'cells '+p.saved.join(' '),'cells '+p.added.join(' '),
-      p.urbanWater,p.temp,p.speed,p.pm,p.residual,p.benefit,l.goal,l.budget,l.max,l.area,w.rate,w.minutes,w.threshold,'lots '+p.ids.join(' '),'series '+p.curve.join(' ')]);
+      p.urbanWater,p.temp,p.speed,p.pm,p.residual,p.benefit,i===4?"water":l.goal,i===2?l.budget:"제한 없음",i===4?"제한 없음":l.max,i===4?"제한 없음":l.area,w.rate,w.minutes,w.threshold,'lots '+p.ids.join(' '),'series '+p.curve.join(' ')]);
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+out.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     a.download='ECO-NEXUS_후보별_검증.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   };
   function summary(){
     const box=ui('Finding'),ref=plans[0];
     box.hidden=false;box.replaceChildren();
-    for(let i=2;i<=3;i++){
+    for(let i=2;i<=4;i++){
       const p=plans[i],diff=p.peakArea-ref.peakArea;
       const card=document.createElement('div'),title=document.createElement('b'),amount=document.createElement('strong'),hint=document.createElement('small');
       title.textContent=proposalNames[i]+' · 원본 대비 시가지 최대';
       amount.textContent=diff?format(Math.abs(diff))+' m² '+(diff<0?'감소':'증가'):'면적 변화 없음';
       amount.style.color=diff>0?'#ffb08e':diff<0?'#8ff8d9':'#f1f7fe';
-      hint.textContent=ref.peakArea?'원본 최대 '+ref.peakMinute+'분 기준　해소 '+p.saved.length+'칸 · 신규 '+p.added.length+'칸'+(p.peakMinute!==ref.peakMinute&&p.peakArea?' · 선택안 최대 '+p.peakMinute+'분':''):
+      hint.textContent=ref.peakArea?ref.peakMinute+'분 해소 '+p.saved.length+'칸 · 신규 '+p.added.length+'칸'+(p.peakArea?'　최대 '+p.peakMinute+'분':''):
         '원본 시가지에 기준 이상 침수가 없습니다.';
-      card.append(title,amount,hint);box.append(card);
+      const detail=document.createElement('em');
+      detail.textContent=format(p.cost/1e8,1)+'억 원　·　'+format(p.count)+'동 철거　·　'+format(p.area/10000,2)+' ha';
+      if(i===4){
+        const view=document.createElement('button');view.id='labView';view.textContent='지도 보기';
+        view.onclick=()=>preview(4,false);card.append(view);
+      }
+      card.append(title,amount,hint,detail);box.append(card);
+    }
+    const note=text=>{const p=document.createElement('p');p.textContent=text;box.append(p);};
+    const [,,a,b,f]=plans;
+    if(a.peakArea===b.peakArea&&a.cost!==b.cost){
+      const t=a.peakMinute-1,u=b.peakMinute-1;
+      const why=t!==u?a.peakMinute+'분에는 예산안 '+format(a.curve[t])+' m², 예산 무시안 '+format(b.curve[t])+' m²입니다. '+b.peakMinute+'분에 예산 무시안도 '+format(b.peakArea)+' m²에 도달했습니다.':
+        a.peakArea?'두 안 모두 '+a.peakMinute+'분에 최대 '+format(a.peakArea)+' m²를 기록했습니다.':'두 안 모두 침수 기준을 넘은 칸이 없습니다.';
+      note(why+' 예산 무시안의 누적 침수는 '+format(Math.abs(b.areaMinutes-a.areaMinutes))+' m²·분 '+(a.areaMinutes>b.areaMinutes?'적습니다.':a.areaMinutes<b.areaMinutes?'많습니다.':'차이입니다.'));
+    }
+    const count=plots.filter(Boolean).length;
+    const all=trials.find(t=>t.i===4&&t.p.ids.length===count)?.p;
+    const pct=ref.peakArea?' ('+(f.peakArea>ref.peakArea?'+':'')+format((f.peakArea-ref.peakArea)*100/ref.peakArea,2)+'%)':'';
+    note('무제한 후보 중 최저 '+format(f.peakArea)+' m²'+pct+' · 예산안 대비 '+signed(f.peakArea-a.peakArea)+' m²'+
+      (all?' · 허용 필지 '+format(all.ids.length)+'개를 모두 녹화하면 '+format(all.peakArea)+' m²':'')+' · 철거 전 시가지 기준');
+    const cheap=trials.filter(t=>t.i===4&&t.p.peakArea===f.peakArea).map(t=>t.p).sort((a,b)=>a.cost-b.cost)[0];
+    if(cheap&&cheap.cost<f.cost){
+      const saved=cheap.areaMinutes-f.areaMinutes;
+      note('무제한 후보 중 같은 최대 면적을 낸 최저 비용은 '+format(cheap.cost/1e8,2)+'억 원입니다. '+
+        (saved?'선택안은 누적 침수가 '+format(saved)+' m²·분 적습니다.':'선택안은 최대 지표수량 또는 육지 침수 면적을 더 줄였습니다.'));
+    }
+    if(all&&all.peakArea>ref.peakArea){
+      note('전 필지 녹화 시 최대 침수가 원본보다 '+format(all.peakArea-ref.peakArea)+' m² 늘었습니다. 이 모형에서는 녹지가 물을 흡수하는 동시에 지표면에서 물이 흐르는 속도도 바꿀 수 있습니다.');
     }
     ui('Timeline').hidden=false;ui('Minute').max=ref.curve.length;
     ui('Minute').value=ref.peakArea?ref.peakMinute:last.weather.minutes;
@@ -11932,7 +12469,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     g.textAlign='center';g.fillStyle='#bcdae4';
     for(const j of [0,last.weather.minutes,n])g.fillText(j+'분',x(j),308);
     g.fillText('강우',x(last.weather.minutes/2),57);
-    const colors=['#fff2c3','#abc9ff','#6bffce','#edafff'];
+    const colors=['#fff2c3','#abc9ff','#6bffce','#edafff','#ffce76'];
     ui('Readout').replaceChildren();
     plans.forEach((p,i)=>{
       g.strokeStyle=colors[i];g.lineWidth=i<2?5:3;g.setLineDash(i%2?[12,9]:[]);
@@ -11954,7 +12491,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     if(!valid(ui('Plans')))return;
     reset();last=read();last.vehicles=traffic.snapshot();
     last.parallel=(navigator.hardwareConcurrency||2)>=4;
-    ui('Progress').max=last.limits.rounds+2;
+    ui('Progress').max=last.limits.rounds*2+1;
     const fail=error=>{stop();status.textContent='계산을 마치지 못했습니다. '+error;};
     try{
       worker=plannerWorker();ui('Run').disabled=true;ui('Cancel').hidden=false;
@@ -11969,6 +12506,10 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
         if(r.round){
           ui('Progress').value=r.round+1+(r.phase==='end'?1:0);
           if(r.labels)status.textContent='후보 '+r.round+' / '+r.rounds+'　'+[...new Set(r.labels.filter(Boolean))].join(' · ');
+        }
+        if(r.freeStep){
+          ui('Progress').value=last.limits.rounds+1+r.freeStep;
+          status.textContent='무제한 AI　'+r.freeStep+' / '+r.batch+'단계　·　현재 최저 '+format(r.minimum)+' m²　·　수심 변화로 다음 후보 탐색 중';
         }
         if(r.trial){
           computed=r.computed;
@@ -11991,7 +12532,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     const {weather:w,env:e,limits:l}=last;
     const desc={...w,...l,hour:e.hour,day:e.day,latitude:e.lat,temperature:e.air,cloud:e.cloud,autoSun:e.autoSun,solar:e.solar,species:e.species,height:e.height,density:e.density,roofRate:e.roof,wallRate:e.wall};
     const csv=[['배치',...rows.map(r=>r[0]),'총비용(원)','지상조성(원)','철거비(원)','건물녹화비(원)','건물녹화적용배율','물수지오차(m³)',...Object.keys(desc),'시가지 최대 시각(분)','시가지 침수 누적(m²·분)','원본 최대 시각 해소(칸)','원본 최대 시각 신규(칸)','선택 방식','필지번호']];
-    plans.forEach((p,i)=>csv.push([proposalNames[i],...rows.map(([,k,d,div=1])=>p[k]/div),p.cost,p.ground,p.demo,p.retrofitCost,p.scale,p.residual,...Object.values(desc),p.peakMinute,p.areaMinutes,p.saved.length,p.added.length,p.label||proposalNames[i],'lots '+p.ids.join(' ')]));
+    plans.forEach((p,i)=>csv.push([proposalNames[i],...rows.map(([,k,d,div=1])=>p[k]/div),p.cost,p.ground,p.demo,p.retrofitCost,p.scale,p.residual,...Object.values({...desc,unlimited:i===4,budget:i===2?l.budget:'제한 없음',max:i===2||i===3?l.max:'제한 없음',area:i===2||i===3?l.area:'제한 없음',goal:i===4?'water':i>=2?l.goal:'-'}),p.peakMinute,p.areaMinutes,p.saved.length,p.added.length,p.label||proposalNames[i],'lots '+p.ids.join(' ')]));
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
     a.download='ECO-NEXUS_AI_배치비교.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   }
@@ -12024,7 +12565,7 @@ function createLab(city,traffic,refresh,choose,repaint,syncRain,focus,syncFromSt
     ui('Observation').textContent='지도에 적용한 조건　'+num('rgRain')+' mm/h · '+num('speed')+' m/s · '+experiment.air+'°C · '+experiment.hour+'시'+
       (patch.rate>200||patch.speed>40||patch.solar>1000?' · 모형 상한 200 mm/h, 40 m/s, 1000 W/m² 이내로 제한했습니다.':'');
   });
-  status.textContent='두 AI 안을 함께 계산하고 직접 그린 녹지와 비교하세요.';
+  status.textContent='AI 세 가지와 직접 그린 녹지를 비교하세요.';
   return {
     beforeEdit(){editingFrom=activeProposal;userPlots.set(manual);},
     afterEdit(apply,changed){
@@ -12141,7 +12682,7 @@ function initialize() {
     el('grid').hidden=regional();
     const whole=scope==='city'||(!regionMode&&!stormMode&&!windMode&&!climateMode&&!airMode);
     const name=whole?'city':scope;
-    el('area').textContent=layout===3?planLabel()+' '+designArea(name).toLocaleString('ko-KR')+' m²':layout?'녹지  +64,000 m²':scope==='core'?'원본  1,024셀':'원본  16,384셀';
+    el('area').textContent=layout===3?planLabel()+' '+designArea(name).toLocaleString('ko-KR')+'\u00a0m²':layout?'녹지  +64,000 m²':scope==='core'?'원본  1,024셀':'원본  16,384셀';
     el('extent').textContent=regional()?atlasScopes[scope].label+' · '+atlasScopes[scope].dx+' m 격자':
       whole?'섬 전체 10.24 × 10.24 km':'실험 구역 640 × 640 m';
   }
