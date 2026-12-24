@@ -35,7 +35,7 @@ header>*{pointer-events:auto}
 #budget span{display:inline-block;width:8px;height:8px;border-radius:50%;background:#f9b64b}
 #budget[aria-pressed=false] span{background:#6fe0c5}
 #landscape .blocks{width:15px;height:14px;background:linear-gradient(to top, currentColor 0 100%) 0 bottom/4px 9px no-repeat,linear-gradient(currentColor,currentColor) 5.5px bottom/4px 14px no-repeat,linear-gradient(currentColor,currentColor) right bottom/4px 6px no-repeat}
-.air{font:500 21px/10px "Segoe UI",sans-serif;transform:rotate(-8deg);margin-top:-4px}
+i.air{font:500 21px/10px "Segoe UI",sans-serif;transform:rotate(-8deg);margin-top:-4px}
 .bottom{bottom:24px}
 .bottom button{font-size:13px;padding:11px 17px}
 .bottom b{font:700 11px "Segoe UI";border:1px solid currentColor;border-radius:4px;padding:0 3px}
@@ -504,6 +504,50 @@ body.flood .info .row+.row{margin-top:4px}
   #climateMethod table{font-size:11px}
 }
 
+#climateSetup #climateSky{margin:9px 0 11px;padding:7px 8px;background:#70ebce12;border-radius:6px;color:#b6f6e8;font-size:11px;white-space:nowrap}
+#climateSetup #climatePeriod{font-size:11px;margin:-7px 0 10px}
+#climateSetup input#climateSun{margin-bottom:9px}
+#climateResult #climateGarden{color:#afead7}
+#climateRows .climateRow span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#climateLab #climateScale{font-size:10px}
+#climateClock{position:relative;margin:-5px 0 10px;background:#051d31;border-radius:7px}
+#climateClock:focus-within{outline:2px solid var(--tint);outline-offset:2px}
+#climateClock canvas{display:block;width:100%;height:46px}
+#climateSetup #climateClock input{position:absolute;inset:0 1%;width:98%;height:100%;margin:0;opacity:0;cursor:ew-resize}
+@media(max-height:690px){#climateClock canvas{height:38px}}
+
+.editing #airPanel{display:none!important}
+#airPanel{position:absolute;left:16px;top:86px;width:275px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 190px);z-index:4;overflow:auto;scrollbar-width:thin;background:#081e30f2;padding:14px 15px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted)}
+#airPanel h2{font-size:15px;margin:0;color:white}
+#airPanel h2 span{font-size:12px;color:var(--tint)}
+#airPanel .row{gap:5px;margin-top:7px}
+#airPanel>.row{margin-top:0}
+#airPanel button,#airPanel select{font-size:12px;border-radius:7px;color:#f1f9fc;border:1px solid var(--line);background:#173b4d;padding:5px 7px}
+#airPanel button:hover{background:#23556a}
+#airPanel button:disabled,#airPanel input:disabled{opacity:.56;cursor:default}
+#airPanel button[aria-pressed=true]{background:#235c57;color:#bcfff0;border-color:var(--tint)}
+#airPanel strong{font-size:13px}
+#airPanel .airModes button{flex:1}
+#airPanel p{font-size:11.5px;line-height:1.5;margin:8px 0;word-break:keep-all}
+#airPanel .airLine{border-top:1px solid var(--line);padding-top:8px}
+#airRamp{height:6px;border-radius:4px;margin-top:10px}
+#airPanel #airScale{font-size:10.5px;margin:4px 0}
+#airPanel #airPoint{padding:8px 9px;color:#dcf4ff;background:#b8eaff10;border-radius:7px;white-space:pre-line}
+#airPanel .airValues{display:grid;grid-template-columns:1.28fr .87fr .87fr;gap:4px;font-size:11px;text-align:right;padding:2px 7px;width:100%}
+#airPanel .airValues span:first-child{text-align:left}
+#airPanel #airRows button{background:#c5e9ff0b;border-color:transparent;padding:5px 6px;font-size:12px;margin-top:3px}
+#airPanel #airRows button[aria-pressed=true]{background:#c4e8ff20;color:var(--tint);border-color:#75e9ca55}
+#airPanel #airRows button:hover{background:#c4e8ff31}
+#airSummary{color:#aff4db}
+#airPanel input[type=range]{display:block;accent-color:var(--tint);width:100%;margin:6px 0 8px;cursor:pointer}
+#airPanel #airSave{background:var(--tint);color:#12383a}
+#airPanel #airUseRain,#airPanel #airFold{font-size:11px;padding:4px 6px}
+#airPanel summary{cursor:pointer;color:#a4d5ef;font-weight:600}
+@media(max-width:810px){#airPanel{top:115px;left:10px;width:245px;max-height:calc(100dvh - 249px);padding:11px 12px}
+#airPanel .row{margin-top:5px}#airPanel input[type=range]{margin:4px 0}#airPanel .airValues{font-size:11px}}
+@media(max-height:580px){#airPanel{top:72px;max-height:calc(100dvh - 155px)}}
+@media(max-width:590px) and (max-height:580px){#airPanel{top:113px;max-height:calc(100dvh - 195px)}}
+
 #rgPanel{position:absolute;left:16px;top:82px;width:284px;max-width:calc(100vw - 28px);max-height:calc(100dvh - 186px);z-index:4;overflow:auto;background:#081e30f2;padding:14px 15px;font-size:12px;font-variant-numeric:tabular-nums;color:var(--muted);scrollbar-width:thin}
 #rgPanel h2{font-size:15px;margin:0;color:white}
 #rgLayout,#rgRate,#rgProgress,#rgPanel #rgLand{color:var(--tint)}
@@ -610,6 +654,72 @@ header .top button{font-size:13px;padding:11px 14px}
  body.flood .info{bottom:68px}
 }
 
+#labOpen{color:#99fce1;background:#26726665}
+#labOpen:hover{background:#297267}
+#lab{width:min(850px,96vw);max-width:96vw;max-height:94dvh;background:#0c2232f7;padding:18px 24px 20px;border-radius:19px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#487385 #0d2434;line-height:1.52}
+#lab::backdrop{background:#04192996}
+#lab [hidden]{display:none!important}
+#lab h2{font-size:21px;margin:3px 0}
+#lab h3{font-size:14px;color:#b8f3e5;margin:16px 0 6px}
+.labHead,.labTabs,.labLine{display:flex;align-items:center;gap:7px}
+.labHead{justify-content:space-between}.labKicker{font:600 10px "Segoe UI",sans-serif;letter-spacing:1.4px;color:#87d7ca}
+#lab button{font-size:13px;padding:8px 13px;background:#254356;color:white}
+#lab button:hover{background:#365e6e}
+#lab button:disabled{opacity:.48;cursor:default}
+#lab #labClose{font:400 25px/1 "Segoe UI";background:#213b49;padding:4px 10px 7px}
+#lab .labTabs{padding:3px;background:#081a28;border-radius:10px;margin:11px 0 15px;gap:4px}
+#lab .labTabs button{flex:1;background:none;color:#aec9d9}
+#lab .labTabs button[aria-pressed=true]{background:#254756;color:#b4fae8}
+#lab .labAction{color:#083734;background:#83ebd2}
+#lab .labAction:hover{background:#b6ffed}
+.labLine{flex-wrap:wrap;margin:12px 0}
+.labGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.labFour{grid-template-columns:repeat(4,minmax(0,1fr))}
+.labThree{grid-template-columns:repeat(3,minmax(0,1fr))}
+#lab label{display:block;font-weight:500;font-size:12px;color:#bcd6e6}
+#lab input,#lab select{width:100%;min-width:0;color:#f3fcff;font:600 14px "Segoe UI","Malgun Gothic",sans-serif;border:1px solid #38576a;border-radius:8px;background:#152f43;padding:7px 10px;min-height:36px;margin-top:4px;user-select:text}
+#lab .labLine select{width:auto;margin:0}
+#lab details{border-top:1px solid var(--line);margin-top:8px;padding:9px 1px 4px}
+#lab summary{color:#bde4e8;font-size:12px;cursor:pointer}
+#lab .labNote{font-size:12px;line-height:1.6;margin:7px 0;color:#b7cfdd;word-break:keep-all}
+#labStatus,#labObservation{color:#96f0db;font-size:13px;margin:8px 0}
+#labProgress{width:100%;height:5px;accent-color:#65f5d5;display:block}
+#lab a{color:#82efd7}
+.labWrap{overflow-x:auto;border:1px solid #304c5c;border-radius:12px;scrollbar-width:thin}
+#labTable{width:100%;border-collapse:collapse;table-layout:fixed;min-width:529px;font-size:12px;font-variant-numeric:tabular-nums;text-align:center;background:#102a3b}
+#labTable tr>*{border-bottom:1px solid #c3f3ff12;padding:5px 3px}
+#labTable thead{background:#1b3a4d}
+#labTable tbody th{font-weight:400;color:#b6cfd9}
+#labTable tr>:first-child{text-align:left;padding-left:12px;width:22%}
+#labTable tr>:nth-child(4){background:#4affcf0e;color:#9cf6df}
+#labTable td.over{color:#ffbd8c}
+#labTable td button{width:94%;padding:6px 1px;font-size:12px;margin:3px auto}
+#labTable .labMap canvas{touch-action:pan-x pan-y}
+#labTable .labMap{padding:0;border-radius:5px;overflow:hidden}
+#labTable canvas{width:100%;height:76px;object-fit:fill;cursor:zoom-in}
+#labDifference{display:flex;flex-wrap:wrap;font-size:12px;color:#cbf6ee;gap:5px;margin:8px 0}
+#labDifference div{width:100%;background:#1c3849;padding:7px 10px;border-radius:6px}
+#envOpen{color:#c4f1ed}
+@media(min-width:1200px) and (max-width:1399px){header .top button{font-size:12px;padding:10px 9px;gap:5px}header .tools button{padding:0 9px}}
+@media(min-width:761px) and (max-width:1199px){header .top button :is(i,svg,span),header .brand .logo{display:none}header .top button{font-size:12px;padding:9px 6px}header .top{gap:1px;max-width:calc(100vw - 390px);overflow:auto}header .brand{font-size:15px}.tools button{padding:0 6px}}
+@media(max-width:960px){#budget b{display:none}header .top{max-width:calc(100vw - 302px)}}
+@media(max-width:760px){header .top{max-width:calc(100vw - 12px);overflow-x:auto;scrollbar-width:none}header .top button{font-size:12px;padding:9px 6px;flex-shrink:0}.tools button{padding:0 8px}.bottom{max-width:97vw;overflow-x:auto;scrollbar-width:none}.bottom button[data-mode]{padding:9px 8px;font-size:12px}}
+@media(max-width:600px){#lab{padding:14px 12px}.labFour,.labThree{grid-template-columns:repeat(2,minmax(0,1fr))}#lab button{padding:8px;font-size:12px}#lab .labTabs button{padding:8px 3px}#labTable tr>:first-child{position:sticky;left:0;background:#173548;font-size:11px}#labTable td button{font-size:11px;padding:6px 1px}}
+@media(max-width:540px){
+ header .top{gap:2px;max-width:calc(100vw - 12px);padding:4px}
+ header .top button[data-abbr]{font-size:0;gap:0;padding:10px 3px;min-width:0;flex:1}
+ header .top button[data-abbr]::after{content:attr(data-abbr);font:600 clamp(10px,3.05vw,12px) "Malgun Gothic",sans-serif;letter-spacing:-.4px}
+ #lab .labWrap{scroll-snap-type:x proximity}
+ #labTable tr>:nth-child(4){scroll-snap-align:center}
+ #labTable tr>:nth-child(5){scroll-snap-align:end}
+ #lab .labWrap::before{content:'표를 좌우로 밀어 네 배치를 확인하세요  ↔';position:sticky;left:10px;padding:4px 0;display:block;font-size:11px;color:#a7cdde}
+ #area{font-size:10px}
+}
+@media(min-width:761px) and (max-width:860px){
+ header .top button[data-abbr]{font-size:0;gap:0;padding:10px 10px}
+ header .top button[data-abbr]::after{content:attr(data-abbr);font-size:12px}
+}
+
 </style>
 </head>
 <body>
@@ -617,14 +727,16 @@ header .top button{font-size:13px;padding:11px 14px}
 <header>
  <div class="brand"><span class="logo"><i></i><i></i><i></i></span>ECO-NEXUS</div>
  <div class="box segment top" aria-label="보기 모드">
-  <button id="landscape" aria-pressed="true"><i class="blocks"></i>도시 전경</button>
-  <button id="editGreen" title="녹지를 직접 배치하기 (G)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17C-1 6 11 5 21 3c0 11-3 19-15 14Z M3 21 15 10"/></svg>녹지 설계</button>
-  <button id="flood" aria-pressed="false"><i class="drop"></i>강우·침수</button>
-  <button id="region" aria-pressed="false" title="광역 지형과 섬 전체에서 침수 분석">광역 침수</button>
-  <button id="wind" aria-pressed="false"><i class="air">≋</i>바람길</button>
-  <button id="climate" aria-pressed="false"><span aria-hidden="true">☀</span>온도·식생</button>
+  <button id="landscape" data-abbr="전경" aria-pressed="true"><i class="blocks"></i>도시 전경</button>
+  <button id="editGreen" data-abbr="녹지" title="녹지를 직접 배치하기 (G)"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17C-1 6 11 5 21 3c0 11-3 19-15 14Z M3 21 15 10"/></svg>녹지 설계</button>
+  <button id="labOpen" data-abbr="AI 배치">AI 배치</button>
+  <button id="flood" data-abbr="강우" aria-pressed="false"><i class="drop"></i>강우·침수</button>
+  <button id="region" data-abbr="광역" aria-pressed="false" title="광역 지형과 섬 전체에서 침수 분석">광역 침수</button>
+  <button id="wind" data-abbr="바람" aria-pressed="false"><i class="air">≋</i>바람길</button>
+  <button id="climate" data-abbr="온도" aria-pressed="false"><span aria-hidden="true">☀</span>온도·식생</button>
+  <button id="air" data-abbr="먼지" aria-pressed="false">미세먼지</button>
  </div>
- <div class="tools box"><button id="budget" title="화면 품질 전환" aria-pressed="false"><span></span><b>고화질</b></button><button id="help" title="사용법과 모형 정보">?</button></div>
+ <div class="tools box"><button id="envOpen">환경 설정</button><button id="budget" title="화면 품질 전환" aria-pressed="false"><span></span><b>고화질</b></button><button id="help" title="사용법과 모형 정보">?</button></div>
 </header>
 <section id="climateLab" hidden data-panel="setup" aria-label="온도와 식생 실험">
   <div id="climateTabs" class="box segment">
@@ -633,7 +745,7 @@ header .top button{font-size:13px;padding:11px 14px}
     <button id="climateHide" aria-label="패널 접기">×</button>
   </div>
   <div id="climateSetup" class="box climateCard">
-    <div class="row"><h2>낮 시간 실험</h2><button id="climateHelp">계산 방법</button></div>
+    <div class="row"><h2>지표 열수지</h2><button id="climateHelp">계산 방법</button></div>
     <div class="row"><label for="climateScope">계산 범위</label>
       <select id="climateScope">
         <option value="core">중심 640 m</option>
@@ -641,10 +753,16 @@ header .top button{font-size:13px;padding:11px 14px}
         <option value="city" selected>섬 전체 10.24 km</option>
       </select>
     </div>
+    <p id="climateSky"></p>
+    <div id="climateClock" title="태양의 높이와 실험 구간 · 누르거나 끌어 종료 시각 변경">
+      <canvas id="climateArc" width="460" height="96" aria-hidden="true"></canvas>
+      <input id="climateHour" type="range" min="0" max="23.75" step=".25" aria-label="태양시 실험 종료 시각">
+    </div>
     <div class="row"><label for="climateTime">경과 시간</label><strong id="climateTimeText"></strong></div>
     <input type="range" min="0" max="360" step="10" id="climateTime" value="180">
     <div class="row"><label for="climateSun">일사량</label><strong id="climateSunText"></strong></div>
-    <input type="range" min="0" max="1000" step="25" id="climateSun" value="800">
+    <input type="range" min="0" max="1000" step="1" id="climateSun" value="800">
+    <p id="climatePeriod"></p>
     <div class="row"><label for="climateWater">초기 토양 수분</label><strong id="climateWaterText"></strong></div>
     <input type="range" min="0" max="100" step="5" id="climateWater" value="70">
     <label class="climateLink"><input type="checkbox" id="climateRain" disabled><span id="climateRainLabel">직전 강우의 침투량 더하기</span></label>
@@ -663,6 +781,7 @@ header .top button{font-size:13px;padding:11px 14px}
     <div class="climateRow climateHead"><span>배치</span><span id="climateFirst"></span><span id="climateSecond"></span></div>
     <div id="climateRows"></div>
     <p id="climateDelta" role="status"></p>
+    <p id="climateGarden" hidden></p>
     <p id="climateSummary"></p>
     <p id="climatePoint" role="status" hidden></p>
     <div class="row"><span>셀별 결과</span><button id="climateCSV">CSV 저장</button></div>
@@ -670,7 +789,7 @@ header .top button{font-size:13px;padding:11px 14px}
 </section>
 <dialog class="box" id="climateMethod" aria-labelledby="climateMethodTitle">
   <div class="row"><h2 id="climateMethodTitle">지표 온도와 식생 적합도 계산</h2><button id="climateClose" aria-label="닫기">×</button></div>
-  <p>기온과 시작 지표 온도를 28°C로 두고 네 배치에 같은 일사량을 적용합니다. 각 격자의 지표가 흡수한 햇빛에서 대기로 나가는 열과 증발산에 쓰인 열을 빼고, 이웃에서 받은 순열량을 더합니다. 이 차이가 표면을 데웁니다.</p>
+  <p>모든 배치의 시작 지표 온도는 설정 기온과 같습니다. 선택한 시각에서 경과 시간만큼 거슬러 올라가 실험을 시작합니다. 각 격자의 지표가 흡수한 햇빛에서 대기로 나가는 열과 증발산에 쓰인 열을 빼고, 이웃에서 받은 순열량을 더합니다. 이 차이가 표면을 데웁니다.</p>
   <h3>1. 피복에 따라 햇빛이 달라집니다</h3>
   <p>흡수 일사량 = 일사량 × (1 − 반사율) × (1 − 그늘 비율)</p>
   <table>
@@ -681,15 +800,156 @@ header .top button{font-size:13px;padding:11px 14px}
     </tbody>
   </table>
   <p>광역과 섬 전체에는 산림과 습지도 포함합니다. 산림은 반사율 14%, 그늘 63%, 습지는 반사율 16%, 그늘 22%로 가정합니다. 새 녹지로 일부만 바뀐 격자는 면적에 따라 가중 평균합니다.</p>
-  <p>두 넓은 범위에서는 남서쪽 고도 45°의 태양을 가정합니다. 산의 경사와 방향, 지형에 가려지는 햇빛, 철거 뒤 남은 건물의 투영 면적에 따라 일사량을 보정합니다. 수평면 일사량의 20%는 산란광으로 둡니다. 중심부 640 m에서는 기존 실험의 피복별 그늘 비율만 적용합니다.</p>
+  <p>세 범위 모두 최대 한 시간 간격으로 태양 위치를 계산합니다. 하루 중 12시를 태양이 가장 높은 시각으로 둔 근사 태양시입니다. 주황색 곡선은 태양 고도, 가로 띠는 실험 시간입니다. 곡선 위를 누르거나 끌어 종료 시각을 바꿀 수 있습니다. 위도와 계절, 지형 경사, 산과 남아 있는 건물의 그늘에 따라 받는 빛이 달라집니다. 산란광은 운량에 따라 20~85%로 가정합니다.</p>
+  <p>‘자동’에서는 맑은 하늘의 일사량을 1,000 × (태양 고도 사인값)¹·¹⁵ W/m²로 두고 구름에 따라 최대 75%를 줄입니다. 일사량 슬라이더로 수동 전환하면 해가 떠 있을 때 입력값을 적용하고 해가 지면 0으로 둡니다. 야간에는 구름과 피복에 따라 지표에서 최대 36 W/m²가 하늘로 빠져나갑니다.</p>
+  <p>표는 기본 수목의 가정입니다. 사용자·AI 설계에선 수종, 수고, 밀도에 따라 그늘과 증발산 계수를 바꿉니다. 보존 건물의 녹화 지붕은 녹지로 덮인 지붕 면적만큼 반영합니다. 벽면은 수직 면적에 따라 주변에 그늘과 보수 효과를 주며 수평 녹지 면적에는 더하지 않습니다.</p>
   <p>면적당 열용량은 180 kJ/(m²·K)입니다. 대기와의 교환 계수는 17 W/(m²·K), 맞닿은 이웃 한 곳과의 교환 계수는 20 m 격자에서 4, 80 m 격자에서 0.25 W/(m²·K)입니다. 온도 차로 열 흐름을 구하고 최대 2분 간격으로 계산합니다. 하천·바다·구역 밖과의 열교환은 생략합니다.</p>
   <h3>2. 물이 증발하면 열이 빠져나갑니다</h3>
-  <p>셀의 가용수 저장 한도는 8 mm × 투수 면적 비율입니다. 초기 수분은 이 한도에 대한 백분율입니다. 강우를 연결하면 배치별 누적 침투량을 시작할 때 한 번 더하고, 한도를 초과한 물은 제외합니다.</p>
-  <p>수분 계수는 남은 물이 한도의 60% 이상이면 1이며, 그 아래에서 0까지 비례해 줄어듭니다. 흡수 일사량 × 0.72 × 투수 면적 비율 × 수분 계수만큼 증발산에 열을 쓰되 남은 물의 양이 상한입니다. 1 mm 증발에 2.45 MJ/m²를 사용합니다.</p>
+  <p>격자에는 투수 면적 비율당 8 mm, 옥상 녹화 비율당 12 mm, 벽면이 영향을 주는 면적 비율당 2 mm까지 가용수를 저장합니다. 초기 수분은 이 한도에 대한 백분율입니다. 강우를 연결하면 배치별 누적 침투량을 시작할 때 한 번 더하고, 한도를 초과한 물은 제외합니다.</p>
+  <p>수분 계수는 남은 물이 한도의 60% 이상이면 1이며, 그 아래에서 0까지 비례해 줄어듭니다. 흡수 일사량 × 0.72 × 식재 및 투수 면적 보정치 × 수분 계수만큼 증발산에 열을 쓰되 남은 물의 양이 상한입니다. 1 mm 증발에 2.45 MJ/m²를 사용합니다.</p>
   <h3>3. 식생이 자라기 좋은 조건을 비교합니다</h3>
   <p>적합도 = 100 × 빛 계수 × 수분 계수 × 온도 계수. 그늘을 제외한 일사량이 400 W/m²에 도달할 때까지 빛 계수는 0에서 1로 올라갑니다. 온도 계수는 지표 28°C에서 1이며 20°C 이상 차이 나면 0이 되도록 비례해 줄어듭니다.</p>
-  <p>초지·농지·산림·습지·새 녹지의 점수를 면적으로 가중 평균합니다. 60점은 면적 비교를 위한 기준입니다. 광역 침수의 강우 조건을 연계하면 같은 범위에서 네 배치의 강우와 비가 그친 뒤 30분까지의 침투량을 각각 다시 계산합니다.</p>
-  <p>단시간 지표 에너지 변화를 비교하는 교육용 모형입니다. 풍속 변화와 시간대별 태양 이동을 생략했습니다. 실제 기온이나 식물 생장량은 예측하지 않습니다.</p>
+  <p>초지·농지·산림·습지·새 녹지·녹화 지붕의 점수를 면적으로 가중 평균합니다. 60점은 면적 비교를 위한 기준입니다. 광역 침수의 강우 조건을 연계하면 같은 범위에서 네 배치의 강우와 비가 그친 뒤 30분까지의 침투량을 각각 다시 계산합니다.</p>
+  <p>단시간 지표 에너지 변화를 비교하는 교육용 모형입니다. 기온과 운량은 실험 중 일정하고 바람에 의한 열 수송은 생략합니다. 야간의 빛 부족은 순간 적합도를 낮추지만 실제 장기 생장량이나 식물 피해를 뜻하지 않습니다.</p>
+</dialog>
+
+<section id="airPanel" class="box" aria-label="차량 초미세먼지 분석" hidden>
+  <div class="row"><h2>교통 배출 <span>PM2.5</span></h2>
+    <button id="airFold" aria-expanded="true" aria-controls="airContent">접기</button>
+  </div>
+  <div id="airContent">
+    <div class="row"><label for="airScope">계산 범위</label>
+      <select id="airScope"><option value="region">광역 2.56 km</option><option value="city" selected>섬 전체 10.24 km</option></select>
+    </div>
+    <div class="row airModes">
+      <button id="airMap" aria-pressed="true">차량 기여분</button>
+      <button id="airDiff" aria-pressed="false">원본과 차이</button>
+    </div>
+    <div id="airRamp"></div>
+    <div id="airScale" class="row"></div>
+    <p id="airPoint">지도를 눌러 칸별 농도를 확인하세요.</p>
+    <div id="airCompare" class="airLine">
+      <div class="airValues"><span>기존 시가지</span><span>평균</span><span>최고</span></div>
+      <div id="airRows"></div>
+      <p id="airSummary" role="status"></p>
+    </div>
+    <div class="row"><label for="airSeek">배출 시작 후 <strong id="airTime">10분</strong></label>
+      <button id="airPlay" aria-pressed="false" disabled>재생</button>
+    </div>
+    <input id="airSeek" type="range" min="0" max="10" step="1" value="10" disabled>
+    <div class="row"><label for="airDirection">바람 진행 방향</label><select id="airDirection"></select></div>
+    <div class="row"><label for="airSpeed">기준 풍속</label><strong id="airWind"></strong></div>
+    <input id="airSpeed" type="range" min="0" max="40" step="0.1" value="6">
+    <div class="row"><label for="airLoad">차량 배출량</label><strong id="airFactor"></strong></div>
+    <input id="airLoad" type="range" min="0" max="200" step="10" value="100">
+    <div class="row"><label for="airRain">강우 강도</label><button id="airUseRain">광역 강우 복사</button><strong id="airRate"></strong></div>
+    <input id="airRain" type="range" min="0" max="200" step="0.1" value="0">
+    <div class="row airLine airModes">
+      <button id="airRefresh">차량 위치 갱신</button><button id="airSave" disabled>CSV 저장</button>
+    </div>
+    <p id="airSource"></p>
+    <details>
+      <summary>계산 방법과 한계</summary>
+      <p>단위는 µg/m³입니다. 현재 차량의 위치, 종류, 속도를 한 번 저장하고 그 자리에서 10분간 일정하게 배출한다고 가정합니다. 도시 전경에서 주행한 뒤 위치를 갱신하세요.</p>
+      <p>차종별 가상 배출계수는 12·15·18·48·74 µg/m입니다. 차속에 공회전 가정값 2 m/s를 더해 초당 배출량을 구합니다. 복사한 비의 세기는 10분 동안 일정하게 적용합니다.</p>
+      <p>바람에 의한 이동, 수평 확산, 비에 의한 제거와 식생 침착을 계산합니다. 혼합 높이는 18 m, 확산계수는 6 m²/s로 고정했습니다. 화살표는 국지 풍향입니다.</p>
+      <p>도시 밖에서 유입되는 먼지와 공장 등 다른 배출원은 제외했습니다. 측정 자료로 보정하지 않은 교육용 모형입니다. 대기질 등급이나 건강 위험 판단에는 사용할 수 없습니다.</p>
+      <p id="airBalance"></p>
+    </details>
+  </div>
+</section>
+
+<dialog class="box" id="lab" aria-labelledby="labTitle">
+ <div class="labHead">
+  <div><div class="labKicker">ECO-NEXUS　/　섬 전체 10.24 km</div><h2 id="labTitle">녹지 배치 비교</h2></div>
+  <button id="labClose" aria-label="닫기">×</button>
+ </div>
+ <div class="labTabs"><button data-lab="Plans" aria-pressed="true">AI 배치</button><button data-lab="Env">녹화·일조</button><button data-lab="Weather">기상청 자료</button></div>
+ <section id="labPlans">
+  <div class="labGrid labFour">
+   <label>예산 (억 원)<input id="labBudget" type="number" value="80" min="0" max="1000000" step="0.01"></label>
+   <label>최대 철거 (동)<input id="labMax" type="number" value="50" min="0" max="100000"></label>
+   <label>지상 한도 (ha)<input id="labArea" type="number" value="20" min="0" max="2000" step="0.01"></label>
+   <label>우선 목표<select id="labGoal"><option value="balanced">균형</option><option value="water">침수 완화</option><option value="heat">열섬 완화</option><option value="wind">바람길</option><option value="air">초미세먼지</option></select></label>
+  </div>
+  <details><summary>가정 단가 및 예산 계산</summary>
+   <div class="labGrid labFour">
+    <label>지상 (만원/m²)<input id="labGround" type="number" value="5" min="0" max="1000" step=".01"></label>
+    <label>철거 (만원/동)<input id="labDemolition" type="number" value="5000" min="0" max="1000000"></label>
+    <label>옥상 (만원/m²)<input id="labTop" type="number" value="12" min="0" max="1000" step=".01"></label>
+    <label>벽면 (만원/m²)<input id="labFace" type="number" value="15" min="0" max="1000" step=".01"></label>
+   </div>
+   <p class="labNote">실험용 단가입니다. 지상 단가의 45%는 수종·수고·밀도에 따라 달라집니다. 남은 건물의 옥상·벽면 녹화비가 예산의 절반을 넘으면 예산 AI에서 두 비율을 함께 낮춥니다. 지상 한도가 0이면 예산 전액까지 허용합니다. 토지 매입·유지비는 제외합니다.</p>
+  </details>
+  <p id="labConditions" class="labNote"></p>
+  <div class="labLine"><button class="labAction" id="labRun">AI 두 안 계산</button><button id="labCancel" hidden>계산 중단</button><button id="labSave" disabled>비교 CSV</button><button id="labMatch" disabled>내 면적에 맞추기</button><button id="labPaint">직접 그리기 ↗</button></div>
+  <progress id="labProgress" value="0" max="4" hidden></progress>
+  <p id="labStatus" role="status"></p>
+  <div class="labWrap">
+   <table id="labTable"><thead><tr><th>공통 지표</th><th>원본</th><th>내 배치</th><th>예산 AI</th><th>예산 무시 AI</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div id="labDifference"></div>
+  <p class="labNote">예산 무시 AI도 철거·면적 한도를 지킵니다. 수동안에는 한도를 강제하지 않습니다. AI는 14세대씩 탐색한 두 후보를 시뮬레이션한 뒤 목표에 맞는 안을 고릅니다. 전역 최적해를 보장하지 않습니다.</p>
+  <details><summary>분석 기준과 지도 읽는 법</summary><p class="labNote">밝은 초록은 추가 녹지입니다. 작은 지도에서 녹지 위치로 이동하거나 열 아래 버튼으로 현재 시점에 배치를 적용하세요. AI 결과는 이 창에서만 보존합니다. 원본은 추가 녹화가 없습니다. 지상 필지는 중심부 20 m, 외곽 80 m입니다. 모든 안은 동일한 80 m 격자에서 평가합니다. 침수는 비가 그친 뒤 30분까지 매분 수심 5 cm 이상인 면적의 최댓값입니다. 기온과 토양 수분을 고정해 별도 열 실험을 하고, 동일한 차량 위치에서 교통 기여분을 10분간 계산합니다. 지표 온도·풍속·먼지는 기존 시가지에서 평균합니다.</p></details>
+ </section>
+ <section id="labEnv" hidden>
+  <h3>내 배치와 AI 녹지</h3>
+  <div class="labGrid labThree">
+   <label>수종<select id="labSpecies"><option value="broadleaf">활엽수</option><option value="pine">침엽수</option><option value="shrub">관목</option></select></label>
+   <label>수고 (m)<input type="number" id="labHeight" min="1" max="35" step=".1"></label>
+   <label>식재 밀도 (배)<input id="labDensity" type="number" min=".25" max="2" step=".05"></label>
+  </div>
+  <div class="labGrid">
+   <label>옥상 녹화 (%)<input id="labRoof" type="number" min="0" max="100" step=".01"></label>
+   <label>벽면 녹화 (%)<input id="labWall" type="number" min="0" max="100" step=".01"></label>
+  </div>
+  <p class="labNote">철거하지 않은 건물 전체에 적용합니다. 녹화한 옥상은 강우 첫 12 mm까지 저장한다고 가정합니다. 관목은 최대 3.5 m입니다.</p>
+  <h3>기상과 햇빛</h3>
+  <div class="labGrid labThree">
+   <label>시각 (시)<input id="labHour" type="number" min="0" max="23.75" step=".25"></label>
+   <label>연중 일수<input id="labDay" type="number" min="1" max="366"></label>
+   <label>위도 (°)<input id="labLat" type="number" min="-90" max="90" step="any"></label>
+   <label>기온 (°C)<input id="labAir" type="number" min="-60" max="60" step=".1"></label>
+   <label>구름 (%)<input id="labCloud" type="number" min="0" max="100"></label>
+   <label>일사량<select id="labSun"><option value="auto">태양 고도·구름 연동</option><option value="manual">온도 탭 설정값</option></select></label>
+   <label>강우 (mm/h)<input id="labRain" type="number" min="0" max="200" step=".1"></label>
+   <label>강우 시간 (분)<select id="labDuration"></select></label>
+   <label>바람 (m/s)<input id="labSpeed" type="number" min="0" max="40" step=".1"></label>
+  </div>
+  <div class="labLine"><label>진행 방향 <select id="labBearing"></select></label><button data-hour="6">아침</button><button data-hour="14">낮</button><button data-hour="18.5">노을</button><button data-hour="22">밤</button></div>
+  <p class="labNote">시각은 현지 태양시 근사입니다. 도시 전경에서는 시간대별 빛과 그림자가 바뀝니다. 분석 화면은 지도를 읽기 쉽게 조명을 유지합니다. 설정을 적용하면 이전 AI 결과가 초기화됩니다.</p>
+  <div class="labLine"><button id="labApply" class="labAction">설정 적용</button><button id="labThen">적용 후 AI 배치</button></div>
+ </section>
+ <section id="labWeather" hidden><label>시간별 관측값 · 한국 표준시(KST)<select id="kmaSelect"></select></label>
+<div id="kmaPager" hidden>
+  <label>관측 목록 구간 <select id="kmaPage"></select></label>
+</div>
+<p id="kmaPreview" class="labNote" aria-live="polite"></p>
+<button id="kmaApply" type="button" class="labAction">관측값 적용</button>
+<p id="kmaStatus" class="labNote" role="status"></p>
+<details>
+  <summary>기상청 ASOS 파일 불러오기</summary>
+  <label>시간자료 CSV 또는 JSON
+    <input type="file" id="kmaFile" accept=".csv,.json,text/csv,application/json">
+  </label>
+  <p class="labNote"><a href="https://data.kma.go.kr/data/grnd/selectAsosRltmList.do?pgmNo=36" target="_blank" rel="noopener noreferrer">기상자료개방포털</a>의 종관기상관측 시간자료를 사용하세요. CSV(UTF-8·EUC-KR)와 API 응답 JSON을 기기에서만 읽습니다. 일시와 기온·강수량·풍속·풍향·전운량·일사 중 한 항목 이상이 필요합니다. 최대 20 MB입니다.</p>
+</details>
+<details id="kmaRemote">
+  <summary>공공데이터포털에서 하루치 조회</summary>
+  <div class="labGrid">
+    <label>ASOS 지점 번호<input type="number" id="kmaStation" min="1" max="999" step="1" value="108"></label>
+    <label>날짜 · 어제까지<input type="date" id="kmaDate"></label>
+  </div>
+  <label>공공데이터포털 인증키<input type="password" id="kmaKey" autocomplete="off" spellcheck="false" placeholder="조회할 때만 입력"></label>
+  <p class="labNote">서울 108 · 대전 133 · 광주 156. <a href="https://www.data.go.kr/data/15057210/openapi.do" target="_blank" rel="noopener noreferrer">기상청 ASOS 시간자료 API</a>에 직접 요청합니다. 조회를 누르면 인증키가 요청 주소에 포함되며 앱에는 저장되지 않습니다. 공용 PC에서는 파일 사용을 권장합니다.</p>
+  <button type="button" id="kmaFetch" class="labAction">하루치 조회</button>
+</details>
+<details>
+  <summary>자료 출처와 적용 방법</summary>
+  <p class="labNote">예시는 기상청 날씨누리 도시별 관측값입니다. 광주와 대전의 1시간 강수량은 2025년 7월 17일 <a href="https://www.weather.go.kr/w/weather/land/city-obs.do?tm=2025.07.17.10%3A00&amp;type=t99&amp;mode=0&amp;reg=100&amp;auto_man=m&amp;stn=0" target="_blank" rel="noopener noreferrer">10시</a>와 <a href="https://www.weather.go.kr/w/weather/land/city-obs.do?tm=2025.07.17.11%3A00&amp;type=t99&amp;mode=0&amp;reg=100&amp;auto_man=m&amp;stn=0" target="_blank" rel="noopener noreferrer">11시</a>의 일 누적 강수량 차이입니다. <a href="https://www.weather.go.kr/w/weather/land/city-obs.do?tm=2025.07.26.14%3A00&amp;type=t99&amp;mode=0&amp;reg=100&amp;auto_man=m&amp;stn=0" target="_blank" rel="noopener noreferrer">7월 26일 서울 14시</a> 예시는 강수 기록이 비어 있어 0 mm/h로 가정했습니다.</p>
+  <p class="labNote">선택한 한 지점의 기상 조건을 가상 도시 전체에 동일하게 적용합니다. 관측 풍향은 바람이 불어오는 방향이고 지도 화살표는 바람이 가는 방향입니다. ASOS 시간 일사량은 시간 평균 복사량으로 환산합니다. 일사량이 없으면 태양 위치와 전운량으로 추정합니다. 결측 또는 품질 이상인 다른 값은 기존 설정을 유지합니다.</p>
+</details>
+<p id="labObservation" role="status"></p></section>
 </dialog>
 
 <section class="box" id="rgPanel" aria-label="광역 침수 분석" hidden>
@@ -712,7 +972,7 @@ header .top button{font-size:13px;padding:11px 14px}
     </div>
     <p id="rgPoint">지도에서 지점을 선택해 수심을 확인하세요.</p>
     <div class="row"><label for="rgRain">강우 강도</label><strong id="rgRate"></strong></div>
-    <input type="range" id="rgRain" min="0" max="200" step="1" value="120">
+    <input type="range" id="rgRain" min="0" max="200" step="0.1" value="120">
     <div class="row">
       <label for="rgMinutes">강우 시간</label>
       <select id="rgMinutes">
@@ -812,9 +1072,9 @@ header .top button{font-size:13px;padding:11px 14px}
  <div id="rainControls" class="box stormCard">
   <div class="row"><h2>강우 실험</h2><span id="rainPhase" role="status">준비 중</span></div>
   <div class="row"><label for="rainRate">시간당 강수량</label>
-    <div class="rateBox"><input type="number" id="rateNumber" min="0" max="200" step="1" value="120" aria-label="시간당 강수량 숫자 입력"> mm/h</div>
+    <div class="rateBox"><input type="number" id="rateNumber" min="0" max="200" step="0.1" value="120" aria-label="시간당 강수량 숫자 입력"> mm/h</div>
   </div>
-  <input type="range" id="rainRate" min="0" max="200" step="1" value="120">
+  <input type="range" id="rainRate" min="0" max="200" step="0.1" value="120">
   <div class="legend limits"><span>0</span><span>100</span><span>200</span></div>
   <div class="row"><label for="rainMinutes">비 내리는 시간</label>
    <select id="rainMinutes"><option value="10">10분</option><option value="15">15분</option><option value="30" selected>30분</option><option value="45">45분</option><option value="60">60분</option></select>
@@ -900,7 +1160,7 @@ header .top button{font-size:13px;padding:11px 14px}
  <div class="row"><label for="direction">바람 진행 방향</label>
  <select id="direction"><option value="0">서 → 동</option><option value="45">남서 → 북동</option><option value="90">남 → 북</option><option value="135">남동 → 북서</option><option value="180">동 → 서</option><option value="225">북동 → 남서</option><option value="270">북 → 남</option><option value="315">북서 → 남동</option></select></div>
  <div class="row"><label for="speed">기준 풍속</label><strong id="speedValue">6 m/s</strong></div>
- <input type="range" min="1" max="12" step="0.5" id="speed" value="6">
+ <input type="range" min="0" max="40" step="0.1" id="speed" value="6">
  <div class="row"><span id="windMethod">지형 흐름 근사</span> <span>풍속 (m/s)</span></div>
  <div class="ramp"></div><div class="legend"><span>0</span><span>3</span><span>6</span><span>9</span><span>12+</span></div>
  <button id="windDiff" aria-pressed="false" hidden>원본과 풍속 차이</button>
@@ -948,12 +1208,14 @@ header .top button{font-size:13px;padding:11px 14px}
 <dialog class="box" id="guide">
  <div class="row"><h2>3D 도시환경 실험실</h2><button id="close" aria-label="닫기">×</button></div>
  <p>같은 면적의 녹지를 물길 주변에 모으거나 도시 곳곳에 나누면 침수와 바람길이 어떻게 달라질까요? 같은 지형과 기상 조건에서 배치만 바꿔 비교해 보세요.</p>
+ <p>‘AI 배치’에서 예산·철거·면적 한도를 정하고 두 안을 계산하세요. 예산 무시안도 철거와 면적 한도를 따릅니다. 작은 지도를 누르면 녹지로 이동합니다. 4번 자리는 확인 중인 안으로 바뀝니다. ‘AI 배치 → 내 배치 → 지도에 적용’으로 돌아갈 수 있습니다.</p>
+ <p>‘환경 설정’에서 관측값, 수종, 옥상·벽면 녹화율, 시각을 바꿔 보세요. ‘미세먼지’는 10분 동안 교통으로 더해지는 PM2.5 추정치입니다. 학교·지역의 실측 농도와 다를 수 있습니다.</p>
  <dl><dt>회전 · 기울기</dt><dd>드래그</dd><dt>이동</dt><dd>우클릭 드래그 · WASD</dd>
  <dt>확대 · 축소</dt><dd>휠 · 두 손가락</dd><dt>셀 정보</dt><dd>실험 구역 안을 클릭</dd>
  <dt>원본 · A · B · 내 배치</dt><dd>1 · 2 · 3 · 4</dd><dt>전체 · 주거지 · 수직</dt><dd>R · F · H</dd>
  <dt>강우·침수 / 바람길</dt><dd>T / V</dd><dt>재생 · 일시정지</dt><dd>스페이스</dd></dl>
  <p>‘격자’를 누르면 첨부 합성 지형을 사용한 640 × 640 m 구역이 보입니다. A와 B는 각각 도시 160셀을 녹지로 바꿉니다. 건물과 구역 바깥의 섬·산지·항만은 가상으로 구성했습니다.</p>
- <p>‘녹지 설계’ 또는 G로 편집을 시작하세요. 한 칸은 400 m²입니다. ‘내 배치 적용’을 누르면 현재 브라우저에 저장됩니다. 처음에는 원본과 같습니다. A·B를 복사할 수도 있습니다. 녹지를 심으면 해당 칸의 건물이 사라집니다. 건물 수를 유지하려면 빈 배치에서 ‘빈터에만 심기’를 켜세요. 이미 심은 칸은 유지됩니다.</p>
+ <p>‘녹지 설계’ 또는 G로 편집을 시작하세요. 중심·광역은 20 m, 섬 외곽은 80 m 격자입니다. ‘내 배치 적용’을 누르면 현재 브라우저에 저장됩니다. 처음에는 원본과 같습니다. A·B를 복사할 수도 있습니다. 녹지를 심으면 해당 칸의 건물이 사라집니다. 건물 수를 유지하려면 빈 배치에서 ‘빈터에만 심기’를 켜세요. 이미 심은 칸은 유지됩니다.</p>
  <p>‘강우·침수’에서 비의 세기와 지속 시간을 바꾸면 네 배치를 함께 계산합니다. 시간이 지나며 물이 땅으로 스며들고 낮은 곳으로 흐릅니다. 비가 멎은 뒤에도 30분간 관찰합니다. ‘전체 결과 비교’에서 최대 침수면적과 주거지 수심을 확인하세요.</p>
  <p>‘주거지 최대 수심’을 누르면 그 시각에 선택한 배치에서 물이 가장 깊은 주거지를 표시합니다. 지도에서 원하는 셀을 눌러 네 배치의 수심을 비교하세요. 일반 화면의 밝은 줄은 물이 흐르는 방향을 보여줍니다. 수심 색상도의 진한 파랑·보라·분홍은 5 cm 이상입니다.</p>
  <p>‘녹지 효과’에서 침투만 높이거나 지표의 흐름 저항만 키워 같은 비를 비교하세요. 저항이 커지면 물이 천천히 빠져 일부 칸에 오래 고일 수 있습니다. 새 녹지의 물 고임과 주거지 침수는 ‘전체 결과 비교’에서 따로 확인할 수 있습니다. 광역 침수에는 두 효과를 모두 적용합니다.</p>
@@ -1643,17 +1905,17 @@ function growDistrict(scene,coast,graph){
     if(plants&&last===removed){plants.group.visible=mode===3;return;}
     if(plants)plants.group.visible=false;
     if(mode!==3)return;
-    const points=[];
+    const points=[],env=typeof envSettings==='function'?envSettings():{density:1,height:10,species:'broadleaf'};
     for(let k=0;k<userPlots.length;k++){
       if(!userPlots[k]||coreCell(k)>=0)continue;
       const local=k<NMAP;
       const [x,y]=gridCenter(k%NMAP,local?'region':'city');
       let seed=k+401;
       const rand=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296);
-      for(let t=0;t<(local?7:47);t++){
+      for(let t=0;t<Math.round((local?7:47)*env.density);t++){
         const px=x+(rand()-.5)*(local?17:78),py=y+(rand()-.5)*(local?17:78);
         if(plotAt(px,py)!==k||coast.ground(px,py)<.4||graph.clearLot&&!graph.clearLot(px,py,1,1,0))continue;
-        points.push({x:px,y:py,z:coast.ground(px,py),h:6+rand()*10});
+        points.push({x:px,y:py,z:coast.ground(px,py),h:env.height*(.75+.5*rand()),species:env.species});
       }
     }
     if(plants)plants.dispose();
@@ -1838,8 +2100,15 @@ function createCoast(scene) {
   const treeMap=new THREE.DataTexture(planting,128,128,THREE.RGBAFormat);
   treeMap.magFilter=treeMap.minFilter=THREE.NearestFilter;
   // Cast low-resolution building silhouettes over the districts outside
-  // the centre shadow map. Redraw only when a set of roofs is removed.
-  let districtBuildings,prevRemoved;
+  // the centre shadow map. Update after sun motion or changes to a lot.
+  let districtBuildings,prevRemoved,shadowX=1.24,shadowY=.55;
+  function shadowDirection(dir){
+    const last=prevRemoved;
+    prevRemoved=undefined;
+    shadowX=-dir.x/Math.max(.19,dir.y);
+    shadowY=dir.z/Math.max(.19,dir.y);
+    castDistricts(last);
+  }
   const shade=document.createElement('canvas');
   shade.width=shade.height=2048;
   const shadeMap=new THREE.CanvasTexture(shade);
@@ -1858,7 +2127,7 @@ function createCoast(scene) {
       const w=-Math.sin(a)*b.d*.5,h=Math.cos(a)*b.d*.5;
       const px=[b.x-u-w,b.x+u-w,b.x+u+w,b.x-u+w];
       const py=[b.y-v-h,b.y+v-h,b.y+v+h,b.y-v+h];
-      const dx=b.h*1.24,dy=b.h*.55;
+      const dx=b.h*shadowX,dy=b.h*shadowY;
       ctx.beginPath();
       for(let i=0;i<4;i++){
         const j=(i+1)%4;
@@ -2019,7 +2288,8 @@ function createCoast(scene) {
   terrainGeometry.setAttribute('shelter',new THREE.BufferAttribute(shelter,1));
   const land = new THREE.MeshStandardMaterial({color:0xffffff,roughness:1});
   const analysis={value:0};
-  const uniforms={uShade:{value:shadeMap},uNoise:{value:tex},uCover:{value:landMap},uStudy:{value:0},uAnalysis:analysis,uParcels:{value:pavingMap},uPlanting:{value:treeMap}};
+  const illumination=typeof cityRadiance!=='undefined'?cityRadiance:{};
+  const uniforms={...illumination,uShade:{value:shadeMap},uNoise:{value:tex},uCover:{value:landMap},uStudy:{value:0},uAnalysis:analysis,uParcels:{value:pavingMap},uPlanting:{value:treeMap}};
   land.onBeforeCompile=shader=>{
     Object.assign(shader.uniforms,uniforms);
     shader.vertexShader='attribute float shelter; attribute vec2 fringe; varying vec2 vFringe; varying float vShelter; varying vec3 terrainP;\n'+shader.vertexShader.replace(
@@ -2028,7 +2298,8 @@ function createCoast(scene) {
       uniform sampler2D uNoise, uCover, uParcels, uPlanting, uShade;
       varying float vShelter;
       varying vec2 vFringe;
-      uniform float uStudy, uAnalysis;
+      uniform float uStudy, uAnalysis, uLightDay;
+      uniform vec3 uSolarDir;
       varying vec3 terrainP;
       float fbm(vec2 p){
         return dot(vec4(texture2D(uNoise,p*.00034).r, texture2D(uNoise,p*.0013).g,
@@ -2057,7 +2328,7 @@ function createCoast(scene) {
       vec3 cliff=mix(vec3(.198,.219,.242),vec3(.628,.594,.502),veins*.47+large*.24+.29*lode);
       float rock=smoothstep(.26,.615,steep*.83+lode*.22+elevation*.00048+.24*(veins-.5));
       grass=mix(grass,cliff,rock);
-      float ravine=.5+.55*dot(upN,normalize(vec3(-.93,.74,.41)));
+      float ravine=.5+.55*dot(upN,uSolarDir)*uLightDay;
       grass*=mix(1.,.60+.60*ravine,smoothstep(20.,120.,elevation));
       // A second grain frequency suggests crown clusters in the far forest.
       float canopy=texture2D(uNoise,q*.00086+.002*large).g;
@@ -2122,7 +2393,7 @@ function createCoast(scene) {
       soil*=(.81+.23*fine.r+.15*micro)*(1.-property.g*.4);
       float distCentre=max(abs(q.x-320.),abs(q.y-320.));
       float sunBlock=texture2D(uShade,parcelUV).r*smoothstep(640.,1070.,distCentre);
-      soil*=mix(vec3(1.),vec3(.55,.65,.78),max(vShelter*.93,sunBlock)*(1.-uAnalysis));
+      soil*=mix(vec3(1.),vec3(.55,.65,.78),max(vShelter*.93*smoothstep(.48,.95,dot(uSolarDir,normalize(vec3(-1.,.79,.44)))),sunBlock)*(1.-uAnalysis)*uLightDay);
       diffuseColor.rgb=pow(soil,vec3(2.15));
     `);
   };
@@ -2147,7 +2418,7 @@ function createCoast(scene) {
   uniforms.uTide={value:0};
   uniforms.uFerry={value:new THREE.Vector4(0,0,0,0)};
   const ocean = new THREE.ShaderMaterial({
-    uniforms:{uNoise:uniforms.uNoise,uAnalysis:analysis,uCloudCover:uniforms.uCloudCover,uTide:uniforms.uTide,uFerry:uniforms.uFerry},
+    uniforms:{...illumination,uNoise:uniforms.uNoise,uAnalysis:analysis,uCloudCover:uniforms.uCloudCover,uTide:uniforms.uTide,uFerry:uniforms.uFerry,uParcels:uniforms.uParcels},
     vertexShader:`
       varying vec3 eye;
       varying float depth;
@@ -2162,7 +2433,10 @@ function createCoast(scene) {
       varying vec3 eye;
       varying float depth;
       uniform sampler2D uNoise;
-      uniform float uAnalysis, uCloudCover,uTide;
+      uniform float uLightDay,uTwilight,uLights;
+      uniform vec3 uSolarDir,uSkyTint;
+      uniform float uAnalysis, uCloudCover,uTide,uWet;
+      uniform sampler2D uParcels;
       uniform vec4 uFerry;
       void main(){
         vec2 uv=eye.xz;
@@ -2181,15 +2455,26 @@ function createCoast(scene) {
         float aerial=smoothstep(350.,3400.,rangeM);
         vec2 disp=(big.xy-.5)*.042+(mid.xy-.5)*.095+(wave.xy-.5)*.19+(detail.zw-.5)*.24;
         disp+=vec2(sin(p)+.65*sin(q),cos(p)-.65*cos(q))*.041*(1.-smoothstep(180.,850.,rangeM));
+        if(uWet>.01&&rangeM<125.){
+          // Wind-blown ripples share the moving water clock. Phase varies
+          // per cell, so neighbouring impacts never form a regular wave.
+          vec2 tile=uv*vec2(1.85,2.3);
+          vec3 event=texture2D(uNoise,(floor(tile)+.5)/256.).rgb;
+          vec2 dx=fract(tile)-mix(vec2(.21),vec2(.79),event.xy);
+          float dt=fract(uTide*1.97+event.z*11.);
+          float radius=length(dx);
+          float ring=sin((radius-.38*dt)*79.)*(1.-smoothstep(.017,.096,abs(radius-.38*dt)));
+          disp+=dx*ring*(1.-dt)*.92*uWet*(1.-smoothstep(34.,125.,rangeM));
+        }
         vec3 normal=normalize(vec3(disp.x,1.,disp.y));
         vec3 reflected=reflect(-v,normal);
         float glint=max(0.,dot(reflected,normalize(vec3(-.21,.76,-.86))));
-        float fresnel=pow(1.-max(0.,dot(normal,v)),3.);
+        float fresnel=pow(1.-clamp(dot(normal,v),0.,1.),3.);
         float d=max(0.,depth+(big.r-.5)*.52+(mid.g-.5)*.38+(wave.z-.5)*.21);
         float shelf=texture2D(uNoise,uv*.000054+big.xy*.007).r;
         float reef=mid.r*.33+big.g*.44+wave.g*.23;
         float clarity=clamp(shelf*1.22-.095+reef*.38,0.,1.);
-        vec3 shallows=mix(vec3(.25,.404,.368),vec3(.084,.629,.618),clarity);
+        vec3 shallows=mix(vec3(.25,.404,.368),vec3(.135,.58,.561),clarity);
         vec3 shallow=mix(shallows,vec3(.023,.34,.397),smoothstep(.1,3.1+2.*shelf,d));
         vec3 deep=mix(vec3(.024,.138,.25),vec3(.052,.31,.449),.48*big.b+.25*shelf+.27*mid.y);
         vec3 sea=mix(shallow,deep,smoothstep(.15,5.+shelf*13.,d+3.8*(reef-.5)));
@@ -2197,11 +2482,15 @@ function createCoast(scene) {
         sea=mix(sea,vec3(.48,.675,.592),sandBank*.53);
         sea+=vec3(.28,.41,.57)*fresnel;
         sea*=.78+.18*wave.b+.23*detail.x;
-        vec3 sunray=normalize(vec3(.028,.55,-.87));
+        vec3 sunray=uSolarDir.y>=0.?uSolarDir:-uSolarDir;
         float sg=clamp(dot(reflected,sunray),0.,1.);
         float glitter=pow(sg,42.)*(.03+.16*reef)+pow(sg,305.)*(.055+.41*wave.r);
         float flecks=smoothstep(.76,.95,mid.y+.23*(detail.b-.5))*.062;
-        sea+=vec3(1.,.976,.92)*(glitter+flecks+mix(.52,.015,aerial)*pow(glint,440.))*(1.-uCloudCover*.97);
+        vec3 sparkle=mix(vec3(.46,.66,1.),uSkyTint,uLightDay);
+        float scattered=pow(glint,34.)*(.05+.33*wave.g)+pow(glint,440.)*mix(.53,.074,aerial);
+        sea+=sparkle*(glitter+flecks+scattered)*(1.-uCloudCover*.97);
+        float breaker=smoothstep(.62,.93,detail.g*.47+wave.b*.39+mid.y*.34)*smoothstep(.8,5.,d);
+        sea+=vec3(.049,.055,.061)*breaker*(.7+1.6*uWet);
         sea=mix(sea,vec3(.08,.215,.285)+.13*big.x,uCloudCover*.51);
         float foam=(1.-smoothstep(.01,.42,abs(depth-.08)))*(.19+.43*detail.y)*(1.-.64*aerial);
         float curl=.5+.5*cos(depth*4.5+mid.b*4.+uTide*1.7+detail.r);
@@ -2224,7 +2513,23 @@ function createCoast(scene) {
           sea=mix(sea,vec3(.59,.675,.7),cabin*.34*(.6+detail.a));
         }
         float fogAmt=max(1.-exp(-.0000000035*rangeM*rangeM),smoothstep(12200.,20600.,rangeM));
-        sea=mix(sea,vec3(.686,.814,.904),fogAmt);
+        sea*=mix(vec3(.14,.22,.32),vec3(1.),uLightDay);
+        sea+=vec3(.86,.36,.142)*uTwilight*(.074+fresnel*.41+pow(sg,14.)*.45);
+        // Sample the waterfront across a wave-distorted reflection ray.
+        // Weights taper towards the skyline, keeping the open sea dark.
+        if((uLights>.01||d<14.) && max(abs(eye.x),abs(eye.z))<6040.){
+          vec2 viewRay=(-v.xz+disp*.18)*vec2(1.,-1.)/max(.35,v.y);
+          vec2 shore=(eye.xz*vec2(1.,-1.)+6144.+disp*28.)/12288.;
+          float city=texture2D(uParcels,shore+viewRay*.0022).r*.48+
+                     texture2D(uParcels,shore+viewRay*.0053).r*.33+
+                     texture2D(uParcels,shore+viewRay*.0092).r*.19;
+          float streak=smoothstep(.39,.84,wave.b*.45+detail.r*.42+mid.a*.25);
+          vec3 silhouette=mix(vec3(.072,.145,.196),vec3(.406,.427,.43),streak);
+          sea=mix(sea,silhouette,city*uLightDay*(.19+.61*fresnel)*(1.-smoothstep(7.,14.,d)));
+          sea+=uLights*city*streak*mix(vec3(.92,.56,.26),vec3(.39,.62,.91),mid.r);
+        }
+        vec3 haze=mix(vec3(.075,.14,.239),vec3(.686,.814,.904),uLightDay);
+        sea=mix(sea,mix(haze,vec3(.975,.582,.408),.56*uTwilight),fogAmt);
         float alpha=1.;
         #ifdef STREAM
           alpha=smoothstep(-492.,-368.,-eye.z+wave.a*9.);
@@ -2291,7 +2596,7 @@ function createCoast(scene) {
   scene.add(river);
 
   const sky=new THREE.Mesh(new THREE.SphereGeometry(19000,30,18), new THREE.ShaderMaterial({
-    side:THREE.BackSide,depthWrite:false,uniforms:{uNoise:uniforms.uNoise,uCloudCover:uniforms.uCloudCover},
+    side:THREE.BackSide,depthWrite:false,uniforms:{...illumination,uNoise:uniforms.uNoise,uCloudCover:uniforms.uCloudCover},
     vertexShader:`
       varying vec3 direction;
       void main(){
@@ -2301,6 +2606,8 @@ function createCoast(scene) {
       }`,
     fragmentShader:`
       uniform sampler2D uNoise;
+      uniform float uLightDay,uTwilight,uLights;
+      uniform vec3 uSolarDir,uSkyTint;
       uniform float uCloudCover;
       varying vec3 direction;
       void main(){
@@ -2311,7 +2618,24 @@ function createCoast(scene) {
           texture2D(uNoise,uv*.036).a*.14+texture2D(uNoise,uv*.073).g*.06;
         blue=mix(blue,vec3(.98,.98,.985),smoothstep(.56,.72,cloud)*smoothstep(.0,.18,d.y)*.78);
         vec3 overcast=mix(vec3(.58,.67,.736),vec3(.27,.35,.436)+.33*cloud,smoothstep(.0,.34,d.y));
-        gl_FragColor=vec4(pow(mix(blue,overcast,uCloudCover),vec3(2.2)),1.);
+        float sunView=clamp(dot(d,uSolarDir),-1.,1.);
+        float glow=max(sunView,.0);
+        float horizon=1.-smoothstep(.0,.46,d.y);
+        float clear=(1.-uCloudCover)*(1.-smoothstep(.57,.75,cloud)*.84);
+        vec3 night=mix(vec3(.009,.024,.078),vec3(.077,.145,.246),horizon);
+        // Stable star positions, independent of camera and elapsed time.
+        vec2 cell=d.xz/(1.+max(0.,d.y))*440.;
+        float star=fract(sin(dot(floor(cell),vec2(12.9898,78.233)))*43758.5453);
+        night+=step(.9965,star)*(.27+.39*fract(star*320.))*clear*
+               (1.-smoothstep(.025,.32,length(fract(cell)-.5)))*(1.-horizon);
+        float moon=max(-sunView,.0);
+        night+=vec3(.63,.77,1.)*clear*(.096*pow(moon,90.)+.91*smoothstep(.999945,.999971,moon));
+        vec3 skyColor=mix(night,mix(blue,overcast,uCloudCover),uLightDay);
+        vec3 sunset=mix(vec3(.23,.16,.357),vec3(.98,.469,.262),horizon);
+        skyColor=mix(skyColor,sunset,uTwilight*(.43+.35*glow));
+        skyColor+=uSkyTint*clear*(.29*pow(glow,15.)+.55*pow(glow,240.)+
+                   1.7*smoothstep(.999928,.999966,glow))*smoothstep(-.065,.036,uSolarDir.y);
+        gl_FragColor=vec4(pow(skyColor,vec3(2.2)),1.);
         #include <colorspace_fragment>
       }`
   }));
@@ -2321,7 +2645,7 @@ function createCoast(scene) {
   // Small banks of sea clouds are sampled along the viewing ray inside
   // each volume. They stay anchored to the outer ridges during orbit.
   const cloudMaterial=new THREE.ShaderMaterial({
-    transparent:true,depthWrite:false,uniforms:{uNoise:uniforms.uNoise,uAnalysis:analysis},
+    transparent:true,depthWrite:false,uniforms:{...illumination,uNoise:uniforms.uNoise,uAnalysis:analysis},
     vertexShader:`
       varying vec3 point,ray;
       varying float phase;
@@ -2336,6 +2660,8 @@ function createCoast(scene) {
       }`,
     fragmentShader:`
       uniform sampler2D uNoise;
+      uniform float uLightDay,uTwilight,uLights;
+      uniform vec3 uSolarDir,uSkyTint;
       uniform float uAnalysis;
       varying vec3 point,ray;
       varying float phase;
@@ -2359,6 +2685,7 @@ function createCoast(scene) {
           color+=a*mix(vec3(.51,.644,.76),vec3(1.,.994,.98),smoothstep(-.27,.16,p.y-p.x*.3));
           density+=a;
         }
+        color*=mix(vec3(.009,.021,.054),vec3(1.),uLightDay)*uSkyTint;
         gl_FragColor=vec4(color/max(.01,density),density*.83*(1.-uAnalysis)*smoothstep(850.,2250.,1./gl_FragCoord.w));
         #include <colorspace_fragment>
       }`
@@ -2374,7 +2701,7 @@ function createCoast(scene) {
     clouds.setMatrixAt(i,m.setPosition(x,h,-y));
   });
   scene.add(clouds);
-  return {ground,cellIndex,paint,paintDistricts,core,landMesh,river,uniforms,noise,riverAxis,water,clouds};
+  return {ground,cellIndex,paint,paintDistricts,core,landMesh,river,uniforms,noise,riverAxis,water,clouds,shadowDirection};
 }
 
 // Hull coordinates: local +X points forward. Route lengths and travel
@@ -2776,6 +3103,7 @@ function createArchitecture(scene, buildings) {
       map: facadeSheet(style), roughness:.74
     });
     material.onBeforeCompile = shader => {
+      if(typeof cityRadiance!=='undefined')Object.assign(shader.uniforms,cityRadiance);
       shader.uniforms.uAnalysis = analysisMode;
       shader.uniforms.uBuildingDetails = {value:details};
       shader.uniforms.uUse = {value:{tower:1,residential:2,commercial:3,low:4,warehouse:5}[style]||0};
@@ -2783,7 +3111,7 @@ function createArchitecture(scene, buildings) {
         attribute vec4 moduleSize;
         varying vec4 vEnvelope;
         varying vec3 vFrontage;
-        varying vec2 vLocalUV;
+        varying vec2 vLocalUV, vAddress;
       ` + shader.vertexShader.replace('#include <uv_vertex>', `
         #include <uv_vertex>
         float variant = floor(moduleSize.w);
@@ -2795,13 +3123,20 @@ function createArchitecture(scene, buildings) {
         vEnvelope = vec4(level*wallHeight-foundation,wallHeight-foundation,normal.y,foundation);
         vFrontage = vec3(length(instanceMatrix[0].xyz),normal.z,variant);
         vLocalUV = uv;
+        vAddress = floor(instanceMatrix[3].xz+.5);
       `);
       shader.fragmentShader = `
-        uniform float uAnalysis, uUse;
+        uniform float uAnalysis,uUse,uLights,uLightDay,uWallFraction,uRoofFraction;
+        uniform vec3 uSolarDir,uSkyTint;
+        float roomSeed(vec2 p) {
+          vec3 q=fract(p.xyx*vec3(.1031,.1030,.0973));
+          q+=dot(q,q.yzx+33.33);
+          return fract((q.x+q.y)*q.z);
+        }
         uniform sampler2D uBuildingDetails;
         varying vec4 vEnvelope;
         varying vec3 vFrontage;
-        varying vec2 vLocalUV;
+        varying vec2 vLocalUV, vAddress;
         vec3 detailTile(float tile,vec2 coord) {
           vec2 cell = vec2(mod(tile,4.),7.-floor(tile*.25));
           vec2 pad = vec2(.011,.021);
@@ -2835,6 +3170,7 @@ function createArchitecture(scene, buildings) {
           vec2 panel = vMapUv*8.;
           vec2 footprint = fwidth(panel);
           float trimVisibility = 1.-smoothstep(.15,.68,max(footprint.x,footprint.y));
+          vec2 address=floor(vAddress+.5);
           float family = floor(buildingVariant/16.);
           if(isWall>.5 && clearance>3.7 && trimVisibility>.01){
             float pilaster = 1.-smoothstep(.033,.087+footprint.x*.38,abs(fract(panel.x+.5)-.5));
@@ -2855,6 +3191,30 @@ function createArchitecture(scene, buildings) {
               diffuseColor.rgb*=1.-.38*frame*trimVisibility;
             }
           }
+          // Soft rain tracks on sills, local variations in glazing and stone.
+          if(isWall>.5 && trimVisibility>.03){
+            float streak=roomSeed(vec2(floor(panel.x*12.),address.x));
+            float stain=(1.-smoothstep(.0,.28,fract(panel.y)))*streak;
+            float bay=roomSeed(address+floor(panel));
+            diffuseColor.rgb*=1.+trimVisibility*((bay-.5)*.21-stain*.19);
+            if(windowMask>.55 && uUse<4.5){
+              vec3 glass=mix(vec3(.84,.91,1.),vec3(1.,.94,.81),roomSeed(address));
+              diffuseColor.rgb*=mix(vec3(1.),glass,trimVisibility);
+            }
+          }
+          float cover=mix(uRoofFraction,uWallFraction,isWall);
+          if(cover>0.){
+            float blade=roomSeed(floor(panel*vec2(7.,9.))+address);
+            float gap=(blade-.5)*.043*trimVisibility;
+            float aa=max(.003,fwidth(vLocalUV.x)*.5);
+            float bed=1.-smoothstep(cover-aa+gap,cover+aa+gap,vLocalUV.x);
+            if(isWall>.5 && vEnvelope.w>0.)bed*=smoothstep(.48,2.9,clearance);
+            float species=roomSeed(floor(panel*vec2(2.,1.))+address);
+            vec3 leaves=mix(vec3(.022,.085,.031),vec3(.214,.381,.058),species);
+            leaves=mix(vec3(.078,.231,.042),leaves*(.58+blade*.81),trimVisibility);
+            diffuseColor.rgb=mix(diffuseColor.rgb,leaves,bed);
+            windowMask*=1.-bed;
+          }
           diffuseColor.rgb = mix(diffuseColor.rgb,vec3(.83,.87,.91),uAnalysis) * ao;
         `)
         .replace('#include <emissivemap_fragment>', `
@@ -2873,7 +3233,7 @@ function createArchitecture(scene, buildings) {
           float row=floor(atan(look.z,look.x)*34.);
           float roofs=fract(sin(row+71.5)*17458.67)*.46;
           float skylineEdge=1.-smoothstep(.01,.032,look.y+clearance*.003-roofs+.18);
-          float lit=smoothstep(.84,1.,dot(look,normalize(vec3(-.8,.64,.39))));
+          float lit=smoothstep(.84,1.,dot(look,uSolarDir));
           float horizon = smoothstep(-.53,.27,mirrorRay.y+.49*vLocalUV.y+skyline);
           vec3 reflected = mix(vec3(.008,.021,.032),vec3(.22,.40,.57)+.34*reflectedSky,horizon);
           reflected=mix(reflected,vec3(.031,.044,.067)+.11*roofs,skylineEdge*overCity*.68);
@@ -2882,7 +3242,46 @@ function createArchitecture(scene, buildings) {
             reflected *= mix(vec3(1.),vColor.rgb,.79);
           #endif
           float spec = (uUse==1.?.57:.21)+.49*grazing*grazing*grazing;
+          reflected*=mix(vec3(.034,.066,.135),uSkyTint,uLightDay);
           totalEmissiveRadiance += reflected * spec * windowMask * (1.-uAnalysis) * ao;
+          if((uLights>.001||trimVisibility>.02) && windowMask>.01 && clearance>.4){
+            // An office tends to light a whole floor. Apartments vary by bay.
+            float tenant=roomSeed(address);
+            float floorLamp=roomSeed(address+floor(panel.y)*vec2(7.11,13.71));
+            float room=roomSeed(floor(panel)+address);
+            float litFraction=uUse==1.?.29:uUse==5.?.10:.41;
+            float occupancy=step(1.-litFraction,.72*room+.28*floorLamp);
+            if(clearance<3.95 && uUse<3.5)occupancy=max(occupancy,.66);
+            vec2 inside=abs(fract(panel)-vec2(.5,uUse>4.5?.81:.54));
+            vec2 edge=uUse==1.?vec2(.42,.38):uUse>4.5?vec2(.44,.061):vec2(.32,.25);
+            vec2 panes=1.-smoothstep(edge-.037,edge+.02,inside);
+            float aperture=panes.x*panes.y;
+            float blinds=.61+.39*smoothstep(.13,.57,fract(panel.y));
+            // The viewing ray intersects a shallow room behind the pane.
+            // A visible return wall, soffit and blinds respond to parallax.
+            float interior=1.;
+            if(trimVisibility>.02&&aperture>.01&&uUse<4.5){
+              vec3 incoming=inverseTransformDirection(-toViewer,viewMatrix);
+              vec3 wallN=inverseTransformDirection(normal,viewMatrix);
+              vec3 across=normalize(cross(vec3(0.,1.,0.),wallN));
+              vec2 offset=vec2(dot(incoming,across),incoming.y)/max(.15,abs(dot(incoming,wallN)));
+              vec2 roomUV=fract(panel)-.5;
+              vec2 reach=(vec2(.49)-roomUV*sign(offset))/(abs(offset)+.0001);
+              float back=smoothstep(.56,.60,min(reach.x,reach.y));
+              interior=mix(reach.x<reach.y?.56:offset.y>.0?.98:.32,.79,back);
+              float blindHeight=step(.54,room)*(.19+.57*fract(room*18.13));
+              float slat=.78+.17*sin(104.*roomUV.y)*(1.-smoothstep(.018,.08,footprint.y));
+              float shade=smoothstep(.455-blindHeight,.47-blindHeight,roomUV.y);
+              interior=mix(interior,slat*.68,shade);
+              vec3 lining=mix(vec3(.081,.079,.064),vec3(.21,.229,.244),tenant);
+              float gain=mix(.068*interior,.53*slat,shade);
+              totalEmissiveRadiance+=lining*gain*uLightDay*windowMask*trimVisibility*aperture*(1.-uAnalysis);
+            }
+            float radiant=mix(litFraction*(.09+.211*tenant),aperture*occupancy*blinds*interior,trimVisibility);
+            float white=step(uUse==1.?.36:.76,tenant*.52+room*.48);
+            vec3 lamp=mix(vec3(1.,.556,.202),vec3(.663,.804,1.),white);
+            totalEmissiveRadiance+=lamp*radiant*(.72+tenant*.71)*windowMask*uLights*(1.-uAnalysis);
+          }
         `)
         .replace('#include <roughnessmap_fragment>', `
           float roughnessFactor = roughness - .51*windowMask*(1.-uAnalysis);
@@ -2961,6 +3360,7 @@ function createArchitecture(scene, buildings) {
   const shells = new Map();
   const fittings = pieces('box');
   const stages = [];
+  const terraces = [], trellises = [];
   const batches = [];
   for (const b of buildings) {
     const {w,d,h,base,style} = b;
@@ -2992,6 +3392,13 @@ function createArchitecture(scene, buildings) {
       if(!shells.has(key))shells.set(key,[]);
       const list=shells.get(key);
       block(list,dx,dy,(z0+z1)*.5,sx,sy,z1-z0,tone,turn);
+      if(shape==='box'&&z1-z0>4.6 && (detailed||z1>16)) {
+        const a=angle+turn;
+        trellises.push({
+          x:b.x+dx*cos-dy*sin,y:b.y+dx*sin+dy*cos,z:base+Math.max(0,z0),
+          w:sx,d:sy,h:z1-Math.max(0,z0),angle:a,plotId
+        });
+      }
       const rounded=shape==='oval'||shape==='octagon'||shape==='shaft';
       const grid=use==='tower'?2.12:use==='commercial'?2.72:use==='warehouse'?5.25:3.35;
       const floorH=use==='tower'||use==='commercial'?3.83:3.14;
@@ -3139,6 +3546,10 @@ function createArchitecture(scene, buildings) {
       facade(embed,h,w,d);
     }
 
+    const inset=topShape==='box'?1:.69;
+    terraces.push({x:b.x+cx*cos-cy*sin,y:b.y+cx*sin+cy*cos,
+      z:base+h+(topShape==='box'?0:.25),w:topW*inset,d:topD*inset,
+      angle,plotId,seed,detailed});
     if(detailed){
       block(fittings,0,-d/2-.48,Math.min(3.83,h*.91),Math.min(7.6,w*.81),1.25,.17,
         tower?'#788e9c':'#d3d1c5');
@@ -3164,6 +3575,20 @@ function createArchitecture(scene, buildings) {
   }
 
   const accessoryMaterial = new THREE.MeshStandardMaterial({roughness:.82});
+  // Pitched surfaces have local ridge coordinates instead of facade UVs.
+  const pitchedMaterial=accessoryMaterial.clone();
+  pitchedMaterial.onBeforeCompile=shader=>{
+    if(typeof cityRadiance!=='undefined')shader.uniforms.uRoofFraction=cityRadiance.uRoofFraction;
+    shader.vertexShader='varying vec2 vRidge;\n'+shader.vertexShader.replace('#include <begin_vertex>',
+      '#include <begin_vertex>\nvRidge=vec2(position.x+.5,normal.y);');
+    shader.fragmentShader='varying vec2 vRidge; uniform float uRoofFraction;\n'+
+      shader.fragmentShader.replace('#include <color_fragment>',`
+        #include <color_fragment>
+        if(uRoofFraction>0. && vRidge.y>.28){
+          float top=1.-smoothstep(uRoofFraction-.018,uRoofFraction+.018,vRidge.x);
+          diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.099,.235,.041),top);
+        }`);
+  };
   const neutralMaterial = new THREE.MeshStandardMaterial({roughness:.9});
   neutralMaterial.onBeforeCompile = shader => {
     shader.fragmentShader = shader.fragmentShader.replace(
@@ -3192,7 +3617,7 @@ function createArchitecture(scene, buildings) {
     });
     if(modules.length) geometry.setAttribute('moduleSize',
       new THREE.InstancedBufferAttribute(new Float32Array(modules),4));
-    if(material===accessoryMaterial) stages.push(mesh);
+    if(material===accessoryMaterial||material===pitchedMaterial)stages.push({mesh,material});
     group.add(mesh);
     if(!list.some(p=>p.plotId>=0))return;
     // Keep one original copy per batch. Compact every per-instance attribute
@@ -3238,13 +3663,93 @@ function createArchitecture(scene, buildings) {
     districtBatches(parts,forms[shape],materials.get(use),use+' '+shape+' facades');
   }
   for(const [shape,parts] of shapes) {
-    districtBatches(parts,forms[shape],accessoryMaterial,
+    districtBatches(parts,forms[shape],['saw','hip','gable'].includes(shape)?pitchedMaterial:accessoryMaterial,
       shape==='box'?'Architectural fittings':shape+' details');
   }
 
-  let hidden=new Set();
+  let hidden=new Set(),gardens,roofCover=0,wallCover=0;
+  function greenery(roof,wall,analysis=false,force=false){
+    if(analysis)roof=wall=0;
+    if(!force&&roof===roofCover&&wall===wallCover)return;
+    roofCover=roof;wallCover=wall;
+    if(!roof&&!wall){
+      if(gardens)gardens.visible=false;
+      return;
+    }
+    if(!gardens){
+      gardens=new THREE.Group();
+      gardens.name='Roof gardens and vertical planting';
+      const material=new THREE.MeshStandardMaterial({roughness:.97});
+      material.onBeforeCompile=shader=>{
+        shader.vertexShader='varying vec3 vBed;\n'+shader.vertexShader.replace(
+          '#include <begin_vertex>','#include <begin_vertex>\nvBed=(instanceMatrix*vec4(position,1.)).xyz;');
+        shader.fragmentShader=`
+          varying vec3 vBed;
+          float leafGroup(vec3 p){
+            p=fract(floor(p)*vec3(.1031,.1030,.0973));
+            p+=dot(p,p.yzx+33.33);
+            return fract((p.x+p.y)*p.z);
+          }
+        `+shader.fragmentShader.replace('#include <color_fragment>',`
+          #include <color_fragment>
+          float viewM=length(vViewPosition);
+          float hue=leafGroup(vBed*vec3(2.,1.2,2.));
+          float veins=leafGroup(vBed*11.);
+          float leaf=mix(hue,hue*.52+veins*.48,1.-smoothstep(15.,95.,viewM));
+          vec3 foliage=mix(vec3(.32,.52,.59),vec3(1.6,1.35,.87),leaf);
+          diffuseColor.rgb*=mix(foliage,vec3(1.),smoothstep(48.,240.,viewM));
+        `);
+      };
+      const add=(shape,capacity)=>{
+        const mesh=new THREE.InstancedMesh(shape,material,Math.max(1,capacity));
+        mesh.count=0;mesh.receiveShadow=true;mesh.frustumCulled=false;
+        gardens.add(mesh);
+      };
+      add(new THREE.BoxGeometry(),terraces.length+trellises.length);
+      add(new THREE.IcosahedronGeometry(.5),terraces.length+terraces.filter(t=>t.detailed).length*5);
+      scene.add(gardens);
+    }
+    gardens.visible=true;
+    const [beds,bushes]=gardens.children;
+    beds.count=bushes.count=0;
+    const obj=new THREE.Object3D(),color=new THREE.Color();
+    function place(mesh,t,x,y,z,w,d,h,c){
+      const cos=Math.cos(t.angle),sin=Math.sin(t.angle);
+      obj.position.set(t.x+x*cos-y*sin,t.z+z,-t.y-x*sin-y*cos);
+      obj.rotation.y=t.angle;
+      obj.scale.set(w,h,d);
+      obj.updateMatrix();
+      mesh.setMatrixAt(mesh.count,obj.matrix);
+      mesh.setColorAt(mesh.count++,color.setHex(c));
+    }
+    if(roof)for(const t of terraces){
+      if(hidden.has(t.plotId))continue;
+      const random=sequence(t.seed);
+      const width=roof*(t.w-.54),left=.27-t.w*.5;
+      place(beds,t,left+width*.5,0,.175,width,t.d-.54,.36,random()<.5?0x609339:0x4f8336);
+      if(width<.54)continue;
+      const n=t.detailed?6:1;
+      for(let j=0;j<n;j++){
+        const r=Math.min(1.32+random()*1.15,width,t.d*.24);
+        const x=left+r*.5+(width-r)*random();
+        const y=(random()-.5)*Math.max(.2,t.d-r-.52);
+        place(bushes,t,x,y,.41,r,r*.91,.67+random()*1.25,random()<.5?0x8aa947:0x457a33);
+      }
+    }
+    if(wall)for(const t of trellises){
+      if(hidden.has(t.plotId))continue;
+      const w=(t.w-.27)*wall,h=t.h-3.34;
+      if(h<=0||w<.12)continue;
+      place(beds,t,(w-t.w+.27)*.5,-t.d*.5-.11,t.h-h*.5-.17,w,.26,h,0x548337);
+    }
+    for(const mesh of gardens.children){
+      mesh.visible=mesh.count>0;
+      mesh.instanceMatrix.needsUpdate=true;
+      if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
+    }
+  }
   return {
-    group,
+    group,greenery,
     setRemoved(removed) {
       const changed=new Set();
       for(const id of hidden)if(!removed.has(id))changed.add(id);
@@ -3252,10 +3757,11 @@ function createArchitecture(scene, buildings) {
       if(!changed.size)return;
       for(const update of batches)update(removed,changed);
       hidden=new Set(removed);
+      if(roofCover||wallCover)greenery(roofCover,wallCover,false,true);
     },
     analysis(enabled) {
       analysisMode.value = enabled ? 1 : 0;
-      for (const mesh of stages) mesh.material = enabled ? neutralMaterial : accessoryMaterial;
+      for(const {mesh,material} of stages)mesh.material=enabled?neutralMaterial:material;
     }
   };
 }
@@ -3311,6 +3817,27 @@ function makeCanopyAtlas() {
       }
     }
 
+    // The two conifer tiles have a leader and progressively wider whorls.
+    // Store the same normals and coverage used by deciduous crowns so the
+    // depth pass and day/night shading sample an identical silhouette.
+    if(tile>=6) {
+      for(let level=0;level<12;level++) {
+        const y=114-level*8.44;
+        const extent=5+level*(tile===6?3.99:3.52);
+        const shade=.82+random()*.25;
+        cluster(64,y,11,10,shade);
+        for(let side=-1;side<=1;side+=2) {
+          for(let sprig=0;sprig<34;sprig++) {
+            const f=random();
+            const reach=(extent+random()*4)*f;
+            cluster(64+side*reach,y+random()*8-f*extent*.35,
+                    14+random()*14-f*5,3+random()*5,shade+random()*.24);
+          }
+        }
+      }
+      continue;
+    }
+
     const branches = 13 + Math.floor(random() * 6);
     for (let branch = 0; branch < branches; branch++) {
       const angle = branch * 2.39996 + random() * 0.4;
@@ -3357,13 +3884,15 @@ function orientCanopy(shader) {
 
 function shadeCanopy(shader) {
   orientCanopy(shader);
-  shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
+  if(typeof cityRadiance!=='undefined')Object.assign(shader.uniforms,cityRadiance);
+  shader.fragmentShader = 'uniform vec3 uSolarDir, uSkyTint; uniform float uLightDay;\n'+shader.fragmentShader.replace('#include <map_fragment>', `
     vec4 leaves = texture2D(map, vMapUv);
     vec2 n = leaves.rg * 2.0 - 1.0;
     vec3 leafNormal = vec3(n, sqrt(max(0.0, 1.0 - dot(n,n))));
-    vec3 sun = mat3(viewMatrix) * normalize(vec3(-800.0, 850.0, 350.0));
+    vec3 sun = mat3(viewMatrix) * uSolarDir;
     float incident = max(0.0, dot(leafNormal, sun));
-    vec3 light = vec3(0.25, 0.34, 0.5) + vec3(1.10, 0.98, 0.58) * incident;
+    vec3 light = vec3(0.25, 0.34, 0.5) + vec3(1.10, 0.98, 0.70) * uSkyTint * incident;
+    light=mix(vec3(.019,.041,.079),light,uLightDay);
     diffuseColor.rgb *= light * (0.26 + 1.11 * leaves.b);
     diffuseColor.a *= leaves.a;
   `);
@@ -3402,13 +3931,18 @@ function createTrees(scene, points, capacity = points.length) {
                Math.imul(Math.floor(p.y * 101), 19349663);
     seed = Math.imul(seed ^ (seed >>> 16), 0x45d9f3b);
     seed ^= seed >>> 16;
-    const diameter = p.h * (0.64 + ((seed >>> 3) & 255) / 750);
-    const height = p.h * (0.71 + ((seed >>> 11) & 255) / 1750);
+    const pine=p.species==='pine', bush=p.species==='shrub';
+    const diameter=p.h*(pine?.40+((seed>>>3)&255)/1830:
+      bush?1.14+((seed>>>3)&255)/570:.64+((seed>>>3)&255)/750);
+    const height=p.h*(pine?.92:bush?.99:.71+((seed>>>11)&255)/1750);
     matrix.makeScale(diameter, height, diameter);
     matrix.setPosition(p.x, p.z + p.h - 0.46 * height, -p.y);
     crowns.setMatrixAt(i, matrix);
-    tiles.setXY(i, seed & 3, (seed >>> 2) & 1);
-    color.set(colors[(seed >>> 19) & 7]);
+    const tile=pine?6+(seed&1):(seed>>>0)%6;
+    tiles.setXY(i,tile&3,tile>>2);
+    if(pine)color.set(seed&4?'#2a6549':'#33593b');
+    else if(bush)color.set(seed&4?'#769a38':'#619047');
+    else color.set(colors[(seed >>> 19) & 7]);
     crowns.setColorAt(i, color.multiplyScalar((0.76 + ((seed >>> 22) & 255) / 940) * (p.z>42?.62:1)));
     matrix.makeScale(p.h, p.h, p.h);
     matrix.setPosition(p.x, p.z + 0.24 * p.h, -p.y);
@@ -3917,7 +4451,7 @@ function createCity(scene,coast) {
     groves.get(k).push(p);
   }
   const baseTrees=Array.from(groves.values(),points=>createTrees(scene,points));
-  const plantings=createTrees(scene,[],candidates.length*9);
+  const plantings=createTrees(scene,[],candidates.length*18);
   const occupied=new Set(standing.map(b=>b.cell));
   const plans=[];
   let active;
@@ -3926,7 +4460,16 @@ function createCity(scene,coast) {
     const added=[],removed=new Set();
     for(const k of candidates){
       if(cover(cells[k],mode)!=='green')continue;
-      added.push(...parkLot(k));
+      const lot=parkLot(k);
+      if(mode===3&&typeof envSettings==='function'){
+        const env=envSettings();
+        for(let t=0;t<Math.round(lot.length*env.density);t++){
+          const a=lot[(t*5)%lot.length],d=t>=lot.length?1.35:0;
+          const b={...a,x:a.x+d,y:a.y+d,h:env.height*(.75+.5*(a.h-6)/8),species:env.species};
+          if(d)treeFit(b);
+          added.push(b);
+        }
+      }else added.push(...lot);
       if(occupied.has(k))removed.add(k);
     }
     if(mode===3)for(const b of standing)if(b.plotId!==undefined&&userPlots[b.plotId-1024])removed.add(b.plotId);
@@ -4833,7 +5376,7 @@ function createTraffic(effects, graph) {
   // Previously committed cars keep their reservations until their tails clear.
   const setCrossing=(index,phase)=>{ nodes[index].walkPhase=phase; };
   const isClear=index=>nodes[index].crossing.length===0;
-  return {group, animate, follow, count:cars.length, stats, setCrossing, isClear};
+  return {group, animate, follow, snapshot:()=>cars.map(({x,y,z,speed,type,dx,dy,length})=>({x,y,z,speed,type,dx,dy,length})), count:cars.length, stats, setCrossing, isClear};
 }
 
 // Crossing times use the same real-time clock as the vehicles. All road
@@ -5731,7 +6274,7 @@ function createWindLayer(scene, buildings, ground, treePoints = []) {
 // not 3D street-canyon flow. The air-column thickness and empirical drag
 // enter a conservative div(K grad(phi)) = 0 solve. Unit reference speed
 // lets the UI rescale all four layouts without rerunning the solver.
-function solveWideWind(grid, bearingDeg, buildings, mode) {
+function solveWideWind(grid, bearingDeg, buildings, mode, env={}) {
   const {side:n,dx,x:x0,y:y0,cells}=grid;
   const size=n*n, stride=n+2, inner=(i,j)=>i+1+(j+1)*stride;
   const f=()=>new Float64Array(size), padded=()=>new Float64Array(stride*stride);
@@ -5767,7 +6310,8 @@ function solveWideWind(grid, bearingDeg, buildings, mode) {
     // The nominal depth, park exposure, and urban drag are assumptions.
     // Fractional green cover retains the 20 m plots in their 80 m parent.
     depth[k]=Math.max(.28,1-z/1000);
-    const ground=base+canopy[k]*(.575-base);
+    const strength=mode===3?Math.min(2.2,Math.sqrt((env.height??10)/10)*(env.density??1)**.6*({pine:1.13,shrub:.6}[env.species]||1)):1;
+    const ground=base+canopy[k]*(Math.max(.28,1-.425*strength)-base)-(mode===3?.06*(env.wall||0)*Math.min(1,cover[k]):0);
     const roughness=1+Math.min(4,1.35*cover[k]+1.25*frontal[k]);
     permeability[inner(i,j)]=depth[k]*ground/(roughness*Math.sqrt(1+gx*gx+gy*gy));
   }
@@ -6080,7 +6624,7 @@ function createWideWind(effects,coast,city) {
     if(!data||data.direction!==direction||plans.some((p,i)=>data.sources[i]!==p.buildings)){
       const grid=wideData(scope);
       const sources=plans.map(p=>p.buildings);
-      const fields=sources.map((buildings,i)=>solveWideWind(grid,direction,buildings,i));
+      const fields=sources.map((buildings,i)=>solveWideWind(grid,direction,buildings,i,typeof envSettings==="function"?envSettings():{}));
       data={scope,grid,direction,sources,fields};
       // At most one orientation per scope, retaining the four layout
       // solutions for instant switching, playback and speed adjustments.
@@ -6121,7 +6665,7 @@ function createWideWind(effects,coast,city) {
     const {cells,side,dx}=grid;
     const columns=['범위','격자 간격(m)','열 i','행 j','동쪽 위치(m)','북쪽 위치(m)','토지 피복','기존 도시 포함',
       '표고(m)','진행 방향(도 동쪽 기준 반시계)','기준 풍속(m/s)','지상 높이 근사(m)'];
-    for(const label of ['원본','A 하천 주변형','B 분산형','내 배치']){
+    for(const label of ['원본','A 하천 주변형','B 분산형',typeof planLabel==='function'?planLabel():'내 배치']){
       for(const quantity of ['추가 녹지(m²)','동쪽 풍속(m/s)','북쪽 풍속(m/s)','수평 풍속(m/s)','원본 대비(m/s)'])
         columns.push(label+' '+quantity);
     }
@@ -6347,6 +6891,10 @@ function createHydroModel(cells, layout, options = {}) {
   const sea = new Uint8Array(count);
   const converted = new Float64Array(count);
   const common = new Uint8Array(count);
+  const veg=layout===3?options.planting||{}:{};
+  const leaf=Math.sqrt(veg.density??1)*Math.pow((veg.height??10)/10,.28)*({pine:1.08,shrub:.75}[veg.species]||1);
+  const roofCover=new Float64Array(count);
+  let roofStored=0,roofWet=0;
   let greenCells = 0, commonCells = 0;
   for (let i = 0; i < count; i++) {
     const cell = cells[i];
@@ -6364,6 +6912,9 @@ function createHydroModel(cells, layout, options = {}) {
     bed[i] = cell.elevation_m;
     roughness[i] = (green && greenEffect !== 'infiltration' ? grass : cell).manning_n;
     infiltrationRate[i] = cover.ksat_mm_h * (1 - cover.impervious_fraction) * mmHourToMetresSecond;
+    if(green&&greenEffect!=='infiltration')roughness[i]*=.65+.35*leaf;
+    if(green&&greenEffect!=='resistance')infiltrationRate[i]*=.8+.2*leaf;
+    roofCover[i]=Math.min(Math.max(0,1-green),(cell.roofFraction||0)*(veg.roof||0));
     if(green>0&&green<1){
       // Coarse atlas cells contain fractions of sixteen source cells.
       roughness[i]=cell.manning_n*(1-green)+green*roughness[i];
@@ -6621,12 +7172,16 @@ function createHydroModel(cells, layout, options = {}) {
 
   function advance(dt, rainRate, captureFlow) {
     const water = rainRate * dt;
+    const roofRain=Math.min(water,Math.max(0,.012-roofWet));
+    roofWet+=roofRain;
     rain += water * allCells.length * area;
     let infiltrated = 0, evaporated = 0;
     const potentialLoss = evaporationRate * mmHourToMetresSecond * dt;
     for (let k = 0; k < allCells.length; k++) {
       const i = allCells[k];
-      const available = depth[i] + water;
+      const held=roofCover[i]*roofRain;
+      roofStored+=held*area;
+      const available = depth[i] + (water-held);
       const loss = Math.min(available, infiltrationRate[i] * dt);
       infiltrationMm[i] += loss * 1000;
       infiltrated += loss;
@@ -6712,8 +7267,8 @@ function createHydroModel(cells, layout, options = {}) {
     // second time when the river reaches the sea. The crop has an external
     // interceptor, so all pipe discharge exits that smaller domain.
     const outflow = riverOutflow + landOutflow + (side===128?sewerSeaOutflow:sewerOutflow);
-    const residual = rain - infiltration - evaporation - outflow - surface - pipeStorage;
-    return {boundary, evaporationRate, rain, infiltration, evaporation, outflow, riverOutflow,
+    const residual = rain - roofStored - infiltration - evaporation - outflow - surface - pipeStorage;
+    return {boundary, evaporationRate, rain, roofStored, infiltration, evaporation, outflow, riverOutflow,
       landOutflow, riverFlow, landFlow, peakRiverFlow,
       seaOutflow:seaOutflow+sewerSeaOutflow, seaFlow:seaFlow+sewerSeaFlow,
       sewerRiverOutflow, sewerSeaOutflow,
@@ -7322,6 +7877,7 @@ function createStormReport() {
   const colors = ['#ffbf75', '#6ff1d1', '#89baff', '#d8a7ff'];
   const names = ['원본', 'A 하천 주변형', 'B 분산형', '내 배치'];
   const short = ['원본', 'A', 'B', '내 배치'];
+  if(typeof planLabel==='function')for(const n of [names,short])Object.defineProperty(n,3,{get:planLabel});
   const step = 20;
   const fmt = (n, digits = 0) => n.toLocaleString('ko-KR', {
     minimumFractionDigits: digits, maximumFractionDigits: digits
@@ -7353,6 +7909,7 @@ function createStormReport() {
     ];
     const waterRows = [
       ['누적 침투량 (m³)', 'infiltration', 1, 1],
+      ['옥상 저류 (m³)', 'roofStored', 1, 1],
       ['누적 증발량 (m³)', 'evaporation', 1, 1],
       ['빗물받이 누적 유입 (m³)', 'captured', 1, 1],
       ['관로 누적 역류 (m³)', 'surcharge', 1, 1],
@@ -7378,8 +7935,8 @@ function createStormReport() {
     else if (water) {
       note = !first.drainage ? '관로를 꺼서 빗물받이 유입과 관로 방류가 없습니다.'
         : `빗물받이 ${first.inletCount}곳의 누적 유입량은 관로 방류량, 지표로 돌아온 역류량, 관 안에 남은 물의 합과 같습니다. 지표 경계와 관로 방류구는 별개입니다.`;
-    } else if (!s.greenCells) {
-      note = '내 배치에 추가한 녹지가 없어 원본과 결과가 같습니다. 도시 침수면적에는 새 녹지에 고인 물도 포함됩니다.';
+    } else if (!s.greenCells&&!s.roofStored) {
+      note = names[reference]+'에 추가한 녹지가 없어 원본과 결과가 같습니다. 도시 침수면적에는 새 녹지에 고인 물도 포함됩니다.';
     } else {
       note = `${subject}의 원본 대비 최대 침수면적 변화는 도시 전체 ${delta(s.peakUrbanArea-first.peakUrbanArea)}, 공통 도시 ${delta(s.peakCommonArea-first.peakCommonArea)}입니다. `+
         (s.greenAtPeak ? `도시 최대 시각에 새 녹지 ${fmt(s.greenAtPeak)} m²에도 물이 고였습니다.`
@@ -7387,7 +7944,7 @@ function createStormReport() {
     }
     el('takeaway').textContent = note;
     const error = Math.max(...last.map(s=>Math.max(Math.abs(s.residual),Math.abs(s.pipeResidual))));
-    el('balance').textContent = `총 강우량 ${fmt(first.rain,1)} m³ = 침투 + 증발 + 외부 유출(지표·관로) + 지표수 + 관내 저류. 전체와 관로의 물수지 오차는 `+
+    el('balance').textContent = `총 강우량 ${fmt(first.rain,1)} m³ = 옥상 저류 + 침투 + 증발 + 외부 유출(지표·관로) + 지표수 + 관내 저류. 전체와 관로의 물수지 오차는 `+
       (error < .001 ? '모두 0.001 m³ 미만입니다.' : `최대 ${fmt(error,3)} m³입니다.`);
   }
 
@@ -7506,7 +8063,7 @@ function createStormReport() {
       '관로 통수능(%)','빗물받이 막힘(%)','빗물받이 수','관로 저장 용량(m³)',
       '누적 빗물받이 유입량(m³)','누적 관로 역류량(m³)','누적 관로 방류량(m³)','관내 저류량(m³)',
       '현재까지 최대 관내 저류량(m³)','빗물받이 유입 유량(m³/s)','역류 유량(m³/s)','관로 방류 유량(m³/s)',
-      '현재까지 최대 관로 방류 유량(m³/s)','현재까지 최대 역류 유량(m³/s)','역류 지점 수','관로 물수지 오차(m³)','새 녹지의 효과'
+      '현재까지 최대 관로 방류 유량(m³/s)','현재까지 최대 역류 유량(m³/s)','역류 지점 수','관로 물수지 오차(m³)','새 녹지의 효과','옥상 저류(m³)'
     ]];
     records.forEach((frame, i) => frame.forEach((s, j) => {
       rows.push([names[j], rate, minutes, 30, i * step,
@@ -7519,7 +8076,7 @@ function createStormReport() {
         s.peakUrbanArea?s.urbanPeakSeconds:'',s.greenAtPeak,s.remainingAtPeak,s.peakUrbanWater,
         s.drainage,s.clogging,s.inletCount,s.pipeCapacity,s.captured,s.surcharge,s.sewerOutflow,s.pipeStorage,
         s.peakPipeStorage,s.inletRate,s.surchargeRate,s.sewerFlow,s.peakSewerFlow,s.peakSurchargeFlow,
-        s.activeSurcharges,s.pipeResidual,effect(s)]);
+        s.activeSurcharges,s.pipeResidual,effect(s),s.roofStored]);
     }));
     const csv = '\uFEFF' + rows.map(row => row.join(',')).join('\r\n') + '\r\n';
     const a = document.createElement('a');
@@ -7626,6 +8183,7 @@ function createStormController(scene, coast, cam, repaint, choose, weather, loca
     sync();repaint(false);
   };
   const names = ['원본', 'A 하천 주변형', 'B 분산형', '내 배치'];
+  if(typeof planLabel==='function')Object.defineProperty(names,3,{get:planLabel});
   const colors = ['#ffbf75','#6ff1d1','#89baff','#d8a7ff'];
   const rows = names.map((name, i) => {
     const b = document.createElement('button');
@@ -7790,7 +8348,7 @@ function createStormController(scene, coast, cam, repaint, choose, weather, loca
     }
     rate = +slider.value;
     minutes = +el('rainMinutes').value;
-    options = {boundary: boundary.value || 'open', evaporation: evaporationValue(),
+    options = {planting:typeof envSettings==='function'?envSettings():{},boundary: boundary.value || 'open', evaporation: evaporationValue(),
       drainage:percent(drainage,200), clogging:percent(clogging,100), greenEffect:el('greenEffect').value || 'both'};
     clogging.disabled = !options.drainage;
     duration = (minutes + 30) * 60;
@@ -7857,7 +8415,7 @@ function createStormController(scene, coast, cam, repaint, choose, weather, loca
   };
   function editRate(commit) {
     if (rateInput.value !== '') {
-      const value = clamp(Math.round(+rateInput.value),0,200);
+      const value = clamp(Math.round(+rateInput.value*10)/10,0,200);
       if (value !== +slider.value) {
         slider.value = value;
         restart(200);
@@ -7962,7 +8520,7 @@ function* regionalFrames(map, mode, config) {
       }
     }
     return {minute, depth, land, urban, pipes, rain:m.rain, infiltration:m.infiltration,
-      evaporation:m.evaporation, surface:m.surface, pipeStorage:m.pipeStorage,
+      roofStored:m.roofStored,evaporation:m.evaporation, surface:m.surface, pipeStorage:m.pipeStorage,
       sewerOutflow:m.sewerOutflow, seaOutflow:m.seaOutflow, outflow:m.outflow,
       captured:m.captured, surcharge:m.surcharge, sewerRiverOutflow:m.sewerRiverOutflow,
       sewerSeaOutflow:m.sewerSeaOutflow, activeSurcharges:m.activeSurcharges,
@@ -7988,6 +8546,7 @@ function runRegionalWorker({data}) {
 function createRegionController(effects, coast, repaint, focus, notice) {
   const ui = key => el('rg'+key);
   const names = ['원본','A 하천형','B 분산형','내 배치'];
+  if(typeof planLabel==='function')Object.defineProperty(names,3,{get:planLabel});
   const kinds = {urban:'도시',grass:'초지',forest:'산림',road:'도로',wetland:'습지',crop:'농지',
     river:'하천',sea:'바다',green:'새 녹지',home:'주거지'};
   const cutoffs = [1,5,10,30];
@@ -8275,7 +8834,7 @@ function createRegionController(effects, coast, repaint, focus, notice) {
     setGeometry();
     mode=layout;
     failed=false;
-    config={rate:+ui('Rain').value,minutes:+ui('Minutes').value,dx,greenEffect:ui('Effect').value||'both',
+    config={planting:typeof envSettings==='function'?envSettings():{},rate:+ui('Rain').value,minutes:+ui('Minutes').value,dx,greenEffect:ui('Effect').value||'both',
       boundary:ui('Boundary').value,evaporation:bounded('Evap',10),
       drainage:bounded('Drainage'),clogging:bounded('Clogging')};
     ui('Layout').textContent=names[mode];
@@ -8372,14 +8931,14 @@ function createRegionController(effects, coast, repaint, focus, notice) {
       '총 관거 방류(m³)','해안 유출 합계(m³)','물수지 오차(m³)','격자 간격(m)','추가 녹지(m²)','녹지 효과',
       '누적 관망 유입(m³)','누적 지표 역류(m³)','하천행 관거 방류(m³)','바다행 관거 방류(m³)',
       '관망 수지 오차(m³)','원본 육지 침수면적(m²)','원본 대비 증감(m²)','원본 도시 침수면적(m²)',
-      '원본 누적 침투(m³)','원본 누적 지표 역류(m³)','원본 관거 방류(m³)','원본 관내 저류(m³)']];
+      '원본 누적 침투(m³)','원본 누적 지표 역류(m³)','원본 관거 방류(m³)','원본 관내 저류(m³)','옥상 저류(m³)']];
     for(const f of frames){
       const r=f.before||f;
       records.push([names[mode],config.rate,config.minutes,f.minute,cutoffs[n],
       f.land[n],f.urban[n],f.maxDepth*100,config.boundary,config.drainage,config.clogging,config.evaporation,
       f.rain,f.infiltration,f.evaporation,f.surface,f.pipeStorage,f.outflow,f.sewerOutflow,f.seaOutflow,f.residual,
       dx,f.greenArea,config.greenEffect,f.captured,f.surcharge,f.sewerRiverOutflow,f.sewerSeaOutflow,
-      f.pipeError,r.land[n],f.land[n]-r.land[n],r.urban[n],r.infiltration,r.surcharge,r.sewerOutflow,r.pipeStorage]);
+      f.pipeError,r.land[n],f.land[n]-r.land[n],r.urban[n],r.infiltration,r.surcharge,r.sewerOutflow,r.pipeStorage,f.roofStored]);
     }
     download(records,`시간별_${cutoffs[n]}cm`);
   };
@@ -8689,10 +9248,29 @@ function createGreenEditor(finish,buildings,repaint){
   return {open,resize,camera,key,get active(){return active;}};
 }
 
-// Short daytime experiment. All four plans use the same hypothetical material
-// properties, 28 °C air and initial surface, and constant incident sunlight.
-// The state variables are surface °C and plant-available water in mm per cell.
-function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, dx=20, exposure=null}) {
+// Local solar time in hours. The declination and cloud attenuation rule
+// approximate a short idealized day, without longitude or equation of time.
+// Coordinates are east, north and up, all other model angles use degrees.
+function solarPosition(config={}) {
+  const rad=Math.PI/180;
+  const phi=Math.max(-90,Math.min(90,config.lat??37.5))*rad;
+  const hour=config.hour??14, day=config.day??180;
+  const h=(hour-12)*15*rad;
+  const declination=23.44*rad*Math.sin((day-81)*2*Math.PI/365);
+  const c=Math.cos(declination),s=Math.sin(declination);
+  const x=-c*Math.sin(h);
+  const y=s*Math.cos(phi)-c*Math.cos(h)*Math.sin(phi);
+  const z=Math.min(1,Math.max(-1,s*Math.sin(phi)+c*Math.cos(h)*Math.cos(phi)));
+  const cloud=Math.max(0,Math.min(1,config.cloud??0));
+  const elevation=Math.asin(z)/rad;
+  const clear=1000*Math.max(0,z)**1.15;
+  const irradiance=z<=1e-8?0:config.autoSun?clear*(1-.75*cloud**3):Math.max(0,Math.min(1000,config.solar??800));
+  return {x,y,z,elevation,irradiance,diffuse:.20+.65*cloud};
+}
+
+// Surface °C, and plant-available water in mm per horizontal cell.
+// Without the optional environment, use the original constant-sun experiment.
+function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, dx=20, exposure=null, env=null, frames=null, roof=null, wall=null}) {
   const side = cells.length===16384 ? 128 : 32, n = side * side, area=dx*dx;
   if (cells.length !== n || ![0,1,2,3].includes(mode) || ![20,80].includes(dx) ||
       (exposure!==null && exposure.length!==n) ||
@@ -8701,7 +9279,7 @@ function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, 
       (infiltration !== null && infiltration.length !== n)) {
     throw new Error('일사량, 시간, 토양 수분 또는 배치 자료를 확인하세요.');
   }
-  const air = 28, capacity = 180000; // areal heat capacity, J m⁻² K⁻¹
+  const air = env?.air??28, capacity = 180000; // areal heat capacity, J m⁻² K⁻¹
   const loss = 17, exchange = 4*(20/dx)**2; // same effective diffusivity at 20 and 80 m
   const latent = 2450000;            // J m⁻² per mm of evapotranspiration
   const properties = { // assumed albedo, shaded fraction
@@ -8709,6 +9287,15 @@ function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, 
     forest:[.14,.63], wetland:[.16,.22]
   };
   const flags = [null, 'green_a', 'green_b', 'green_custom'];
+  // Coefficients are project assumptions for scenario comparison.
+  const species=mode===3?env?.species:'broadleaf';
+  const leaf=species==='pine'?[.15,.83,.86]:species==='shrub'?[.24,.53,.69]:[.22,1,1];
+  const density=env&&mode===3?Math.max(0,Math.min(2,env.density??1)):1;
+  const treeHeight=env&&mode===3?Math.min(species==='shrub'?3.5:35,Math.max(.1,env.height??10)):10;
+  const parkShade=Math.min(.91,1-Math.exp(-Math.LN2*leaf[1]*density*(treeHeight/10)**.6));
+  const plantUse=Math.min(1.12,leaf[2]*Math.sqrt(density));
+  const nightLoss=(1-.85*Math.min(1,Math.max(0,env?.cloud??0)))*36;
+  const emissivity=new Float32Array(n), transmission=new Float64Array(n), evaporative=new Float64Array(n);
   const temperature = new Float64Array(n).fill(air);
   const vegetation = new Float64Array(n).fill(-1); // -1 means no vegetation model
   const converted = new Float32Array(n);
@@ -8720,7 +9307,7 @@ function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, 
   const absorbed = new Float64Array(n);
   const potential = new Float64Array(n);
   const land = [], from = [], to = [];
-  let input = 0, rejected = 0, newGreen = 0;
+  let input = 0, rejected = 0, newGreen = 0, roofArea=0, wallArea=0;
   for (let i = 0; i < n; i++) {
     const c = cells[i];
     const kind=c.land_type;
@@ -8735,21 +9322,32 @@ function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, 
         !(green>=0 && green<=1) || !Number.isFinite(irradiance) || irradiance<0 ||
         !Number.isFinite(extra) || extra < 0) throw new Error('셀 물성값을 확인하세요. '+i);
     const [albedo, shade] = properties[kind];
+    const garden=Math.min(1-green,roof?.[i]??0);
+    const facades=wall?.[i]??0;
+    const passive=1-green-garden;
+    // Walls are vertical. They can shade and evaporate, without adding
+    // ground area or multiplying horizontal solar energy by wall area.
+    const screen=passive*(1-Math.exp(-.13*facades));
+    const leafy=Math.min(1,screen+garden);
+    roofArea+=(roof?.[i]??0)*area;
+    wallArea+=facades*area;
     const daylight = irradiance * (1 - shade);
-    const parkLight=irradiance*(1-properties.green[1]);
+    const parkLight=irradiance*(1-parkShade);
     converted[i] = +green;
     newGreen += converted[i];
-    absorbed[i] = (1-green)*(1-albedo)*daylight + green*(1-properties.green[0])*parkLight;
-    input += absorbed[i];
-    storage[i] = 8 * pervious;
-    // A completed rainfall run can supply water exactly once, at t = 0.
+    transmission[i]=(passive-.53*screen)*(1-albedo)*(1-shade)+green*(1-leaf[0])*(1-parkShade)+garden*.74*.81;
+    absorbed[i]=transmission[i]*irradiance;
+    emissivity[i]=Math.min(1,.72+green*.23+leafy*.20+pervious*.075);
+    input+=absorbed[i];
+    storage[i]=8*pervious+12*garden+2*screen;
     const supply = storage[i] * water / 100 + extra;
     initial[i] = soil[i] = Math.min(storage[i], supply);
     rejected += supply - initial[i];
-    potential[i] = .72 * pervious * absorbed[i];
-    const existing = ['grass','crop','forest','wetland'].includes(kind) ? 1-green : 0;
-    leafCover[i]=existing+green;
-    if(leafCover[i])vegetation[i]=(green*Math.min(1,parkLight/400)+existing*Math.min(1,daylight/400))/leafCover[i];
+    evaporative[i]=.72*Math.min(1,pervious+green*.95*(plantUse-1)+.93*garden+.45*screen);
+    potential[i]=evaporative[i]*absorbed[i];
+    const existing = ['grass','crop','forest','wetland'].includes(kind) ? passive : 0;
+    leafCover[i]=existing+green+garden;
+    if(leafCover[i])vegetation[i]=Math.min(1,(green*Math.min(1,parkLight/400)+existing*Math.min(1,daylight/400)+garden*Math.min(1,irradiance*.81/400))/(existing+green+garden));
     land.push(i);
     if (i % side && !['sea','river'].includes(cells[i-1].land_type)) {
       from.push(i-1); to.push(i);
@@ -8765,8 +9363,23 @@ function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, 
   const steps = Math.ceil(duration / 120);
   const dt = steps ? duration / steps : 0;
   const available = i => storage[i] > 0 ? Math.min(1, soil[i] / (.60 * storage[i])) : 0;
-  let released = 0, evaporated = 0;
+  let released = 0, evaporated = 0, frame=0;
+  if(frames)input=0;
   for (let step = 0; step < steps; step++) {
+    if(frames&&frame<frames.length&&frames[frame].first===step){
+      const phase=frames[frame++];
+      const weight=(phase.last-phase.first)/steps;
+      let watts=0;
+      for(const i of land){
+        const gain=transmission[i]*phase.sun*phase.weights[i];
+        // Net outgoing longwave cooling is relative to the sky. It is
+        // reduced by clouds, and does not drive latent water losses.
+        absorbed[i]=gain-(phase.night?nightLoss*emissivity[i]:0);
+        watts+=absorbed[i];
+        potential[i]=evaporative[i]*gain;
+      }
+      input+=weight*watts;
+    }
     flux.fill(0);
     for (let k = 0; k < from.length; k++) {
       const a = from[k], b = to[k];
@@ -8812,7 +9425,7 @@ function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, 
   }
   // Per-area residuals over land. Convert millimetres to cubic metres.
   return {
-    temperature, vegetation, converted, initial, soil, storage, newGreen, leafCover,
+    temperature, vegetation, converted, initial, soil, storage, newGreen, leafCover,roofArea,wallArea,
     urbanCount, landCount:land.length, landMean:land.length ? air+heat/(capacity*land.length) : null,
     urbanMean: urbanCount ? urban/urbanCount : null, urbanMax: urbanCount ? urbanMax : null,
     homeMean: homeCount ? homes/homeCount : null, vegetationMean: greenCount ? score/greenCount : null,
@@ -8822,41 +9435,102 @@ function computeClimate(cells, mode, {minutes, sun, water, infiltration = null, 
   };
 }
 
-// Ratio of incident sunlight to the flat, unobstructed reference.
-// Sun azimuth 225° (southwest), elevation 45° and diffuse fraction 20%.
-// Sweep northeast along each diagonal to retain the maximum terrain horizon.
-function climateSunlight({cells,dx,x,y,side,buildings,buildingsByPlan},mode){
-  const n=cells.length, scale=Math.SQRT1_2;
-  const ratio=new Float32Array(n), rise=new Float32Array(n), mask=new Float32Array(n);
+// Shade follows the terrain horizon and the buildings that remain in
+// a particular layout. The default direction reproduces the old SW test.
+function climateSunlight({cells,dx,x=0,y=0,side,buildings,buildingsByPlan},mode,solar){
+  const n=cells.length;
+  const ratio=new Float32Array(n);
+  const sun=solar||{x:-.5,y:-.5,z:Math.SQRT1_2,diffuse:.2};
+  if(sun.z<=1e-8)return ratio;
+  const rise=new Float32Array(n),mask=new Float32Array(n);
+  const sky=sun.diffuse??.2;
+  const slopeX=-sun.x, slopeY=-sun.y, horizontal=Math.hypot(slopeX,slopeY);
+  const major=Math.max(Math.abs(slopeX),Math.abs(slopeY),1e-12);
+  const stepX=slopeX<0?-1:1,stepY=slopeY<0?-1:1;
+  const advanceX=Math.abs(slopeX)>=Math.abs(slopeY);
+  const along=advanceX?stepX:side*stepY;
+  const across=advanceX?side*stepY:stepX;
+  const mix=Math.min(Math.abs(slopeX),Math.abs(slopeY))/major;
+  const drop=dx*sun.z/major;
   const height=i=>Math.max(0,cells[i].elevation_m);
-  for(let k=0;k<n;k++){
-    const col=k%side,row=Math.floor(k/side);
+  for(let j=0;j<side;j++)for(let i=0;i<side;i++){
+    const col=stepX>0?i:side-1-i,row=stepY>0?j:side-1-j,k=col+row*side;
     const E=col<side-1?k+1:k,W=col?k-1:k;
     const N=row<side-1?k+side:k,S=row?k-side:k;
     const gx=(height(E)-height(W))/(dx*(E-W));
     const gy=(height(N)-height(S))/(dx*((N-S)/side));
-    const incidence=(1+scale*(gx+gy))/Math.sqrt(1+gx*gx+gy*gy);
-    const horizon=col&&row?rise[k-1-side]-dx*Math.SQRT2:0;
-    const direct=horizon>height(k)?0:Math.max(0,incidence);
+    const incidence=(sun.z+gx*slopeX+gy*slopeY)/(Math.max(.27,sun.z)*Math.sqrt(1+gx*gx+gy*gy));
+    let horizon=0;
+    if(advanceX?i:j){
+      const p=k-along;
+      const a=rise[p],b=(advanceX?j:i)?rise[p-across]:0;
+      horizon=a+(b-a)*mix-drop;
+    }
+    const direct=horizon>height(k)?0:Math.min(1.55,Math.max(0,incidence));
     rise[k]=Math.max(height(k),horizon);
-    ratio[k]=.2+.8*direct;
+    ratio[k]=sky+(1-sky)*direct;
   }
-  // Approximate each remaining building's shadow by the width of its facade
-  // projected perpendicular to the ray. Deposit the swept area into touched
-  // plots. Overlaps saturate smoothly, leaving the diffuse part untouched.
+  // Project the swept length of a roof across grid cells, capped at
+  // eight times its height for near-horizon sun. Soften overlapping shadows.
+  if(horizontal<1e-8)return ratio;
+  const shadowDir=Math.atan2(slopeY,slopeX);
+  const factor=Math.min(8,horizontal/sun.z),u=slopeX/horizontal,v=slopeY/horizontal;
+  const maxX=x+side*dx,maxY=y+side*dx;
   for(const b of buildingsByPlan?.[mode]??buildings??[]){
-    const angle=(b.angle||0)-Math.PI/4;
+    const length=b.h*factor,ex=b.x+length*u,ey=b.y+length*v;
+    if(Math.max(b.x,ex)<x||Math.min(b.x,ex)>maxX||Math.max(b.y,ey)<y||Math.min(b.y,ey)>maxY)continue;
+    const angle=(b.angle||0)-shadowDir;
     const span=Math.abs(Math.sin(angle))*b.w+Math.abs(Math.cos(angle))*b.d;
-    const steps=Math.max(1,Math.ceil(3*b.h/dx));
-    const amount=span*b.h/(steps*dx*dx);
+    const steps=Math.max(1,Math.ceil(3*length/dx));
+    const amount=span*length/(steps*dx*dx);
     for(let j=0;j<steps;j++){
-      const offset=b.h*scale*(j+.5)/steps;
-      const a=Math.floor((b.x+offset-x)/dx),d=Math.floor((b.y+offset-y)/dx);
+      const offset=length*(j+.5)/steps;
+      const a=Math.floor((b.x+offset*u-x)/dx),d=Math.floor((b.y+offset*v-y)/dx);
       if(a>=0&&d>=0&&a<side&&d<side)mask[a+side*d]+=amount;
     }
   }
-  for(let i=0;i<n;i++)ratio[i]=.2+(ratio[i]-.2)*Math.exp(-mask[i]);
+  for(let i=0;i<n;i++)ratio[i]=sky+(ratio[i]-sky)*Math.exp(-mask[i]);
   return ratio;
+}
+
+// This entry point is shared with the optimizer. Only its four named
+// functions are needed in a worker. The optional rainfall link supplies
+// a depth in mm for each cell of this layout, at the start of the run.
+function climateTrial(atlas,mode,env={},options={}){
+  const {minutes=180,water=70,infiltration=null}=options;
+  const {cells,dx,x=0,y=0,buildings,buildingsByPlan}=atlas;
+  const n=cells.length,side=atlas.side??Math.sqrt(n),area=dx*dx;
+  const roof=new Float64Array(n),wall=new Float64Array(n);
+  const roofRate=mode===3?Math.min(1,Math.max(0,env.roof??0)):0;
+  const wallRate=mode===3?Math.min(1,Math.max(0,env.wall??0)):0;
+  if(roofRate||wallRate)for(const b of buildingsByPlan?.[mode]??buildings??[]){
+    const i=Math.floor((b.x-x)/dx),j=Math.floor((b.y-y)/dx);
+    if(i<0||j<0||i>=side||j>=side)continue;
+    const k=i+side*j;
+    roof[k]+=roofRate*b.w*b.d/area;
+    wall[k]+=wallRate*2*(b.w+b.d)*b.h/area;
+  }
+  // Interval ends at the selected hour. Sample the sun at the midpoint
+  // of each segment no longer than 1h. A night segment has no shortwave.
+  const frames=[], exposure=new Float32Array(n);
+  const duration=Math.max(0,minutes)/60, end=env.hour??14;
+  const steps=Math.ceil(minutes*.5), segments=Math.max(1,Math.ceil(duration));
+  let meanSun=0;
+  for(let j=0;j<segments;j++){
+    const first=Math.round(steps*j/segments),last=Math.round(steps*(j+1)/segments);
+    const t=end-duration*(steps?1-(first+last)/(2*steps):0);
+    const day=(env.day??180)+Math.floor(t/24);
+    const light=solarPosition({...env,day,hour:(t+24)%24});
+    const weights=climateSunlight({...atlas,side},mode,light);
+    const weight=steps?(last-first)/steps:1;
+    const watts=light.irradiance*weight;
+    meanSun+=watts;
+    for(let i=0;i<n;i++)exposure[i]+=weights[i]*watts;
+    frames.push({first,last,sun:light.irradiance,weights,night:light.z<=1e-8});
+  }
+  if(meanSun>0)for(let i=0;i<n;i++)exposure[i]/=meanSun;
+  const result=computeClimate(cells,mode,{minutes,sun:Math.min(1000,meanSun),water,infiltration,dx,exposure,env,frames,roof,wall});
+  return {...result,exposure,meanSun,roof,wall};
 }
 
 // The regional flood tool exports two scenarios. Recompute all four for the
@@ -8878,6 +9552,55 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
   const lab = el('climateLab');
   const input = ['climateTime','climateSun','climateWater'].map(el);
   const link = el('climateRain');
+  const environment=()=>typeof envSettings==='function'?envSettings():{
+    lat:37.5,day:180,hour:14,air:28,cloud:0,solar:+input[1].value,autoSun:false,
+    species:'broadleaf',height:10,density:1,roof:0,wall:0
+  };
+  const fmtClock=h=>{
+    const t=(Math.round(h*60)%1440+1440)%1440;
+    return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+  };
+  const clock=el('climateHour'),arc=el('climateArc').getContext('2d');
+  function solarStrip(env,minutes){
+    const p=solarPosition(env), hour=env.hour;
+    const text=fmtClock(hour)+' · '+(p.elevation>0?'태양 고도 '+p.elevation.toFixed(1)+'°':'야간')+' · 기온 '+env.air+'°C';
+    el('climateSky').textContent=text;
+    clock.setAttribute('aria-valuetext',text);
+    if(!arc)return;
+    const x=h=>21+418*h/24,y=a=>57-50*Math.max(0,a)/90;
+    arc.clearRect(0,0,460,96);
+    arc.strokeStyle='#9abbce4f';arc.lineWidth=1;arc.font='18px "Segoe UI",sans-serif';
+    arc.textAlign='center';arc.fillStyle='#a7c7d9';
+    for(let j=0;j<=24;j+=6){
+      arc.fillText(String(j),x(j),89);
+      arc.beginPath();arc.moveTo(x(j),6);arc.lineTo(x(j),57);arc.stroke();
+    }
+    arc.fillStyle='#3d5875';arc.fillRect(x(0),57,418,3);
+    const path=new Path2D();
+    for(let i=0;i<=96;i++){
+      const h=i/4,sun=solarPosition({...env,hour:h});
+      const point=y(sun.elevation);
+      if(i)path.lineTo(x(h),point);else path.moveTo(x(h),point);
+    }
+    arc.strokeStyle='#f9c371';arc.lineWidth=2.5;arc.stroke(path);
+    path.lineTo(x(24),57);path.lineTo(x(0),57);path.closePath();
+    const sky=arc.createLinearGradient(0,4,0,58);
+    sky.addColorStop(0,'#f3ae4987');sky.addColorStop(1,'#ffca6612');
+    arc.fillStyle=sky;arc.fill(path);
+    const start=hour-minutes/60;
+    arc.fillStyle='#69e8dc';
+    if(start<0)arc.fillRect(x(24+start),57,x(24)-x(24+start),5);
+    arc.fillRect(x(Math.max(0,start)),57,x(hour)-x(Math.max(0,start)),5);
+    arc.fillStyle=p.z>0?'#ffe299':'#a4d4fa';
+    arc.fillRect(x(hour)-1,5,2,53);
+    arc.beginPath();arc.arc(x(hour),y(p.elevation),6.3,0,2*Math.PI);
+    arc.fill();arc.strokeStyle='#0b2838';arc.stroke();
+  }
+  clock.oninput=()=>solarStrip({...environment(),hour:+clock.value},+input[0].value);
+  clock.onchange=()=>{
+    if(typeof setEnvironment==='function')setEnvironment({hour:+clock.value});
+    else sync();
+  };
   const names = ['원본', 'A 하천 주변형', 'B 분산형', '내 배치'];
   const colors = ['#ffbf75','#6ff1d1','#89baff','#d8a7ff'];
   const rows = names.map((name,i) => {
@@ -8929,7 +9652,8 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
   map.visible = false;
   effects.add(map);
   const scopeControl=el('climateScope');
-  let active=false, view=0, results=[], forcing, rainInput=null, scope, atlas, sunlight=[];
+  let active=false, view=0, results=[], forcing, rainInput=null, scope, atlas;
+  let tMin=28,tSpan=6,rainKey='',solarTimer;
   let probe=-1, meshScope='', rainJob=null, stormCache=null, sliderTimer;
   const core=()=>scope==='core';
   const area=v=>Math.round(v).toLocaleString('ko-KR');
@@ -8989,7 +9713,7 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
     for(let i=0;i<atlas.cells.length;i++){
       const delta=state.temperature[i]-results[0].temperature[i];
       const vacant=view===1&&state.vegetation[i]<0;
-      const p=view===0?(state.temperature[i]-28)/6:
+      const p=view===0?(state.temperature[i]-tMin)/tSpan:
               view===1?state.vegetation[i]/25:2+2*Math.sign(delta)*Math.sqrt(Math.abs(delta)/10);
       const fraction=Math.min(palette.length-1,Math.max(0,p));
       const index=Math.min(palette.length-2,Math.floor(fraction));
@@ -9041,6 +9765,8 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
       lines.push('원본 '+a.toFixed(2)+' → '+b.toFixed(2)+'°C ('+signed(b-a)+')');
       lines.push('수분 '+state.soil[probe].toFixed(2)+' mm · 표고 '+c.elevation_m.toFixed(1)+' m');
       if(f>0)lines.push('추가 녹지 '+area(f*atlas.dx**2)+' m²');
+      const garden=state.roof[probe],wall=state.wall[probe];
+      if(garden>0||wall>0)lines.push('옥상 '+area(garden*atlas.dx**2)+' · 벽면 '+area(wall*atlas.dx**2)+' m²');
     }
     point.textContent=lines.join('\n');
   }
@@ -9071,6 +9797,14 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
   }
   function report(){
     const state=results[layout], veg=view===1;
+    const env=forcing.env;
+    const meanSun=state.meanSun;
+    clock.value=env.hour;solarStrip(env,forcing.minutes);
+    el('climatePeriod').textContent=fmtClock(env.hour-forcing.minutes/60)+'–'+fmtClock(env.hour)+' 평균 '+Math.round(meanSun)+' W/m²';
+    tSpan=meanSun<35?.5:Math.max(1,Math.ceil(meanSun/140));
+    tMin=meanSun<35?Math.floor(env.air)-2:Math.floor(env.air)-(meanSun<300?1:0);
+    scales[0]=Array.from({length:7},(_,i)=>(tMin+i*tSpan)+(i===6?'°C':''));
+    names[3]=typeof planLabel==='function'?planLabel():'내 배치';
     for(const [i,id] of ['climateTempMap','climateVegMap','climateDiffMap'].entries()){
       el(id).setAttribute('aria-pressed',String(i===view));
     }
@@ -9078,7 +9812,8 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
     el('climateScale').innerHTML=scales[view].map(s=>'<span>'+s+'</span>').join('');
     el('climateMapNote').textContent=veg?'회색은 식생 평가 대상에서 제외한 땅입니다.':
       view===2?(layout?'파랑은 원본보다 낮고 빨강은 높습니다. 0.005°C 미만의 차이는 숨깁니다.':'다른 배치를 선택해 원본과 비교하세요.'):
-      core()?'기온과 시작 지표 온도는 28°C입니다.':'지표 온도에 경사와 건물 그늘을 반영합니다.';
+      meanSun<1?'밤에는 하늘로 빠져나가는 열과 구름의 영향을 반영합니다.':
+      '경사와 시간에 따른 지형·건물 그늘을 반영합니다.';
     el('climateTitle').textContent=veg?'식생 적합도 비교':'평균 지표 온도';
     el('climateUnits').textContent=veg?'점 · ha':'°C';
     el('climateFirst').textContent=veg?'평균 점수':'도시';
@@ -9086,6 +9821,7 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
     rows.forEach((row,i)=>{
       const s=results[i];
       row.setAttribute('aria-pressed',String(i===layout));
+      row.children[0].textContent=names[i];
       row.children[1].textContent=veg?s.vegetationMean.toFixed(1):s.urbanMean.toFixed(2);
       row.children[2].textContent=veg?(s.suitableArea/10000).toFixed(2):(core()?s.homeMean:s.landMean).toFixed(2);
     });
@@ -9098,6 +9834,9 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
     el('climateDelta').textContent=names[layout]+' · '+(veg
       ? '평가 면적 '+(state.vegetatedArea/10000).toFixed(2)+' ha · 증발산 '+area(state.evaporation)+' m³'
       : '도시 최고 '+state.urbanMax.toFixed(2)+'°C'+(layout?' · '+delta:''));
+    const gardens=el('climateGarden');
+    gardens.hidden=state.roofArea+state.wallArea<.01;
+    gardens.textContent='옥상 '+area(state.roofArea)+' m² · 벽면 '+area(state.wallArea)+' m²';
     paint(state);
     syncCell();
     repaint(false);
@@ -9111,7 +9850,11 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
     const options={dx:atlas.dx,minutes:+get('Minutes'),rate:+get('Rain'),
       boundary:get('Boundary'),greenEffect:get('Effect'),drainage:+get('Drainage'),
       clogging:+get('Clogging'),evaporation:+get('Evap')};
+    const {species,height,density,roof,wall}=environment();
+    options.planting={species,height,density,roof,wall};
     const key=JSON.stringify(options);
+    if(key!==rainKey)stopRain();
+    rainKey=key;
     const label=options.rate+' mm/h · '+options.minutes+'분 · 이후 30분';
     if(stormCache?.key===key)return stormCache;
     if(!link.checked||rainJob)return {label};
@@ -9155,14 +9898,20 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
       stopRain();
       if(scope!==scopeControl.value)link.checked=false;
       scope=scopeControl.value;
-      atlas=core()?{cells,dx:20,side:32}:wideData(scope);
-      results=[];sunlight=[];rainInput=null;
+      atlas=core()?{cells,x:0,y:0,dx:20,side:32,buildingsByPlan:
+        typeof buildingPlans==='function'?[0,1,2,3].map(i=>buildingPlans(i).buildings):undefined
+      }:wideData(scope);
+      results=[];rainInput=null;
       probe=-1;line.visible=false;
       geometry();
     }
     map.visible=core();
     wide.visible=!core();
-    const [minutes,sun,water]=input.map(i=>Number(i.value));
+    const [minutes,,water]=input.map(i=>Number(i.value));
+    const env=environment(), sun=Math.round(solarPosition(env).irradiance);
+    const envKey=JSON.stringify(env);
+    input[1].value=env.autoSun?sun:env.solar;
+    input[1].title='직접 움직이면 자동 일사가 수동으로 전환됩니다.';
     if(!link.checked)stopRain();
     const rain=core()?getInfiltration():wideRain();
     link.disabled=!rain;
@@ -9173,15 +9922,14 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
       rain?(linked?'적용 중 · ':'')+rain.label:'강우·침수 계산을 마치면 연결할 수 있습니다.';
     el('climateCSV').disabled=!!rainJob;
     el('climateTimeText').textContent=minutes+'분';
-    el('climateSunText').textContent=sun+' W/m²';
+    el('climateSunText').textContent=(env.autoSun?'자동 ':sun===0&&env.solar?'야간 ':'')+sun+' W/m²';
     el('climateWaterText').textContent=water+'%';
-    if(!forcing||forcing.minutes!==minutes||forcing.sun!==sun||forcing.water!==water||
+    if(!forcing||forcing.minutes!==minutes||forcing.envKey!==envKey||forcing.water!==water||
        linked?.byLayout.some((a,i)=>a!==rainInput?.byLayout[i])||(!linked&&rainInput))results=[];
-    forcing={minutes,sun,water};
+    forcing={minutes,sun,water,env,envKey};
     rainInput=linked;
     for(let i=0;i<4;i++){
-      if(!core())sunlight[i]??=climateSunlight(atlas,i);
-      results[i]??=computeClimate(atlas.cells,i,{...forcing,dx:atlas.dx,exposure:sunlight[i],infiltration:linked?.byLayout[i]});
+      results[i]??=climateTrial(atlas,i,env,{minutes,water,infiltration:linked?.byLayout[i]});
     }
     report();
   }
@@ -9195,7 +9943,10 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
     if(!core())header.push('격자 간격(m)','동쪽 위치(m)','북쪽 위치(m)','표고(m)','추가 녹지(m²)','식생 면적(m²)',
       '지형 및 건물 일사 보정비','원본 지표 온도(°C)','원본과 차이(°C)','강우 강도(mm/h)','강우 시간(분)',
       '관거 통수능(%)','빗물받이 막힘률(%)','지표 경계','녹지 효과','증발 설정(mm/h)');
+    header.push('계절 기준일(연중 일수)','태양시 종료 시각','위도(도)','기온(°C)','운량 비율','일사 설정','입력 일사량(W/m²)',
+      '실험 평균 일사량(W/m²)','수종 가정','수고(m)','식재 밀도 배수','옥상 녹화(m²)','벽면 녹화(m²)');
     const lines=[header.join(',')];
+    const env=forcing.env;
     results.forEach((s,m)=>atlas.cells.forEach((c,i)=>{
       if(wet(c))return;
       const row=[names[m],forcing.minutes,forcing.sun,forcing.water,rainInput?'예':'아니오',
@@ -9205,10 +9956,14 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
       if(!core()){
         const {dx,x,y,side}=atlas;
         row.push(dx,x+dx*(i%side+.5),y+dx*(Math.floor(i/side)+.5),c.elevation_m,
-          s.converted[i]*dx*dx,s.leafCover[i]*dx*dx,sunlight[m][i],results[0].temperature[i],
+          s.converted[i]*dx*dx,s.leafCover[i]*dx*dx,s.exposure[i],results[0].temperature[i],
           s.temperature[i]-results[0].temperature[i],spec?.rate,spec?.minutes,spec?.drainage,
           spec?.clogging,spec?.boundary,spec?.greenEffect,spec?.evaporation);
       }
+      const custom=m===3&&s.converted[i]>0;
+      row.push(env.day,fmtClock(env.hour),env.lat,env.air,env.cloud,env.autoSun?'자동':'수동',env.autoSun?'':env.solar,
+        s.meanSun,custom?env.species:'',custom?env.height:'',custom?env.density:'',
+        s.roof[i]*atlas.dx**2,s.wall[i]*atlas.dx**2);
       lines.push(row.join(','));
     }));
     const a=document.createElement('a');
@@ -9227,6 +9982,22 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
     };
     i.onchange=sync;
   }
+  function manualSun(){
+    clearTimeout(solarTimer);
+    if(typeof setEnvironment==='function')setEnvironment({solar:+input[1].value,autoSun:false});
+    else sync();
+  }
+  input[1].oninput=()=>{
+    el('climateSunText').textContent=input[1].value+' W/m²';
+    clearTimeout(solarTimer);
+    solarTimer=setTimeout(manualSun,150);
+  };
+  input[1].onchange=manualSun;
+  window.addEventListener('env-change',()=>{
+    clearTimeout(solarTimer);
+    if(active)sync();
+    else forcing=null;
+  });
   link.onchange=sync;
   ['climateTempMap','climateVegMap','climateDiffMap'].forEach((id,i)=>{
     el(id).onclick=()=>{view=i;sync();};
@@ -9249,7 +10020,7 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
       sync();
     }else{
       stopRain();
-      clearTimeout(sliderTimer);
+      clearTimeout(sliderTimer);clearTimeout(solarTimer);
       map.visible=wide.visible=false;
       el('climateMethod').close();
       syncCell();
@@ -9257,10 +10028,1299 @@ function createClimateController(effects, coast, repaint, choose, getInfiltratio
   }
   function invalidateLayout(){
     stopRain();
-    stormCache=atlas=null;
+    stormCache=atlas=forcing=null; results=[];
     sync();
   }
   return {setActive,sync,syncCell,inspect,invalidateLayout};
+}
+
+// Session settings. Only hand-painted plots are persisted by design.js.
+const experiment={hour:14,day:180,lat:37.5,air:28,cloud:0,solar:800,autoSun:false,roof:0,wall:0,species:'broadleaf',height:10,density:1};
+let activeProposal=1,retrofitScale=1;
+const proposalNames=['원본','내 배치','예산 AI','예산 무시 AI'];
+function planLabel(){return proposalNames[activeProposal];}
+function envSettings(){
+  return {...experiment,roof:experiment.roof*retrofitScale,wall:experiment.wall*retrofitScale};
+}
+function setEnvironment(patch){
+  Object.assign(experiment,patch);
+  window.dispatchEvent(new Event('env-change'));
+}
+function refreshRoofAreas(buildings){
+  for(const c of cells)c.roofFraction=0;
+  for(const c of atlasBase)c.roofFraction=0;
+  for(const b of buildings){
+    const area=b.w*b.d;
+    if(b.cell>=0)cells[b.cell].roofFraction+=area/400;
+    const k=gridIndex(b.x,b.y,'region'),w=gridIndex(b.x,b.y,'city');
+    if(k>=0)atlasBase[k].roofFraction+=area/400;
+    if(w>=0)atlasBase[NMAP+w].roofFraction+=area/6400;
+  }
+}
+
+// Solar direction is ENU. Scene geometry uses (east,up,-north), with metres
+// as world units. All design and environment changes share uniform objects.
+const cityRadiance={
+  uSolarDir:{value:new THREE.Vector3(-.65,.74,.18).normalize()},
+  uLightDay:{value:1},uTwilight:{value:0},uLights:{value:0},uWet:{value:0},
+  uSkyTint:{value:new THREE.Color(0xfff2e2)},
+  uWallFraction:{value:0},uRoofFraction:{value:0}
+};
+
+function createDaylight(scene,effects,city,coast,sun,skyLight,renderer,traffic){
+  const uniforms=cityRadiance;
+  const {clamp,smoothstep}=THREE.MathUtils;
+  const weather=coast.uniforms.uCloudCover;
+  let active=false,solarKey='';
+  // A single static pool of lamp sprites and one moving pool attached to
+  // the traffic scene avoid thousands of shadow lights on integrated GPUs.
+  const lampPositions=[],lampColours=[];
+  const colors=[[1,.632,.305],[1,.777,.49],[.74,.872,1],[1,.89,.722]];
+  for(const e of city.graph.edges){
+    const p=city.graph.nodes[e.a];
+    if(e.width<8&&!e.bridge)continue;
+    const end=city.graph.nodes[e.b];
+    const viaduct=e.bridge||p.z-p.base>1.5||end.z-end.base>1.5;
+    const step=viaduct?3:2;
+    if(Math.round(e.along/e.len)%step!==0||p.arms.length>=3)continue;
+    const r=e.width*.5,sidewalk=e.width<7?.29:e.width<11?1.35:1.92;
+    const offset=(r+(viaduct?sidewalk*.8:sidewalk*.53-.57))*(Math.sin(p.x+p.y)>0?-1:1);
+    const rise=viaduct?1.2:e.width>=12?8.5:6.3;
+    lampPositions.push(p.x-Math.sin(e.angle)*offset,p.z+rise,-p.y-Math.cos(e.angle)*offset);
+    lampColours.push(...colors[viaduct?2:e.width>=12?3:e.a%2]);
+  }
+  function points(parent,name,positions,colors,scale) {
+    const geo=new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+    geo.setAttribute('lampColor',new THREE.Float32BufferAttribute(colors,3));
+    const material=new THREE.ShaderMaterial({
+      uniforms:{uLights:uniforms.uLights,uScale:{value:scale}},
+      transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+      vertexShader:`
+        attribute vec3 lampColor;
+        varying vec3 tint;
+        varying float glow;
+        uniform float uLights,uScale;
+        void main(){
+          vec4 mv=modelViewMatrix*vec4(position,1.);
+          gl_Position=projectionMatrix*mv;
+          float d=max(.08,-mv.z);
+          gl_PointSize=clamp(uScale*(2000./(d+2.)+4.),2.,108.);
+          glow=uLights*(.62+.38*smoothstep(30.,160.,d))*(1.-smoothstep(3700.,13000.,d));
+          tint=lampColor;
+        }`,
+      fragmentShader:`
+        varying vec3 tint;
+        varying float glow;
+        void main(){
+          vec2 uv=gl_PointCoord*2.-1.;
+          float d=dot(uv,uv);
+          float a=exp(-4.8*d)*.34+exp(-51.*d)*.92+exp(-255.*d);
+          if(d>1.)discard;
+          gl_FragColor=vec4(tint,clamp(a*glow,0.,1.));
+          #include <colorspace_fragment>
+        }`
+    });
+    const result=new THREE.Points(geo,material);
+    result.frustumCulled=false;result.name=name;
+    parent.add(result);
+    return result;
+  }
+  const lamps=points(scene,'Streetlight lenses',lampPositions,lampColours,1.15);
+  const roadMats=new Set();
+  for(const mesh of scene.children)if(mesh.geometry?.attributes.roadData)
+    roadMats.add(mesh.material);
+  for(const mat of roadMats){
+    const original=mat.onBeforeCompile;
+    mat.onBeforeCompile=function(shader,context){
+      original.call(this,shader,context);
+      Object.assign(shader.uniforms,uniforms);
+      shader.fragmentShader='uniform float uLights,uLightDay,uWet; uniform vec3 uSolarDir;\n'+shader.fragmentShader.replace(
+        '#include <emissivemap_fragment>',`
+          #include <emissivemap_fragment>
+          float arc=abs(fract(road.x/38.+.5)-.5)*38.;
+          float lateral=abs(road.y)-road.z*.43;
+          float pool=exp(-.011*arc*arc-.020*lateral*lateral);
+          if(road.w>2.5)pool=.42;
+          vec3 sodium=mix(vec3(1.,.507,.20),vec3(.80,.86,1.),step(11.,road.z));
+          totalEmissiveRadiance+=uLights*sodium*(.04+.74*pool)*(vec3(.011,.009,.006)+diffuseColor.rgb*.79);
+          // During rainfall shallow surface water darkens the asphalt.
+          // View-dependent glints pick out wet wheel paths and lamp pools.
+          if(uWet>.01 && (road.w<1.5||road.w>2.5)){
+            vec3 viewer=normalize(vViewPosition);
+            vec3 mirror=inverseTransformDirection(reflect(-viewer,normal),viewMatrix);
+            float sheen=pow(1.-clamp(dot(viewer,normal),.0,1.),3.);
+            float film=uWet*smoothstep(.3,.69,grit.r*.53+broad*.47);
+            float shine=pow(max(.0,dot(uSolarDir,mirror)),68.);
+            vec3 source=vec3(.28,.38,.46)*uLightDay+uLights*sodium*pool*.9;
+            diffuseColor.rgb*=1.-uWet*.16-film*.34;
+            totalEmissiveRadiance+=film*(source*(.03+.32*sheen)+vec3(.19)*shine*uLightDay);
+          }
+        `);
+    };
+    mat.needsUpdate=true;
+  }
+  const fleet=[],finish=new Set();
+  const trafficGroup=traffic?.group||effects.getObjectByName('Street traffic');
+  for(const mesh of trafficGroup?.children||[]){
+    if(!mesh.geometry?.attributes.finish)continue;
+    finish.add(mesh.material);
+    if(mesh.name.includes('signals'))continue;
+    const length=mesh.name.startsWith('SUVs')?4.78:mesh.name.startsWith('Vans')?5.22:
+      mesh.name.startsWith('Box')?6.66:mesh.name.startsWith('City')?9.3:4.54;
+    const lateral=length>6?.88:length>5?.73:.665;
+    fleet.push({mesh,length,lateral,near:!mesh.name.endsWith(' distant')});
+  }
+  for(const mat of finish){
+    Object.assign(mat.uniforms,uniforms);
+    const pre='uniform vec3 uSolarDir; uniform float uLightDay,uLights;\n';
+    mat.vertexShader=pre+mat.vertexShader.replace('normalize(vec3(-.728,.648,-.226))','uSolarDir')
+      .replace('if(kind==2.) c=', 'c*=mix(vec3(.14,.19,.31),vec3(1.),uLightDay); if(kind==2.) c=')
+      .replace('diffuse=mix(vec3(.296,.521,.738),','diffuse=mix(mix(vec3(.004,.011,.032),vec3(.296,.521,.738),uLightDay),');
+    mat.fragmentShader=pre+mat.fragmentShader.replace('normalize(vec3(-.728,.648,-.226))','uSolarDir')
+      .replace('c*=1.-weather*.22;','c*=mix(vec3(.17,.218,.35),vec3(1.),uLightDay)*(1.-weather*.22);');
+    mat.needsUpdate=true;
+  }
+  const capacity=traffic?.count||3000;
+  const moving=points(effects,'Moving vehicle lights',new Float32Array(capacity*12),new Float32Array(capacity*12),.75);
+  const pos=moving.geometry.attributes.position,col=moving.geometry.attributes.lampColor;
+  // Short headlight projections are aligned with the same graded road
+  // tangent as the car. Skip far cars to minimise overdraw from orbit.
+  const lane=new THREE.PlaneGeometry(1,1);
+  lane.rotateX(-Math.PI*.5);
+  const beams=new THREE.InstancedMesh(lane,new THREE.ShaderMaterial({
+    uniforms:{uLights:uniforms.uLights},
+    transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,
+    vertexShader:`
+      varying vec2 v;
+      void main(){
+        v=uv;
+        gl_Position=projectionMatrix*modelViewMatrix*instanceMatrix*vec4(position,1.);
+      }`,
+    fragmentShader:`
+      varying vec2 v;
+      uniform float uLights;
+      void main(){
+        float l=smoothstep(.01,.13,v.x)*(1.-smoothstep(.17,.99,v.x));
+        float d=(abs(v.y-.5)-.091)/(.08+v.x*.41);
+        float beam=exp(-2.3*d*d)*l*(1.-smoothstep(.31,.50,abs(v.y-.5)));
+        gl_FragColor=vec4(.93,.941,1.,beam*uLights*.27);
+        #include <colorspace_fragment>
+      }`
+  }),capacity);
+  beams.count=0;beams.frustumCulled=false;beams.name='Low beams';effects.add(beams);
+  const tmp=new THREE.Matrix4(),scale=new THREE.Vector3(12,1,7);
+  function animate(){
+    const show=active&&!!trafficGroup?.visible;
+    moving.visible=beams.visible=show;
+    if(!show)return;
+    let count=0;
+    beams.count=0;
+    for(const {mesh,length,lateral,near} of fleet){
+      if(!mesh.visible)continue;
+      const m=mesh.instanceMatrix.array;
+      for(let i=0;i<mesh.count&&count<capacity*4;i++){
+        const k=16*i,x=m[k+12],h=m[k+13],z=m[k+14],offset=.506*length;
+        const brake=mesh.geometry.attributes.status.array[2*i]>.5;
+        for(let side=near?-1:0;side<=1;side+=2){
+          const u=x+m[k+8]*lateral*side,v=z+m[k+10]*lateral*side;
+          pos.setXYZ(count,u+m[k]*offset,h+.58+m[k+1]*offset,v+m[k+2]*offset);
+          col.setXYZ(count++,.91,.944,1.);
+          pos.setXYZ(count,u-m[k]*offset,h+.65-m[k+1]*offset,v-m[k+2]*offset);
+          col.setXYZ(count++,brake?1.:.49,.004,.001);
+        }
+        if(!near)continue;
+        tmp.fromArray(m,k);
+        tmp.setPosition(x+m[k]*(offset+5.6),h+.046+m[k+1]*(offset+5.6),z+m[k+2]*(offset+5.6));
+        tmp.scale(scale);
+        beams.setMatrixAt(beams.count++,tmp);
+      }
+    }
+    moving.geometry.setDrawRange(0,count);
+    pos.needsUpdate=col.needsUpdate=beams.instanceMatrix.needsUpdate=true;
+  }
+  function sync(settings,mode,analysis=false,cloudCover=0){
+    const sunPos=solarPosition(settings);
+    const day=analysis?1:smoothstep(sunPos.elevation,-7,14);
+    const cloud=clamp(Math.max(settings.cloud||0,cloudCover||0),0,1);
+    const dawn=analysis?0:(1-smoothstep(Math.abs(sunPos.elevation-2),0,18))*(1-cloud*.73);
+    const lights=analysis?0:1-smoothstep(sunPos.elevation,-3,11);
+    const strength=smoothstep(sunPos.elevation,-2,28);
+    const direction=uniforms.uSolarDir.value;
+    direction.set(sunPos.x,sunPos.z,-sunPos.y).normalize();
+    uniforms.uLightDay.value=day;
+    uniforms.uTwilight.value=dawn;
+    uniforms.uLights.value=lights;
+    uniforms.uWet.value=analysis?0:smoothstep(cloudCover||0,.22,.92);
+    uniforms.uSkyTint.value.setHex(0xfff2df).lerp(new THREE.Color(0xff985a),dawn);
+    const roof=mode===3?clamp(settings.roof||0,0,1):0;
+    const wall=mode===3?clamp(settings.wall||0,0,1):0;
+    uniforms.uRoofFraction.value=roof;
+    uniforms.uWallFraction.value=wall;
+    city.architecture.greenery(roof,wall,analysis);
+    weather.value=cloud;
+    lamps.visible=active=lights>.01;
+    if(!active)moving.visible=beams.visible=false;
+    const dir=analysis?new THREE.Vector3(-.68,.72,.33).normalize():direction.clone();
+    if(!analysis&&sunPos.elevation<0)dir.negate();
+    dir.y=Math.max(dir.y,.085);dir.normalize();
+    sun.position.copy(sun.target.position).addScaledVector(dir,1285);
+    sun.color.copy(uniforms.uSkyTint.value).lerp(new THREE.Color(0xd6e2ef),cloud);
+    if(!analysis&&sunPos.elevation<0)sun.color.setHex(0x859fda);
+    const sunlight=settings.autoSun?1:Math.sqrt(clamp((sunPos.irradiance??800)/800,0,1.25));
+    sun.intensity=analysis?1.99:(.135+(3.29*strength+dawn*day)*sunlight)*(1-.82*cloud);
+    skyLight.intensity=analysis?1.62:.23+day*(.86+cloud*.47);
+    skyLight.color.setHex(0x9ab7e7).lerp(new THREE.Color(0xd9edff),day);
+    skyLight.groundColor.setHex(0x665989).lerp(new THREE.Color(0x8ea5b3),day);
+    scene.fog.color.setHex(0x132744).lerp(new THREE.Color(0x8ebde1),day)
+      .lerp(new THREE.Color(0xf99877),dawn*.55).lerp(new THREE.Color(0x93a7bb),cloud*day);
+    scene.background?.isColor&&scene.background.copy(scene.fog.color);
+    const key=[dir.x.toFixed(2),dir.y.toFixed(2),dir.z.toFixed(2),analysis].join('/');
+    if(key!==solarKey){
+      coast.shadowDirection(dir);
+      renderer.shadowMap.needsUpdate=true;
+      solarKey=key;
+    }
+  }
+  return {sync,animate};
+}
+
+// ASOS clock values are KST wall-clock times. Use UTC arithmetic only for day numbering.
+function kmaHour(raw) {
+  const m=String(raw??'').trim().match(/^(?:(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})[ T]+(\d{1,2})(?::00(?::00)?)?|(\d{4})(\d{2})(\d{2})(\d{2})(?:00)?)$/);
+  if(!m)return;
+  const [year,month,date,hour]=(m[1]?m.slice(1,5):m.slice(5)).map(Number);
+  const utc=Date.UTC(year,month-1,date,hour), d=new Date(utc);
+  if(year<1900||hour>23||d.getUTCMonth()!==month-1||d.getUTCDate()!==date)return;
+  return {hour,day:Math.floor((utc-Date.UTC(year,0,1))/86400000)+1,
+          time:d.toISOString().slice(0,16).replace('T',' ')};
+}
+function kmaRecord(input,source='ASOS',note='') {
+  if(!input||typeof input!=='object')return;
+  const row=Object.create(null);
+  for(const [key,value] of Object.entries(input)){
+    const name=key.toLowerCase().replace(/\s+/g,'').replace(/\([^)]*\)/g,'');
+    row[name]=String(value??'').trim();
+  }
+  const tm=kmaHour(row.tm??row.일시);
+  if(!tm)return;
+  function number(code,ko,min,max,str=row[code]??row[ko]){
+    const qc=row[code+'qcflag']??row[code+'qcflg']??row[ko+'qc플래그'];
+    if(qc&&Number(qc)!==0)return;
+    if(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(str))return;
+    const n=Number(str);
+    if(n>=min&&n<=max)return n;
+  }
+  const station=number('stnid','지점',1,999);
+  const bases={108:['서울',37.57],133:['대전',36.37],156:['광주',35.17]};
+  const name=(row.stnnm||row.지점명||'').replace(/[^가-힣a-zA-Z0-9 ._-]/g,'').trim().slice(0,32);
+  const base=bases[station]||(!station&&Object.values(bases).find(b=>b[0]===name));
+  const label=name||base?.[0]||(station?'지점 '+station:'관측지 미상');
+  const wd=(row.wd??row.풍향??'').toUpperCase();
+  const point='N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW 북 북북동 북동 동북동 동 동남동 남동 남남동 남 남남서 남서 서남서 서 서북서 북서 북북서'.split(' ').indexOf(wd);
+  const direction=number('wd','풍향',0,360,point>=0?String((point%16)*22.5||360):wd);
+  const speed=number('ws','풍속',0,120), cloud=number('dc10tca','전운량',0,10);
+  const air=number('ta','기온',-90,70), rate=number('rn','강수량',0,500);
+  const energy=number('icsr','일사',0,6);
+  // ASOS 0° denotes calm, 360° denotes north. Our bearing points downwind from east.
+  const bearing=direction&&speed!==0?(630-direction)%360:undefined;
+  if([air,rate,speed,bearing,cloud,energy].every(x=>x===undefined))return;
+  const title=label+' · '+tm.time;
+  const values={hour:tm.hour,day:tm.day,source:source+' '+title+' KST',autoSun:energy===undefined};
+  const summary=[],keep=[];
+  function put(key,value,caption,display) {
+    if(value===undefined){keep.push(caption);return;}
+    values[key]=value;
+    summary.push(caption+' '+display);
+  }
+  put('air',air,'기온',air+' °C');
+  put('rate',rate,'강수',rate+' mm/h');
+  put('speed',speed,'풍속',speed+' m/s');
+  if(speed!==0)put('bearing',bearing,'풍향',direction+'°에서');
+  put('cloud',cloud===undefined?undefined:cloud/10,'전운량',cloud+'/10');
+  const lat=number('lat','위도',-90,90)??base?.[1];
+  put('lat',lat,'위도',lat+'°');
+  if(energy===undefined)summary.push('일사량 자동 추정');
+  else{
+    // ASOS hourly incident energy (MJ/m²) → hourly average flux (W/m²).
+    values.solar=energy*1e6/3600;
+    summary.push('일사 '+Math.round(values.solar)+' W/m²');
+  }
+  let preview=summary.join(' · ');
+  if(note)preview+='. '+note;
+  if(keep.length)preview+='. '+keep.join('·')+' 자료가 없거나 유효하지 않아 현재 값을 유지합니다.';
+  return {values,title,preview};
+}
+
+// CSV supports quoted fields, escaped double quotes and multiline weather descriptions.
+function kmaCSV(text) {
+  const result=[],delimiter=text.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
+  let header,fields=[],field='',quoted=false;
+  for(let i=0;i<=text.length;i++){
+    const c=text[i]??'\n';
+    if(c==='"'){
+      if(quoted&&text[i+1]==='"'){field+='"';i++;}
+      else quoted=!quoted;
+    }else if(!quoted&&(c===delimiter||c==='\r'||c==='\n')){
+      fields.push(field);field='';
+      if(c===delimiter)continue;
+      if(!header&&fields.length>1)header=fields;
+      else if(header&&fields.length===header.length){
+        const record=kmaRecord(Object.fromEntries(header.map((key,index)=>[key,fields[index]])));
+        if(record)result.push(record);
+      }
+      fields=[];
+      if(c==='\r'&&text[i+1]==='\n')i++;
+    }else field+=c;
+  }
+  if(quoted)throw Error('CSV');
+  return result;
+}
+function kmaJSON(data) {
+  const status=data?.response?.header?.resultCode;
+  if(status!=null&&Number(status)!==0)throw Error('ASOS');
+  const rows=data?.response?.body?.items?.item??data?.items?.item??data?.items??data;
+  return (Array.isArray(rows)?rows:[rows]).map(r=>kmaRecord(r)).filter(Boolean);
+}
+function kmaParse(bytes) {
+  let text;
+  try{text=new TextDecoder('utf-8',{fatal:true}).decode(bytes);}
+  catch{text=new TextDecoder('euc-kr',{fatal:true}).decode(bytes);}
+  text=text.trim();
+  return /^[\[{]/.test(text)?kmaJSON(JSON.parse(text)):kmaCSV(text);
+}
+function kmaExamples(){
+  return [
+    kmaRecord({tm:'2025071711',stnId:156,ta:24.5,dc10Tca:10,wd:'서남서',ws:3,rn:60},'날씨누리','일 누적 강수량이 16.5에서 76.5 mm로 늘었습니다'),
+    kmaRecord({tm:'2025071711',stnId:133,ta:22,dc10Tca:10,wd:'남동',ws:3,rn:33.2},'날씨누리','일 누적 강수량이 89.3에서 122.5 mm로 늘었습니다'),
+    kmaRecord({tm:'2025072614',stnId:108,ta:35.5,dc10Tca:3,wd:'북동',ws:2.2,rn:0},'날씨누리','강수 기록이 비어 있어 0 mm/h로 가정했습니다')
+  ];
+}
+function kmaYesterday(timestamp=Date.now()){
+  return new Date(timestamp+(9-24)*3600000).toISOString().slice(0,10);
+}
+async function kmaRequest(key,date,station){
+  const tm=kmaHour(date+' 00');
+  if(!key.trim()||!tm||tm.time.slice(0,10)!==date||date>kmaYesterday()||!/^\d{1,3}$/.test(station)||+station<1)throw Error('ASOS');
+  const day=date.replace(/-/g,'');
+  const params=new URLSearchParams({
+    serviceKey:decodeURIComponent(key.trim()),pageNo:1,numOfRows:24,dataType:'JSON',
+    dataCd:'ASOS',dateCd:'HR',startDt:day,startHh:'00',endDt:day,endHh:'23',stnIds:station
+  });
+  const timeout=new AbortController(),tick=setTimeout(()=>timeout.abort(),15000);
+  try{
+    const response=await fetch('https://apis.data.go.kr/1360000/AsosHourlyInfoService/getWthrDataList?'+params,{
+      signal:timeout.signal,credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',redirect:'error'
+    });
+    if(!response.ok)throw Error('ASOS');
+    return kmaJSON(await response.json());
+  }catch{
+    // Never put the request URL or the provider's raw error into the UI or logs.
+    throw Error('ASOS');
+  }finally{clearTimeout(tick);}
+}
+
+function initWeather(apply){
+  const item=id=>document.getElementById('kma'+id);
+  const select=item('Select'),page=item('Page'),status=item('Status');
+  const examples=kmaExamples(),pageSize=168;
+  let loaded=[],current=[];
+  const option=(label,index)=>{
+    const opt=document.createElement('option');
+    opt.value=String(index);opt.textContent=label;
+    return opt;
+  };
+  function preview(){
+    item('Preview').textContent=current[+select.value].preview;
+  }
+  function showPage(){
+    const offset=(+page.value||0)*pageSize;
+    current=examples.concat(loaded.slice(offset,offset+pageSize));
+    select.replaceChildren(...current.map((row,i)=>option((i<examples.length?'예시 · ':'')+row.title,i)));
+    select.value=String(loaded.length?examples.length:0);
+    preview();
+  }
+  function replace(rows){
+    if(!rows.length)throw Error('ASOS');
+    loaded=rows;
+    page.replaceChildren();
+    for(let i=0;i<rows.length;i+=pageSize){
+      const end=Math.min(i+pageSize,rows.length);
+      page.appendChild(option((i+1)+'–'+end+' · '+rows[i].title,i/pageSize));
+    }
+    item('Pager').hidden=rows.length<=pageSize;
+    showPage();
+    status.textContent='관측값 '+rows.length+'개를 읽었습니다. 위 목록에서 시간을 고른 뒤 적용하세요.';
+  }
+  function busy(on){
+    item('File').disabled=item('Fetch').disabled=item('Apply').disabled=on;
+    if(on)status.textContent='관측값을 읽는 중입니다.';
+  }
+  select.onchange=preview;
+  page.onchange=showPage;
+  item('Apply').onclick=()=>{
+    const {values}=current[+select.value];
+    apply({...values});
+    status.textContent=values.source+' 적용 완료';
+  };
+  item('File').onchange=async()=>{
+    const file=item('File').files[0];
+    if(!file)return;
+    busy(true);
+    try{
+      if(file.size>20*1024*1024){
+        status.textContent='파일이 20 MB를 넘습니다. 조회 기간을 짧게 나눠서 불러오세요.';
+        return;
+      }
+      replace(kmaParse(await file.arrayBuffer()));
+    }catch{
+      status.textContent='읽을 수 있는 관측값이 없습니다. ASOS 시간자료의 일시와 열 이름, 파일 형식을 확인하세요.';
+    }finally{item('File').value='';busy(false);}
+  };
+  item('Date').max=item('Date').value=kmaYesterday();
+  const forgetKey=()=>{item('Key').value='';};
+  item('Remote').ontoggle=()=>{if(!item('Remote').open)forgetKey();};
+  document.getElementById('lab')?.addEventListener('close',forgetKey);
+  document.defaultView?.addEventListener('pagehide',forgetKey);
+  item('Fetch').onclick=async()=>{
+    const key=item('Key').value,date=item('Date').value,station=item('Station').value;
+    item('Key').value='';
+    if(!key.trim()||!date||date>kmaYesterday()||!/^\d{1,3}$/.test(station)||+station<1){
+      status.textContent='지점 번호와 어제까지의 날짜, 인증키를 입력하세요.';
+      return;
+    }
+    busy(true);
+    try{replace(await kmaRequest(key,date,station));}
+    catch{
+      status.textContent='조회에 실패했습니다. 인증키와 지점·날짜를 확인하세요. 브라우저에서 요청이 차단되면 CSV를 불러오세요.';
+    }finally{busy(false);}
+  };
+  showPage();
+}
+
+// Vehicle-only PM2.5 increment, in µg/m³. Coefficients are illustrative
+// scenario parameters, not calibrated emissions or regulatory measurements.
+// Pure, including when serialized by the design comparison worker.
+function simulateAir(grid,flow,vehicles,mode,env={},options={}) {
+  const {side:n,dx,x:x0,y:y0,cells}=grid,N=n*n;
+  const {speed=6,rain=0,minutes=10,load=100,record=false}=options;
+  if(!Number.isInteger(n)||n<2||!Number.isFinite(dx)||dx<1||
+      cells.length!==N||flow.u.length!==N||flow.v.length!==N||
+      ![speed,rain,minutes,load].every(v=>Number.isFinite(v)&&v>=0)||
+      speed>120||rain>1500||minutes>120||load>1000)throw Error('배출·바람 조건을 확인하세요.');
+  const array=()=>new Float64Array(N);
+  const source=array(),canopy=array(),added=array(),tag=['','green_a','green_b','green_custom'][mode];
+  const H=18,volume=dx*dx*H,D=6; // fixed mixing depth [m], lateral diffusivity [m²/s]
+  const perMetre=[12,15,18,48,74]; // µg/m by vehicle type, plus 2 m/s equivalent idling contribution
+  let cars=0,emissionRate=0;
+  for(const car of vehicles){
+    const i=Math.floor((car.x-x0)/dx),j=Math.floor((car.y-y0)/dx);
+    if(i<0||j<0||i>=n||j>=n||!Number.isFinite(i+j+car.speed))continue;
+    const rate=(perMetre[car.type]||perMetre[0])*(2+Math.max(0,car.speed))*load/100;
+    cars++;emissionRate+=rate;source[j*n+i]+=rate;
+  }
+  const clip=x=>Math.max(0,Math.min(1,x||0));
+  const leaf=mode===3?({pine:1.17,shrub:.65,broadleaf:1}[env.species]||1)*
+    Math.min(2.4,Math.max(0,env.density??1))*Math.sqrt(Math.max(.15,Math.min(3,(env.height??10)/10))):1;
+  if(mode===3&&(env.roof||env.wall))for(const b of grid.buildingsByPlan?.[mode]||grid.buildings||[]){
+    const i=Math.floor((b.x-x0)/dx),j=Math.floor((b.y-y0)/dx);
+    if(i>=0&&j>=0&&i<n&&j<n){
+      // Exposed area projected into the model's mixed layer.
+      const roof=b.w*b.d*clip(env.roof)*Math.min(1,H/Math.max(1,b.h));
+      const wall=2*(b.w+b.d)*Math.min(H,b.h)*clip(env.wall);
+      added[i+n*j]+=(roof+.45*wall)/(dx*dx);
+    }
+  }
+  const east=array(),west=array(),north=array(),south=array(),loss=array(),remain=array(),edge=array();
+  const wet=.00018*Math.sqrt(rain),diff=D/(dx*dx),adv=speed/dx;
+  const urban=[];
+  let worst=0;
+  // Shared face velocity gives the same flux out of one cell and into
+  // its neighbour. Exterior inflow contains zero local PM increment.
+  for(let k=0;k<N;k++){
+    const i=k%n, j=(k/n)|0, c=cells[k],a=flow.u[k],b=flow.v[k];
+    if(c.land_type==='urban')urban.push(k);
+    let base=c.land_type==='forest'?1:c.land_type==='crop'?.24:c.land_type==='grass'?.28:.04;
+    const f=clip(c[tag]);
+    canopy[k]=base*(1-f)+f*leaf+Math.min(1.5,added[k]);
+    loss[k]=(.0007+.009*canopy[k])/H+wet;
+    east[k]=diff+adv*Math.max(0,i+1<n?.5*(a+flow.u[k+1]):a);
+    west[k]=diff+adv*Math.max(0,i>0?-.5*(a+flow.u[k-1]):-a);
+    north[k]=diff+adv*Math.max(0,j+1<n?.5*(b+flow.v[k+n]):b);
+    south[k]=diff+adv*Math.max(0,j>0?-.5*(b+flow.v[k-n]):-b);
+    edge[k]=(i===0?west[k]:i===n-1?east[k]:0)+(j===0?south[k]:j===n-1?north[k]:0);
+    remain[k]=east[k]+west[k]+north[k]+south[k]+loss[k];
+    worst=Math.max(worst,remain[k]);
+  }
+  if(!Number.isFinite(worst))throw Error('풍속에 유효하지 않은 값이 있습니다.');
+  const duration=minutes*60;
+  const chunks=Math.max(1,Math.ceil(minutes));
+  const steps=Math.max(1,Math.ceil(worst*duration/(.9*chunks)));
+  const dt=duration/(chunks*steps);
+  for(let k=0;k<N;k++){
+    east[k]*=dt;west[k]*=dt;north[k]*=dt;south[k]*=dt;remain[k]=1-remain[k]*dt;
+    loss[k]*=dt;edge[k]*=dt;
+  }
+  let mass=array(),next=array(),removed=0,escaped=0;
+  const frames=[];
+  function frame(time){
+    let mean=0,peak=0,inAir=0;
+    const field=array();
+    for(let k=0;k<N;k++){field[k]=mass[k]/volume;inAir+=mass[k];}
+    for(const k of urban){mean+=field[k];peak=Math.max(peak,field[k]);}
+    const emitted=emissionRate*time,residual=emitted-removed-escaped-inAir;
+    if(!Number.isFinite(residual)||Math.abs(residual)>Math.max(1e-7,emitted*1e-8))throw Error('입자 질량 수지 오류');
+    return {field,mean:mean/(urban.length||1),peak,count:urban.length,emitted,removed,escaped,inAir,residual};
+  }
+  if(record)frames.push(frame(0));
+  for(let t=0;t<chunks;t++){
+    for(let step=0;step<steps;step++){
+      for(let k=0;k<N;k++){
+        const m=mass[k],i=k%n;
+        let value=m*remain[k]+source[k]*dt;
+        if(i)value+=east[k-1]*mass[k-1];
+        if(i+1<n)value+=west[k+1]*mass[k+1];
+        if(k>=n)value+=north[k-n]*mass[k-n];
+        if(k<N-n)value+=south[k+n]*mass[k+n];
+        next[k]=value;
+        removed+=loss[k]*m;escaped+=edge[k]*m;
+      }
+      const tmp=next;next=mass;mass=tmp;
+    }
+    if(record)frames.push(frame((t+1)*duration/chunks));
+  }
+  return {...(record?frames[frames.length-1]:frame(duration)),cars,emissionRate,source,frames};
+}
+
+
+// The same stationary traffic snapshot and initial conditions are used
+// across all four layout slots, including a preview of a proposed design.
+function airRunPlan({grid,vehicles,env,options},mode){
+  const wind=solveWideWind(grid,options.direction,grid.buildingsByPlan[mode],mode,env);
+  const out=simulateAir(grid,wind,vehicles,mode,env,options);
+  return {...out,u:wind.u,v:wind.v};
+}
+function runAirWorker({data}){
+  for(let m=0;m<4;m++){
+    const r=airRunPlan(data,m);
+    postMessage(r,[r.u.buffer,r.v.buffer,r.source.buffer,...r.frames.map(f=>f.field.buffer)]);
+  }
+  close();
+}
+
+function createAirController(effects,coast,repaint,choose,city,traffic){
+  const item=id=>el('air'+id), names=()=>['원본','A 하천형','B 분산형',typeof planLabel==='function'?planLabel():'내 배치'];
+  let active=false,changed=0,stamp='',meshScope='',snapshot,grid,settings,results=[],playing=false;
+  let job,serial=0,timer,selectedCell=-1,elapsed=0,difference=false,scale=1,deltaScale=1,lastRain,lastWind;
+  const group=new THREE.Group();effects.add(group);group.visible=false;
+  const texels=new Uint8Array(128*128*4);
+  const texture=new THREE.DataTexture(texels,128,128,THREE.RGBAFormat);
+  texture.colorSpace=THREE.SRGBColorSpace;
+  texture.minFilter=texture.magFilter=THREE.NearestFilter;
+  const surface=new THREE.PlaneGeometry(1,1,192,192);
+  const shade=new THREE.Mesh(surface,new THREE.MeshBasicMaterial({
+    map:texture,transparent:true,toneMapped:false,depthTest:false,depthWrite:false
+  }));
+  shade.renderOrder=6;group.add(shade);
+  function line(segments,tint,opacity=1){
+    const material=new THREE.LineBasicMaterial({color:tint,transparent:true,opacity,depthTest:false,depthWrite:false});
+    const geometry=new THREE.BufferGeometry();
+    const mesh=segments?new THREE.LineSegments(geometry,material):new THREE.LineLoop(geometry,material);
+    mesh.frustumCulled=false;mesh.renderOrder=7;
+    group.add(mesh);return mesh;
+  }
+  const border=line(false,0xc8f8ff,.33), marker=line(false,0xfffdbd), arrows=line(true,0xffffff,.67);
+  marker.visible=false;
+  const heights=new Float32Array(128*128);
+  function shape(scope){
+    if(scope===meshScope)return;
+    selectedCell=-1;meshScope=scope;
+    const {side:n,x,y,dx}=grid,w=n*dx;
+    const {position,uv}=surface.attributes;
+    const z=(x,y)=>Math.max(0,coast.ground(x,y))+1.7;
+    for(let k=0;k<position.count;k++){
+      const a=x+w*uv.getX(k),b=y+w*uv.getY(k);
+      position.setXYZ(k,a,z(a,b),-b);
+    }
+    for(let k=0;k<n*n;k++)heights[k]=z(x+(k%n+.5)*dx,y+((k/n|0)+.5)*dx);
+    position.needsUpdate=true;surface.computeBoundingSphere();
+    border.geometry.setFromPoints([[x,y],[x+w,y],[x+w,y+w],[x,y+w]].map(([a,b])=>new THREE.Vector3(a,0,-b)));
+  }
+  function vectors(){
+    const {side:n,x,y,dx}=grid;
+    arrows.visible=settings.options.speed>0;
+    if(!arrows.visible)return;
+    const values=[],{u,v}=results[layout];
+    for(let j=4;j<n;j+=8)for(let i=4;i<n;i+=8){
+      const k=i+j*n,h=heights[k]+dx*.24;
+      const norm=Math.max(1e-9,Math.hypot(u[k],v[k])),a=u[k]/norm,b=v[k]/norm;
+      const x1=x+(i+.5)*dx,y1=y+(j+.5)*dx,L=dx*(.83+.41*Math.min(1.3,norm));
+      const point=(f,t=0)=>values.push(x1+L*(a*f+b*t),h,-y1-L*(b*f-a*t));
+      point(-1);point(1);
+      for(const d of [-1,1]){point(1);point(.32,d*.38);}
+    }
+    arrows.geometry.setAttribute('position',new THREE.Float32BufferAttribute(values,3));
+  }
+  const rowNames=names();
+  const rows=rowNames.map((name,i)=>{
+    const btn=document.createElement('button');btn.className='airValues';
+    for(const value of [name,'—','—']){
+      const v=document.createElement('span');v.textContent=value;btn.append(v);
+    }
+    btn.onclick=()=>choose(i);item('Rows').append(btn);return btn;
+  });
+  const colors=[[50,197,224],[91,232,164],[255,216,98],[255,128,76],[223,58,130]];
+  const low=[44,196,255],high=[255,122,69];
+  const fmt=v=>v.toFixed(3);
+  const signed=v=>Math.abs(v)<1e-9?'0':
+    (v>0?'+':'−')+(Math.abs(v)<.00005?Math.abs(v).toExponential(1):Math.abs(v).toFixed(4));
+  const mark=(v)=>{
+    const abs=Math.abs(v);
+    return abs<1e-8?'0':+v.toPrecision(2);
+  };
+  const ready=()=>active&&results.length===4;
+  function probe(){
+    marker.visible=false;
+    if(!ready()||selectedCell<0){
+      item('Point').textContent='지도에서 칸별 농도를 비교하세요. 단위는 µg/m³입니다.';
+      return;
+    }
+    const k=selectedCell,i=k%grid.side,j=(k/grid.side)|0,t=+item('Seek').value;
+    const a=results[0].frames[t].field[k],b=results[layout].frames[t].field[k];
+    item('Point').textContent='('+i+', '+j+')  '+fmt(a)+' → '+fmt(b)+' µg/m³\n원본 대비 '+signed(b-a)+' · 배출 '+results[layout].source[k].toFixed(1)+' µg/s';
+    const x=grid.x+i*grid.dx,y=grid.y+j*grid.dx,d=grid.dx;
+    marker.geometry.setFromPoints([[x,y],[x+d,y],[x+d,y+d],[x,y+d]].map(([a,b])=>new THREE.Vector3(a,heights[k],-b)));
+    marker.visible=true;
+  }
+  function inspect(x,y){
+    if(!ready())return;
+    selectedCell=gridIndex(x,y,meshScope);probe();repaint(false);
+  }
+  function palette(){
+    const stops=difference?['#2cc4ff','#63768b','#ff7a45']:colors.map(c=>'rgb('+c.join(',')+')');
+    item('Ramp').style.background='linear-gradient(90deg,'+stops.join(',')+')';
+    const labels=difference?['감소 −'+mark(deltaScale),'0','+'+mark(deltaScale)+' 증가']:
+      [0,.25,.5,.75,1].map(q=>mark(q*scale));
+    item('Scale').replaceChildren(...labels.map(label=>{
+      const span=document.createElement('span');span.textContent=label;return span;
+    }));
+    item('Map').setAttribute('aria-pressed',String(!difference));
+    item('Diff').setAttribute('aria-pressed',String(difference));
+  }
+  function paint(){
+    if(!ready())return;
+    const minute=+item('Seek').value,labels=names();
+    const before=results[0].frames[minute],out=results[layout].frames[minute];
+    item('Time').textContent=minute+'분';
+    const rel=out.mean-before.mean;
+    item('Summary').textContent=layout?
+      labels[layout]+' · 원본 대비 평균 '+signed(rel)+' µg/m³':
+      '시가지 '+out.count.toLocaleString('ko-KR')+'칸의 비교 기준입니다.';
+    rows.forEach((btn,i)=>{
+      const s=results[i].frames[minute];
+      btn.setAttribute('aria-pressed',String(i===layout));
+      btn.children[0].textContent=labels[i];btn.children[1].textContent=fmt(s.mean);btn.children[2].textContent=fmt(s.peak);
+    });
+    item('Source').textContent=grid.dx+' m 격자 · 차량 '+results[0].cars.toLocaleString('ko-KR')+'대의 위치 고정 · 외부 배경 농도 제외';
+    item('Balance').textContent='누적 배출 '+fmt(out.emitted/1e6)+' g · 침착 및 빗물 제거 '+fmt(out.removed/1e6)+
+      ' g · 외곽 유출 '+fmt(out.escaped/1e6)+' g · 공기 중 '+fmt(out.inAir/1e6)+' g';
+    for(let k=0;k<out.field.length;k++){
+      const v=out.field[k]-(difference?before.field[k]:0);
+      const t=Math.min(1,Math.abs(v)/(difference?deltaScale:scale));
+      const index=4*k;
+      if(difference){
+        const c=v<0?low:high;
+        for(let j=0;j<3;j++)texels[index+j]=c[j];
+      }else{
+        const q=t*4,a=Math.min(3,q|0);
+        for(let j=0;j<3;j++)texels[index+j]=colors[a][j]+(colors[a+1][j]-colors[a][j])*(q-a);
+      }
+      texels[index+3]=Math.round(222*Math.pow(t,difference?.57:.43));
+    }
+    texture.needsUpdate=true;probe();repaint(false);
+  }
+  function stop(){
+    playing=false;elapsed=0;
+    item('Play').setAttribute('aria-pressed','false');item('Play').textContent='재생';
+  }
+  function animate(dt){
+    if(!ready()||!playing)return false;
+    elapsed+=Math.max(0,dt);
+    if(elapsed>.52){
+      elapsed-=.52;item('Seek').value=+item('Seek').value+1;paint();
+      if(+item('Seek').value>=10)stop();
+    }
+    return playing;
+  }
+  function cancel(){
+    serial++;clearTimeout(timer);job?.terminate();job=null;stop();
+  }
+  function onResult(output,ticket){
+    if(ticket!==serial||!active)return;
+    results.push(output);
+    if(!ready()){
+      item('Summary').textContent='차량 배출과 바람길 계산 중 · '+results.length+'/4';
+      return;
+    }
+    job?.terminate();job=null;
+    // Hold colour limits fixed across layouts and all replay frames.
+    const values=[],deltas=[];
+    const base=results[0].field;
+    for(const r of results)for(let k=0;k<base.length;k++)if(grid.cells[k].land_type==='urban'){
+      values.push(r.field[k]);
+      if(r!==results[0])deltas.push(Math.abs(r.field[k]-base[k]));
+    }
+    const quantile=(a,p)=>a.sort((a,b)=>a-b)[Math.floor((a.length-1)*p)]||0;
+    scale=Math.max(.01,mark(quantile(values,.96)));
+    deltaScale=Math.max(.001,mark(quantile(deltas,.975)));
+    for(const key of ['Save','Seek','Play'])item(key).disabled=false;
+    group.visible=true;palette();vectors();paint();
+  }
+  function start(ticket){
+    if(ticket!==serial||!active)return;
+    grid=wideData(settings.scope);shape(settings.scope);
+    const payload={grid,vehicles:snapshot,env:settings.env,options:settings.options};
+    function fallback(){
+      if(ticket!==serial||!active)return;
+      job?.terminate();job=null;results=[];
+      function step(){
+        if(ticket!==serial||!active)return;
+        try {
+          onResult(airRunPlan(payload,results.length),ticket);
+          if(!ready())timer=setTimeout(step,12);
+        } catch(err){
+          console.error(err);stamp='';
+          item('Summary').textContent='계산을 완료하지 못했습니다. 조건을 바꿔 다시 계산하세요.';
+        }
+      }
+      timer=setTimeout(step,0);
+    }
+    try{
+      const source=[solveWideWind,simulateAir,airRunPlan,runAirWorker].map(String).join('\n')+'\nonmessage=runAirWorker;';
+      const url=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+      try{job=new Worker(url);}finally{URL.revokeObjectURL(url);}
+      job.onmessage=e=>onResult(e.data,ticket);
+      job.onerror=e=>{e.preventDefault();fallback();};
+      job.postMessage(payload);
+    } catch {fallback();}
+  }
+  function fromWeather(){
+    const env=envSettings();
+    const wind=el('direction').value+'/'+el('speed').value;
+    if(wind!==lastWind){
+      // ASOS imports can add bearings between the standard eight directions.
+      lastWind=wind;
+      item('Direction').innerHTML=el('direction').innerHTML;
+      item('Direction').value=el('direction').value;
+      item('Speed').value=el('speed').value;
+    }
+    if(Number.isFinite(env.rain)&&lastRain!==env.rain){
+      lastRain=env.rain;item('Rain').value=env.rain;
+    }
+    return env;
+  }
+  function sync(delay=0){
+    if(!active)return;
+    const env=fromWeather(),scope=item('Scope').value;
+    const options={speed:+item('Speed').value,direction:+item('Direction').value,
+      load:+item('Load').value,rain:+item('Rain').value,minutes:10,record:true};
+    item('Factor').textContent=options.load+'%';
+    item('Rate').textContent=options.rain+' mm/h';
+    item('Wind').textContent=options.speed+' m/s';
+    const key=JSON.stringify([scope,changed,names()[3],env,options]);
+    if(key===stamp){
+      if(ready()){group.visible=true;vectors();paint();}
+      return;
+    }
+    settings={scope,env,options};stamp=key;
+    cancel();
+    group.visible=false;results=[];
+    for(const btn of rows){btn.children[1].textContent=btn.children[2].textContent='—';}
+    for(const key of ['Save','Seek','Play'])item(key).disabled=true;
+    item('Summary').textContent='차량 배출과 바람길 계산 중…';
+    item('Source').textContent=item('Balance').textContent='';
+    probe();repaint(false);
+    const ticket=serial;
+    timer=setTimeout(()=>start(ticket),delay);
+  }
+  function invalidateLayout(){changed++;if(active)sync(40);}
+  function setActive(on){
+    if(active===on)return;
+    active=on;item('Panel').hidden=!on;
+    if(on){
+      if(!snapshot)snapshot=traffic.snapshot();
+      sync();
+    }else{
+      if(results.length!==4)stamp='';
+      cancel();group.visible=false;
+    }
+  }
+  item('Direction').onchange=()=>sync();
+  for(const key of ['Rain','Load','Speed'])item(key).oninput=()=>sync(180);
+  item('UseRain').onclick=()=>{item('Rain').value=el('rgRain').value;sync();};
+  item('Map').onclick=()=>{difference=false;palette();paint();};
+  item('Diff').onclick=()=>{difference=true;palette();paint();};
+  item('Refresh').onclick=()=>{snapshot=traffic.snapshot();changed++;sync();};
+  item('Play').onclick=()=>{
+    if(playing){stop();return;}
+    if(!ready())return;
+    if(+item('Seek').value>=10)item('Seek').value=0;
+    playing=true;item('Play').setAttribute('aria-pressed','true');item('Play').textContent='정지';paint();
+  };
+  item('Seek').oninput=()=>{stop();paint();};
+  item('Fold').onclick=()=>{
+    const collapsed=item('Content').hidden=!item('Content').hidden;
+    item('Fold').setAttribute('aria-expanded',String(!collapsed));
+    item('Fold').textContent=collapsed?'펼치기':'접기';
+  };
+  item('Save').onclick=()=>{
+    if(!ready())return;
+    const minute=+item('Seek').value,labels=names(),o=settings.options,e=settings.env;
+    const head=['격자 간격(m)','열 i','행 j','기존 시가지 여부','경과(분)','바람 진행 방향(도 동쪽 기준 반시계)',
+      '기준 풍속(m/s)','강우(mm/h)','배출량(%)','배출(µg/s)','옥상 비율','벽면 비율','수종','높이(m)','밀도'];
+    labels.forEach(name=>head.push(name+' 차량 PM2.5(µg/m³)',name+' 동쪽 풍속(m/s)',name+' 북쪽 풍속(m/s)'));
+    const data=[head.join(',')];
+    for(let k=0;k<grid.cells.length;k++){
+      const row=[grid.dx,k%grid.side,k/grid.side|0,+(grid.cells[k].land_type==='urban'),minute,o.direction,o.speed,
+        o.rain,o.load,results[0].source[k],e.roof,e.wall,e.species,e.height,e.density];
+      for(const out of results)row.push(out.frames[minute].field[k],out.u[k]*o.speed,out.v[k]*o.speed);
+      data.push(row.join(','));
+    }
+    const link=document.createElement('a');
+    link.href=URL.createObjectURL(new Blob(['\uFEFF'+data.join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    link.download='ECO-NEXUS_PM25_'+settings.scope+'_'+o.direction+'deg_'+minute+'min.csv';
+    document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),10000);
+  };
+  window.addEventListener('env-change',()=>{if(active)sync(160);});
+  return {setActive,sync,inspect,invalidateLayout,animate};
+}
+
+// City-scale portfolio search. All costs use won. Each building is charged
+// exactly once, using the same lot identifiers as the renderer.
+function ledger(data){
+  const {plots,buildings,env,limits}=data;
+  const totals={roof:0,wall:0};
+  const unit=limits.ground*10000*(.55+.45*env.density*Math.sqrt(env.height/10)*({pine:1.2,shrub:.75}[env.species]||1));
+  const fees=plots.map(p=>p?{roof:0,wall:0,count:0,ground:Math.round(unit*p.area)}:null);
+  for(const b of buildings){
+    const roof=b.w*b.d*env.roof,wall=2*(b.w+b.d)*b.h*env.wall;
+    totals.roof+=roof;totals.wall+=wall;
+    const f=fees[b.lot];
+    if(f){f.count++;f.roof+=roof;f.wall+=wall;}
+  }
+  const retrofit=(r,w)=>(r*limits.top+w*limits.face)*10000;
+  const base=retrofit(totals.roof,totals.wall);
+  // Reserve at most half a binding budget for existing buildings when
+  // ground planting is also requested. Keep the two retrofit ratios linked.
+  const cap=limits.budget*(limits.area>0?.5:1);
+  const scale=base>cap?cap/base:1;
+  function quote(ids,s=1){
+    let roof=totals.roof,wall=totals.wall,area=0,count=0,ground=0;
+    for(const k of new Set(ids)){
+      const p=plots[k],f=fees[k];
+      if(!p)throw Error('허용되지 않은 필지입니다.');
+      roof-=f.roof;wall-=f.wall;count+=f.count;ground+=f.ground;area+=p.area;
+    }
+    roof=Math.max(0,roof)*s;wall=Math.max(0,wall)*s;
+    const demo=Math.round(count*limits.demolition*10000);
+    const retrofitCost=Math.round(retrofit(roof,wall));
+    return {area,count,roof,wall,ground,demo,retrofitCost,cost:ground+demo+retrofitCost,scale:s};
+  }
+  return {quote,fees,base,retrofit,scale};
+}
+
+// Evolve ranked portfolios with crossover and mutation. Diminishing marginal
+// benefit in a 3x3 neighbourhood discourages selecting a single dense clump.
+// Constraints are hard at construction and checked again on the final quote.
+function searchGreen(data,base,open,targeted=false){
+  const {plots,limits,grid,env}=data,{side:n,cells}=grid;
+  const {quote,fees,retrofit,base:fixed,scale}=ledger(data),s=open?1:scale;
+  let seed=15173;
+  const random=()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296);
+  const weights={balanced:[.4,.34,.16,.1],water:[.8,.1,.05,.05],heat:[.1,.8,.05,.05],
+    wind:[.1,.12,.73,.05],air:[.1,.15,.1,.65]}[limits.goal];
+  const clamp=a=>Math.min(1,Math.max(0,a));
+  const city=new Float32Array(cells.length);
+  for(let j=0;j<cells.length;j++){
+    for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
+      const b=cells[j+y*n+x];
+      if(b?.land_type==='urban'&&(j%n+x)>=0&&j%n+x<n)city[j]+=.04;
+    }
+  }
+  const list=[];
+  for(let k=0;k<plots.length;k++){
+    const p=plots[k];if(!p)continue;
+    const i=p.i,f=fees[k],c=cells[i],urban=c.land_type==='urban';
+    if(f.count>limits.max||p.area>limits.area)continue;
+    const occupants=.15+.5*city[i]+(urban?.35:0);
+    const wet=clamp(base.depth[i]/.1)*.65+.35*clamp(1-p.z/30);
+    const hot=clamp((base.heat[i]-env.air+1)/12);
+    const stagnant=clamp(1-base.wind[i]);
+    const clearing=clamp(f.count*400/p.area);
+    const draft=.12+stagnant*(.3+.7*clearing)+.15*clearing-.1*clamp(env.height*env.density/25);
+    const dust=clamp(base.field[i]/Math.max(1e-9,base.peak));
+    let q=occupants*(.04+weights[0]*wet+weights[1]*hot+weights[2]*draft+weights[3]*dust);
+    if(targeted){
+      // At the time of the largest urban flood a small change in loss may
+      // keep a marginal cell below the 5 cm threshold. Also test its uphill
+      // neighbours, without changing the threshold used in evaluation.
+      let edge=0;
+      for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++){
+        const j=i+y*n+x;
+        if(i%n+x<0||i%n+x>=n||cells[j]?.land_type!=='urban'||cells[j].elevation_m>c.elevation_m+.01)continue;
+        const z=base.critical[j];
+        if(z>=.05)edge=Math.max(edge,(x||y?.55:1)*Math.exp(-85*(z-.05)));
+      }
+      const focus={water:edge,heat:hot**3*occupants,wind:clearing*(.3+stagnant),
+        air:dust**2*occupants,balanced:edge+.2*clearing+.15*dust}[limits.goal];
+      q=.35*q+focus;
+    }
+    const delta=f.ground+f.count*limits.demolition*10000-s*retrofit(f.roof,f.wall);
+    const unit=Math.max(.05,delta/p.area/Math.max(1,limits.ground*10000));
+    list.push({i,k,count:f.count,a:p.area,q,delta,unit,congestion:f.count*400/p.area});
+  }
+  let best={score:-1,ids:[]},pool=[];
+  const ranking=new Float64Array(plots.length);
+  for(let round=0;round<14;round++){
+    const ma=pool[Math.floor(random()*pool.length)],pa=pool[Math.floor(random()*pool.length)];
+    const costWeight=open?0:round===0?1:random(), demoWeight=round===0?0:random()*1.5;
+    for(const t of list){
+      const inherited=round<4?0:.23*((ma?.has(t.k)?1:0)+(pa?.has(t.k)?1:0));
+      const mutation=round===0?0:(random()-.5)*.66;
+      ranking[t.k]=t.q*(1+mutation+inherited)/(t.unit**costWeight*(1+t.congestion*demoWeight));
+    }
+    list.sort((a,b)=>ranking[b.k]-ranking[a.k]||a.k-b.k);
+    const ids=[],crowd=new Float32Array(cells.length);
+    let area=0,count=0,cost=s*fixed,score=0;
+    for(const t of list){
+      if(area+t.a>limits.area||count+t.count>limits.max||(!open&&Math.round(cost+t.delta)>limits.budget))continue;
+      const gain=t.q*t.a/(1+.22*crowd[t.i]);
+      ids.push(t.k);area+=t.a;count+=t.count;cost+=t.delta;score+=gain;
+      for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(t.i%n+x>=0&&t.i%n+x<n&&cells[t.i+y*n+x])crowd[t.i+y*n+x]+=t.a/6400;
+      if(area>=limits.area)break;
+    }
+    const proposal={ids,score};
+    if(score>best.score)best=proposal;
+    const offspring=new Set(ids);offspring.score=score;
+    pool.push(offspring);pool.sort((a,b)=>b.score-a.score);pool.length=Math.min(4,pool.length);
+  }
+  const result=quote(best.ids,s);
+  if(result.count>limits.max||result.area>limits.area||!open&&result.cost>limits.budget)
+    throw Error('선택한 배치의 한도 검증에 실패했습니다.');
+  return {...result,ids:best.ids};
+}
+
+function evaluateGreen(data,plan,index,progress){
+  const {grid,weather,vehicles,plots}=data,mode=index?3:0;
+  const env={...data.env,roof:data.env.roof*plan.scale,wall:data.env.wall*plan.scale};
+  const set=new Set(plan.ids),cells=grid.cells.map(c=>({...c,green_custom:0,roofFraction:0}));
+  for(const k of set)cells[plots[k].i].green_custom+=plots[k].area/6400;
+  const buildings=data.buildings.filter(b=>!set.has(b.lot));
+  for(const b of buildings)if(b.i>=0)cells[b.i].roofFraction+=b.w*b.d/6400;
+  const atlas={...grid,cells,buildings};
+  const flow=solveWideWind(atlas,weather.bearing,buildings,mode,env);
+  const heat=climateTrial(atlas,mode,env,{minutes:weather.heatMinutes,water:weather.moisture});
+  const air=simulateAir(atlas,flow,vehicles,mode,env,{speed:weather.speed,rain:weather.rate,minutes:10,load:weather.load});
+  const hydro=createHydroModel(cells,mode,{...weather,dx:80,planting:env});
+  const depth=new Float32Array(cells.length);
+  const critical=new Float64Array(cells.length);
+  let peakArea=0,peakLand=0;
+  for(let t=1;t<=weather.minutes+30;t++){
+    hydro.step(60,t<=weather.minutes?weather.rate:0);
+    const stamp=hydro.metrics();
+    if(!index&&stamp.urbanArea>peakArea)critical.set(hydro.depth);
+    peakArea=Math.max(peakArea,stamp.urbanArea);peakLand=Math.max(peakLand,stamp.landArea);
+    if(!index)for(let k=0;k<depth.length;k++)depth[k]=Math.max(depth[k],hydro.depth[k]);
+    if(t%10===0)progress(index,t/(weather.minutes+30));
+  }
+  const m=hydro.metrics(),result={...plan,peakArea,peakLand,urbanWater:m.peakUrbanWater,
+    roofStored:m.roofStored,residual:m.residual,temp:heat.urbanMean,speed:flow.mean*weather.speed,pm:air.mean};
+  if(![result.temp,result.speed,result.pm,result.urbanWater,m.residual].every(Number.isFinite)||
+      Math.abs(m.residual)>Math.max(1e-5,m.rain*1e-9))throw Error('계산 결과와 물수지를 확인하세요.');
+  return {result,critical,depth,wind:flow.speed,heat:heat.temperature,field:air.field,peak:air.peak};
+}
+function runGreen(event){
+  try{
+    const data=event.data,progress=(i,t=0)=>postMessage({i,t});
+    const empty={ids:[],cost:0,count:0,area:0,scale:0,roof:0,wall:0,ground:0,demo:0,retrofitCost:0};
+    const base=evaluateGreen(data,empty,0,progress);
+    const plans=[base.result,{...ledger(data).quote(data.manual),ids:data.manual},null,null];
+    const order=p=>[...p.ids].sort((a,b)=>a-b).join('-')+'/'+(data.env.roof||data.env.wall?p.scale:0);
+    const cache=new Map([[order(base.result),base.result]]);
+    const w={balanced:[.4,.34,.16,.1],water:[.8,.1,.05,.05],heat:[.1,.8,.05,.05],
+      wind:[.1,.12,.73,.05],air:[.1,.15,.1,.65]}[data.limits.goal];
+    const ref=base.result;
+    function benefit(r){
+      const flood=(ref.peakArea-r.peakArea)/Math.max(6400,ref.peakArea)+
+        .4*(ref.urbanWater-r.urbanWater)/Math.max(1,ref.urbanWater);
+      return w[0]*flood+w[1]*(ref.temp-r.temp)/Math.max(8,Math.abs(ref.temp-data.env.air))+
+        w[2]*(r.speed-ref.speed)/Math.max(.1,ref.speed)+w[3]*(ref.pm-r.pm)/Math.max(.001,ref.pm);
+    }
+    postMessage({plans});
+    for(let i=1;i<=3;i++){
+      progress(i);
+      const trials=i===1?[plans[1]]:[searchGreen(data,base,i===3),searchGreen(data,base,i===3,true)];
+      let best=null;
+      trials.forEach((trial,j)=>{
+        const key=order(trial);
+        if(!cache.has(key))cache.set(key,evaluateGreen(data,trial,i,(_,t)=>progress(i,(j+t)/trials.length)).result);
+        const r={...cache.get(key),...trial};
+        if(!best||benefit(r)>benefit(best)||benefit(r)===benefit(best)&&r.cost<best.cost)best=r;
+      });
+      plans[i]=best;postMessage({index:i,result:best});
+    }
+    postMessage({done:true});
+  }catch(e){postMessage({error:String(e.message)});}
+}
+function plannerWorker(){
+  const src=[createDrainNetwork,createHydroModel,solarPosition,computeClimate,climateSunlight,climateTrial,
+    solveWideWind,simulateAir,ledger,searchGreen,evaluateGreen,runGreen].map(String).join('\n')+'\nonmessage=runGreen;';
+  const url=URL.createObjectURL(new Blob([src],{type:'text/javascript'}));
+  try{return new Worker(url);}finally{URL.revokeObjectURL(url);}
+}
+
+function createLab(city,traffic,refresh,choose,repaint,syncRain,focus){
+  const ui=k=>el('lab'+k),dlg=ui(''),num=id=>+el(id).value;
+  const manual=userPlots.slice(),format=(v,d=0)=>v==null?'—':v.toLocaleString('ko-KR',{minimumFractionDigits:d,maximumFractionDigits:d});
+  const plots=Array(userPlots.length).fill(null);
+  for(let i=0;i<wideLots.length;i++)for(const k of wideLots[i])if(allowedPlots[k])
+    plots[k]={i,area:plotArea(k),z:atlasBase[k].elevation_m};
+  const buildings=city.windPlan(0).buildings.map(({x,y,w,d,h,angle,cell,plotId,base})=>
+    ({x,y,w,d,h,angle,base,i:gridIndex(x,y,'city'),lot:cell>=0?coreLot(cell):plotId===undefined?-1:plotId-1024}));
+  const grid={...atlasScopes.city,cells:citywideCells()};
+  let worker,plans=[],last,done=false,editingFrom=1;
+  const tbody=ui('Table').tBodies[0],status=ui('Status');
+  const envFields=['height','density','roof','wall','hour','day','lat','air','cloud'];
+  const cap=s=>s[0].toUpperCase()+s.slice(1);
+  const factor=k=>['roof','wall','cloud'].includes(k)?100:1;
+  function read(){
+    const limits={goal:ui('Goal').value};
+    for(const k of ['budget','max','area','ground','demolition','top','face'])limits[k]=+ui(cap(k)).value;
+    limits.budget=Math.round(limits.budget*1e8);limits.area=Math.round(limits.area*10000);
+    const weather={rate:num('rgRain'),minutes:num('rgMinutes'),clogging:clamp(num('rgClogging'),0,100),
+      drainage:clamp(num('rgDrainage'),0,200),evaporation:clamp(num('rgEvap'),0,1),greenEffect:el('rgEffect').value,
+      boundary:el('rgBoundary').value,heatMinutes:num('climateTime'),moisture:num('climateWater'),
+      bearing:num('direction'),speed:num('speed'),load:num('airLoad')};
+    const ids=[];manual.forEach((v,k)=>{if(v&&plots[k])ids.push(k);});
+    return {plots,buildings,grid,env:{...experiment},weather,limits,manual:ids};
+  }
+  function stop(){
+    worker?.terminate();worker=null;ui('Run').disabled=false;
+    ui('Cancel').hidden=true;ui('Progress').hidden=true;
+  }
+  function use(i,show=false){
+    if(!i){choose(0);repaint();return;}
+    activeProposal=i;retrofitScale=i===1?1:plans[i].scale;
+    if(i===1)userPlots.set(manual);
+    else {userPlots.fill(0);for(const k of plans[i].ids)userPlots[k]=1;}
+    refresh(show);
+  }
+  function reset(message){
+    stop();
+    if(activeProposal>1)use(1);
+    last=null;done=false;plans=[];
+    status.textContent=message||'두 AI 안을 함께 계산하고 직접 그린 녹지와 비교하세요.';
+    if(dlg.open)render();
+  }
+  function valid(panel){
+    for(const field of panel.querySelectorAll('input[type=number]')){
+      field.required=true;
+      if(!field.reportValidity())return false;
+    }
+    return true;
+  }
+  function tab(part){
+    for(const b of dlg.querySelectorAll('[data-lab]')){
+      const active=b.dataset.lab===part;
+      ui(b.dataset.lab).hidden=!active;b.setAttribute('aria-pressed',String(active));
+    }
+    ui('Title').textContent={Plans:'녹지 배치 비교',Weather:'기상 관측 자료',Env:'녹화와 기상 설정'}[part];
+    if(part==='Plans')render();
+    if(part==='Env')fill();
+    dlg.scrollTop=0;
+  }
+  function open(part){
+    if(last&&JSON.stringify(read().weather)!==JSON.stringify(last.weather))reset('분석 조건이 변경됐습니다. AI를 다시 계산하세요.');
+    if(!dlg.open)dlg.showModal();tab(part);
+  }
+  function fill(){
+    for(const k of envFields)ui(cap(k)).value=+(experiment[k]*factor(k)).toFixed(4);
+    ui('Species').value=experiment.species;ui('Sun').value=experiment.autoSun?'auto':'manual';
+    ui('Rain').value=num('rgRain');ui('Speed').value=num('speed');
+    for(const [dest,id] of [['Duration','rgMinutes'],['Bearing','direction']]){
+      ui(dest).innerHTML=el(id).innerHTML;ui(dest).value=el(id).value;
+    }
+    ui('Height').max=experiment.species==='shrub'?3.5:35;
+  }
+  function applyWeather(patch){
+    const {rate,bearing,speed,minutes,...params}=patch;
+    if(rate!=null){
+      for(const id of ['rainRate','rateNumber','rgRain','airRain'])el(id).value=clamp(rate,0,200);
+      params.rain=num('rgRain');
+      for(const id of ['rainMinutes','rgMinutes'])el(id).value=minutes||60;
+    }
+    if(bearing!=null){
+      const sel=el('direction');
+      if(![...sel.options].some(o=>+o.value===bearing))sel.add(new Option('진행 '+bearing+'°',String(bearing)));
+      sel.value=bearing;
+    }
+    if(speed!=null){
+      el('speed').value=clamp(speed,0,40);
+      el('speedValue').textContent=el('speed').value+' m/s';
+    }
+    if(params.solar!=null)params.solar=clamp(params.solar,0,1000);
+    setEnvironment(params);
+    syncRain();
+  }
+  function commit(next){
+    if(!valid(ui('Env')))return;
+    const patch={species:ui('Species').value,autoSun:ui('Sun').value==='auto',source:'직접 설정',
+      rate:num('labRain'),minutes:num('labDuration'),speed:num('labSpeed'),bearing:num('labBearing')};
+    for(const k of envFields)patch[k]=+ui(cap(k)).value/factor(k);
+    applyWeather(patch);
+    if(next)tab('Plans');else{dlg.close();choose(3);}
+  }
+  function preview(i,zoom){
+    const ids=plans[i]?.ids||[];
+    dlg.close();use(i,true);
+    if(zoom&&ids.length){
+      const byArea=[...ids].sort((a,b)=>plots[b].area-plots[a].area);
+      const k=byArea[0], [x,y]=gridCenter(k%NMAP,k<NMAP?'region':'city');
+      focus(x,y,k<NMAP?380:750);
+    }
+  }
+  const bg=document.createElement('canvas');bg.width=bg.height=256;
+  const pen=bg.getContext('2d');
+  for(let k=0;k<NMAP;k++){
+    const c=grid.cells[k];
+    pen.fillStyle=({urban:'#909e9f',road:'#75847f',river:'#173a57',sea:'#113750',forest:'#324f4a',crop:'#506a59'})[c.land_type]||'#476462';
+    pen.fillRect((k%128)*2,254-2*(k>>7),2,2);
+  }
+  function map(cell,i,p){
+    const b=document.createElement('button'),c=document.createElement('canvas');
+    b.className='labMap';b.title=p.ids.length?'녹지 위치로 이동':'지도에 적용';b.ariaLabel=proposalNames[i]+' '+b.title;
+    c.width=256;c.height=160;
+    const ctx=c.getContext('2d');ctx.drawImage(bg,0,0,256,160);
+    for(const k of p.ids){
+      const [x,y]=gridCenter(k%NMAP,k<NMAP?'region':'city');
+      const a=(x-grid.x)/40,b=160-(y-grid.y)/64;
+      ctx.fillStyle='#093d32';ctx.fillRect(a-2,b-2,4,4);ctx.fillStyle='#39ff96';ctx.fillRect(a-1.3,b-1.3,2.6,2.6);
+    }
+    b.append(c);cell.append(b);b.onclick=()=>preview(i,true);
+  }
+  const rows=[['지상 녹지 (m²)','area'],['철거 (동)','count'],['총비용 (억 원)','cost',3,1e8],['옥상 (m²)','roof'],['벽면 (m²)','wall'],
+    ['시가지 침수 (m²)','peakArea'],['육지 침수 (m²)','peakLand'],['시가지 물 (m³)','urbanWater',1],['옥상 저류 (m³)','roofStored',1],
+    ['지표 온도 (°C)','temp',3],['풍속 (m/s)','speed',3],['교통 PM (µg/m³)','pm',5]];
+  function render(){
+    const data=last||read(),{weather:w,limits:l,env:e}=data;
+    ui('Conditions').textContent='광역 강우 '+w.rate+' mm/h × '+w.minutes+'분　·　풍속 '+w.speed+' m/s　·　기온 '+e.air+'°C　·　열 실험 '+w.heatMinutes+'분　·　옥상 '+format(e.roof*100,1)+'% / 벽면 '+format(e.wall*100,1)+'%';
+    ui('Save').disabled=!done;
+    if(plans.length<3){
+      const cost=ledger(data);
+      plans=[{ids:[],...cost.quote([],0)},{ids:data.manual,...cost.quote(data.manual)}];
+    }
+    tbody.replaceChildren();ui('Difference').replaceChildren();
+    const row=(name,draw)=>{
+      const r=tbody.insertRow(),th=document.createElement('th');th.textContent=name;r.append(th);
+      for(let i=0;i<4;i++){
+        const c=r.insertCell();
+        if(plans[i])draw(c,i,plans[i]);else c.textContent='—';
+      }
+    };
+    row('배치 위치',map);
+    for(const [name,key,d=0,div=1] of rows){
+      if((key==='roof'&&!e.roof)||(key==='wall'&&!e.wall)||(key==='roofStored'&&!e.roof))continue;
+      row(name,(c,i,p)=>{
+        const v=p[key];c.textContent=v==null?'—':format(v/div,d);
+        if(key==='cost'&&v>0&&v<1e5)c.textContent='< 0.001';
+        if(i===1&&(key==='cost'&&v>l.budget||key==='area'&&v>l.area||key==='count'&&v>l.max)){
+          c.className='over';c.textContent+=' 초과';
+        }
+        if(key==='cost')c.title=format(v)+'원';
+      });
+    }
+    row('같은 시점', (c,i)=>{
+      const b=document.createElement('button');b.textContent='지도에 적용';b.id='labUse'+i;
+      b.onclick=()=>preview(i,false);c.append(b);
+    });
+    if(plans[1]?.area>0)ui('Match').disabled=false;else ui('Match').disabled=true;
+    for(let i=2;i<=3;i++){
+      const p=plans[i];if(p?.temp==null)continue;
+      const delta=(k,d)=>{const v=p[k]-plans[1][k];return (v>0?'+':'')+format(v,d);};
+      const r=document.createElement('div');
+      r.textContent=proposalNames[i]+' − 내 배치　침수 '+delta('peakArea',0)+' m²　지표 '+delta('temp',3)+'°C　풍속 '+delta('speed',3)+' m/s　PM '+delta('pm',5)+' µg/m³'+(p.scale<1?'　건물 녹화율은 설정의 '+format(p.scale*100,2)+'%':'');
+      ui('Difference').append(r);
+    }
+  }
+  function run(){
+    if(!valid(ui('Plans')))return;
+    reset();last=read();last.vehicles=traffic.snapshot();
+    const fail=error=>{stop();status.textContent='계산을 마치지 못했습니다. '+error;};
+    try{
+      worker=plannerWorker();ui('Run').disabled=true;ui('Cancel').hidden=false;
+      ui('Progress').value=0;ui('Progress').hidden=false;status.textContent='원본 지형과 침수 위험을 계산하고 있습니다.';
+      worker.onerror=e=>fail(e.message);
+      worker.onmessage=({data:r})=>{
+        if(r.error){fail(r.error);return;}
+        if(r.i!=null){
+          ui('Progress').value=r.i+r.t;
+          status.textContent=proposalNames[r.i]+' 시뮬레이션 중　'+Math.round((r.i+r.t)*25)+'%';
+        }
+        if(r.plans){plans=r.plans;render();}
+        if(r.result){plans[r.index]=r.result;render();}
+        if(r.done){
+          stop();done=true;render();
+          status.textContent='비교 완료 · '+(plans[2].ids.length?'지도에서 확인할 안을 선택하세요.':'예산 안에서 추가 가능한 지상 녹지가 없습니다.')+
+            (plans[2].scale<1?' 예산 AI는 건물 녹화율을 조정했습니다.':'');
+        }
+      };
+      worker.postMessage(last);
+    }catch(err){fail(err.message);}
+  }
+  function save(){
+    if(!done)return;
+    const {weather:w,env:e,limits:l}=last;
+    const desc={...w,...l,hour:e.hour,day:e.day,latitude:e.lat,temperature:e.air,cloud:e.cloud,autoSun:e.autoSun,solar:e.solar,species:e.species,height:e.height,density:e.density,roofRate:e.roof,wallRate:e.wall};
+    const csv=[['배치',...rows.map(r=>r[0]),'총비용(원)','지상조성(원)','철거비(원)','건물녹화비(원)','건물녹화적용배율','물수지오차(m³)',...Object.keys(desc),'필지번호']];
+    plans.forEach((p,i)=>csv.push([proposalNames[i],...rows.map(([,k,d,div=1])=>p[k]/div),p.cost,p.ground,p.demo,p.retrofitCost,p.scale,p.residual,...Object.values(desc),'lots '+p.ids.join(' ')]));
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv.map(r=>r.join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+    a.download='ECO-NEXUS_AI_배치비교.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  }
+  ui('Species').onchange=()=>{
+    const shrub=ui('Species').value==='shrub';ui('Height').max=shrub?3.5:35;
+    if(shrub)ui('Height').value=Math.min(+ui('Height').value,3.5);
+  };
+  for(const b of dlg.querySelectorAll('[data-hour]'))b.onclick=()=>{ui('Hour').value=b.dataset.hour;ui('Sun').value='auto';};
+  for(const b of dlg.querySelectorAll('[data-lab]'))b.onclick=()=>tab(b.dataset.lab);
+  for(const b of ui('Plans').querySelectorAll('input,select'))b.oninput=()=>reset('한도가 변경되었습니다. 다시 계산하세요.');
+  ui('Match').onclick=()=>{
+    const ha=plans[1].area/10000;
+    ui('Area').value=ha;reset('지상 한도를 내 배치와 같은 '+ha+' ha로 맞췄습니다.');
+  };
+  ui('Run').onclick=run;ui('Cancel').onclick=()=>reset('계산을 중단했습니다.');ui('Save').onclick=save;
+  ui('Close').onclick=()=>dlg.close();dlg.onclose=()=>{el('kmaKey').value='';repaint();};
+  ui('Paint').onclick=()=>{dlg.close();el('editGreen').click();};
+  ui('Open').onclick=()=>open('Plans');el('envOpen').onclick=()=>open('Env');
+  ui('Apply').onclick=()=>commit(false);ui('Then').onclick=()=>commit(true);
+  window.addEventListener('env-change',()=>{
+    reset('새 환경이 적용됐습니다. AI를 다시 계산하세요.');
+    refresh(false);
+  });
+  initWeather(patch=>{
+    applyWeather(patch);
+    ui('Observation').textContent='지도에 적용한 조건　'+num('rgRain')+' mm/h · '+num('speed')+' m/s · '+experiment.air+'°C · '+experiment.hour+'시'+
+      (patch.rate>200||patch.speed>40||patch.solar>1000?' · 모형 상한 200 mm/h, 40 m/s, 1000 W/m² 이내로 제한했습니다.':'');
+  });
+  status.textContent='두 AI 안을 함께 계산하고 직접 그린 녹지와 비교하세요.';
+  return {
+    beforeEdit(){editingFrom=activeProposal;userPlots.set(manual);},
+    afterEdit(apply,changed){
+      if(apply){
+        if(changed){manual.set(userPlots);reset('내 배치가 바뀌었습니다. 새로 비교하세요.');}
+        use(1);
+      }else if(editingFrom>1&&plans[editingFrom])use(editingFrom);
+    }
+  };
 }
 
 const el = id => document.getElementById(id);
@@ -9313,6 +11373,7 @@ function initialize() {
   let yaw,pitch,distance,span;
   let budget=false,windMode=false,paused=false,pending=false;
   let wind,coreWind,wideWind,windPoint=null,windTime=0,lastRender=0;
+  let stormCover=0,airMode=false,air,lab;
   let stormMode=false,storm,climateMode=false,climate;
   let regionMode=false,region,following=false,trafficPaused=false,trafficDepth=null;
   const editor=createGreenEditor(finishEditing,city.windPlan(0).buildings,repaint);
@@ -9321,12 +11382,18 @@ function initialize() {
   const people=createPedestrians(effects,city.graph,traffic);
   const pipes=createPipeView(effects,coast);
   const marine=createMarine(effects,coast,city.graph);
+  const daylight=createDaylight(scene,effects,city,coast,sun,skyLight,renderer,traffic);
+  function updateLighting(){
+    daylight.sync(envSettings(),layout,windMode||regionMode||climateMode||airMode||editor.active,
+      stormMode?stormCover:0);
+  }
   let ferryMode=false, seaTime=0;
   // Keep a common scope when switching between environment layers.
   let lastWideRain=false;
   let sharedScope='city';
   el('climateScope').value=sharedScope;
   function activeScope(){
+    if(airMode)return el('airScope').value;
     if(regionMode)return el('rgScope').value;
     if(windMode)return el('windScope').value;
     if(climateMode)return el('climateScope').value;
@@ -9345,17 +11412,18 @@ function initialize() {
     windPoint=null;
     if(windMode)resolveWind();
     if(climateMode)climate.sync();
+    if(airMode)air.sync();
     areaStats();
     home();
   }
-  el('windScope').onchange=el('climateScope').onchange=switchScope;
+  el('airScope').onchange=el('windScope').onchange=el('climateScope').onchange=switchScope;
   window.addEventListener('scope-change',()=>{if(regionMode)sharedScope=activeScope();});
   function areaStats(){
     const scope=activeScope();
     el('grid').hidden=regional();
-    const whole=scope==='city'||(!regionMode&&!stormMode&&!windMode&&!climateMode);
+    const whole=scope==='city'||(!regionMode&&!stormMode&&!windMode&&!climateMode&&!airMode);
     const name=whole?'city':scope;
-    el('area').textContent=layout===3?'내 녹지 '+designArea(name).toLocaleString('ko-KR')+' m²':layout?'녹지  +64,000 m²':scope==='core'?'원본  1,024셀':'원본  16,384셀';
+    el('area').textContent=layout===3?planLabel()+' '+designArea(name).toLocaleString('ko-KR')+' m²':layout?'녹지  +64,000 m²':scope==='core'?'원본  1,024셀':'원본  16,384셀';
     el('extent').textContent=regional()?atlasScopes[scope].label+' · '+atlasScopes[scope].dx+' m 격자':
       whole?'섬 전체 10.24 × 10.24 km':'실험 구역 640 × 640 m';
   }
@@ -9441,7 +11509,7 @@ function initialize() {
       renderer.render(scene,editor.camera);scene.fog.density=fog;
       return;
     }
-    if(!traffic.group.visible && !regionMode && !climateMode && !stormMode && (!windMode||!wind?.group.visible)){
+    if(!traffic.group.visible && !airMode && !regionMode && !climateMode && !stormMode && (!windMode||!wind?.group.visible)){
       renderer.render(scene,cam);
       return;
     }
@@ -9492,10 +11560,11 @@ function initialize() {
     const automatic=!editor.active&&windMode&&!paused&&wind?.group.visible;
     const dt=Math.min(.16,Math.max(0,(now-lastRender)/1000));
     lastRender=now;
-    const urbanView=!editor.active&&!windMode&&!climateMode&&!regionMode;
+    const urbanView=!editor.active&&!airMode&&!windMode&&!climateMode&&!regionMode;
     traffic.group.visible=urbanView;
     const running=urbanView&&!trafficPaused&&!document.querySelector('dialog[open]');
     const raining=!editor.active && stormMode && storm.advance(dt);
+    const dispersing=airMode&&!editor.active&&air.animate(dt);
     if(raining)pipes.animate(dt);
     const driving=running&&(!stormMode||raining);
     marine.group.visible=urbanView;
@@ -9541,9 +11610,10 @@ function initialize() {
     if(urbanView){
       traffic.animate(driving?dt:0,cam,budget,trafficDepth);
       people.animate(driving?dt:0,cam,budget,trafficDepth);
+      daylight.animate(seaTime);
     }
     renderView();
-    if(automatic || raining || driving) repaint(false);
+    if(automatic || raining || driving || dispersing) repaint(false);
   }
   function repaint(updateScene=true){
     if(updateScene)needsBackground=true;
@@ -9610,7 +11680,7 @@ function initialize() {
   };
   function regionalPose(){
     const wide=activeScope()==='city';
-    const mid=windMode||climateMode;
+    const mid=windMode||climateMode||airMode;
     target.set(wide?(mid?380:-360):(mid?120:-65),15,wide?(mid?-720:-495):-440);
     yaw=mid?0:-.056; pitch=wide?(windMode?1.05:1.26):1.24;
     distance=wide?(mid?14600:12200):4310;
@@ -9695,10 +11765,11 @@ function initialize() {
       if(!p)return;
       if(regionMode)region.inspect(p.x,-p.z);
       if(climateMode)climate.inspect(p.x,-p.z);
+      if(airMode)air.inspect(p.x,-p.z);
       if(windMode&&wind===wideWind&&wind?.group.visible){
         windPoint=[p.x,-p.z];pointWind();
       }
-      if(climateMode){
+      if(climateMode||airMode){
         const inside=gridIndex(p.x,-p.z,activeScope())>=0;
         marker.visible=inside;
         marker.position.set(p.x,Math.max(p.y,0),p.z);
@@ -9754,7 +11825,7 @@ function initialize() {
       b.children[2].textContent=p90[i].toFixed(3);
     });
     el('windDelta').textContent=layout===0?'시가지 평균 비교의 기준이 되는 원본입니다.':
-      !designArea(scope)&&layout===3?'현재 범위에 내 녹지가 없습니다. 녹지 설계에서 추가하세요.':
+      !designArea(scope)&&!envSettings().wall&&layout===3?'현재 범위에 내 녹지가 없습니다. 녹지 설계에서 추가하세요.':
       '원본 대비 평균 '+(Math.abs(delta)<.00005?'차이 0.0001 m/s 미만':(delta>0?'+':'')+delta.toFixed(4)+' m/s');
     wind.group.visible=true;
     el('saveWind').onclick=()=>wideWind.save();
@@ -9785,8 +11856,8 @@ function initialize() {
       });
       const delta=means[3]-means[0];
       el('windDelta').textContent=!countGreen()?'녹지를 설계하면 여기에 원본과의 차이가 표시됩니다.':
-        Math.abs(delta)<.0005?'내 배치와 원본의 평균 차이가 0.001 m/s 미만입니다.':
-        '내 배치의 평균이 원본보다 '+Math.abs(delta).toFixed(3)+' m/s '+(delta>0?'높습니다.':'낮습니다.');
+        Math.abs(delta)<.0005?planLabel()+'와 원본의 평균 차이가 0.001 m/s 미만입니다.':
+        planLabel()+'의 평균이 원본보다 '+Math.abs(delta).toFixed(3)+' m/s '+(delta>0?'높습니다.':'낮습니다.');
     } catch(error) {
       if(id===calculationToken)el('windDelta').textContent='비교 계산을 마치지 못했습니다. 방향을 바꿔 다시 시도해 주세요.';
       console.error(error);
@@ -9825,23 +11896,28 @@ function initialize() {
   }
   function choose(mode) {
     layout=mode;
+    document.querySelector('[data-mode="3"]').textContent=planLabel();
+    windRows[3].children[0].textContent=planLabel();
     for(const b of document.querySelectorAll('[data-mode]')){
       b.setAttribute('aria-pressed',String(+b.dataset.mode===mode));
     }
     city.setLayout(mode);
     cityStats();
     city.analysis(windMode);
+    updateLighting();
     areaStats();
     renderer.shadowMap.needsUpdate=true;
     if(windMode)resolveWind();
     if(stormMode)storm.sync();
     if(climateMode)climate.sync();
     if(regionMode)region.sync();
+    if(airMode)air.sync();
     inspect();
   }
   el('editRegion').onclick=el('editGreen').onclick=()=>{
     if(editor.active)return;
     unfollow();
+    if(airMode)air.setActive(false);
     if(regionMode)region.setActive(false);
     ++calculationToken;
     clearTimeout(noteTimeout);
@@ -9855,19 +11931,15 @@ function initialize() {
     coast.uniforms.uAnalysis.value=0;
     coast.uniforms.uStudy.value=0;
     renderer.shadowMap.needsUpdate=true;
-    const broad=!stormMode&&!climateMode&&!windMode&&!regionMode&&
+    lab.beforeEdit();
+    const broad=!airMode&&!stormMode&&!climateMode&&!windMode&&!regionMode&&
       ['panorama','metro','east','west','shore','haven','ferry'].includes(el('district').value);
     editor.open(broad?'city':activeScope());
+    updateLighting();
     repaint();
   };
   function finishEditing(apply,changed,saved,scope){
-    if(changed){
-      city.invalidateLayout();
-      storm?.invalidateLayout();
-      climate?.invalidateLayout();
-      region?.invalidateLayout();
-      wideWind?.invalidate();
-    }
+    lab.afterEdit(apply,changed);
     coast.uniforms.uStudy.value=el('grid').getAttribute('aria-pressed')==='true'?1:0;
     coast.uniforms.uAnalysis.value=windMode?1:0;
     const switched=apply&&scope!==activeScope();
@@ -9875,13 +11947,15 @@ function initialize() {
       sharedScope=scope;
       if(windMode)el('windScope').value=scope;
       if(climateMode)el('climateScope').value=scope;
+      if(airMode)el('airScope').value=scope==='core'?'region':scope;
       if(scope!=='core')el('rgScope').value=scope;
       if(switched){selected=-1;windPoint=null;}
     }
     choose(apply?3:layout);
     if(stormMode)storm.setActive(true);
     if(climateMode)climate.setActive(true);
-    if(climateMode||windMode){
+    if(airMode)air.setActive(true);
+    if(climateMode||windMode||airMode){
       if(switched)home();
     }else if(regionMode){
       region.setActive(true,true);
@@ -9890,7 +11964,7 @@ function initialize() {
       mode('region');
     }
     if(apply&&!windMode){
-      if(!stormMode&&!climateMode&&!regionMode)homeDesign();
+      if(!stormMode&&!climateMode&&!regionMode&&!airMode)homeDesign();
       notice(saved?atlasScopes[scope].label+' 적용 · '+designArea(scope).toLocaleString('ko-KR')+' m²':'적용했습니다. 브라우저 저장이 차단돼 이 창에서만 유지됩니다.');
     }
     if(!saved&&windMode)el('area').title='브라우저 저장이 차단돼 이 창에서만 유지됩니다.';
@@ -9901,19 +11975,21 @@ function initialize() {
   }
   function weather(rain) {
     const cover=stormMode?Math.min(.99, .22+.78*Math.sqrt(rain/135)):0;
-    if(cover===coast.uniforms.uCloudCover.value && stormMode)return;
+    if(cover===stormCover && stormMode)return;
+    stormCover=cover;
     coast.uniforms.uCloudCover.value=cover;
     skyLight.intensity=windMode?1.75:1.07+cover*.46;
     sun.intensity=windMode?1.75:3.28-cover*2.08;
     sun.color.setHex(0xfff0d5).lerp(new THREE.Color(0xd8ebff),cover);
     scene.fog.color.setHex(0x94bfdf).lerp(new THREE.Color(0x98b4c7),cover);
     clearDensity=.000076+cover*.000216;
+    updateLighting();
     repaint();
   }
   function mode(next){
     if(el(next).getAttribute('aria-pressed')==='true')return;
     unfollow();
-    if(!windMode&&!stormMode&&!climateMode&&!regionMode)landscapePose={target:target.clone(),yaw,pitch,distance};
+    if(!airMode&&!windMode&&!stormMode&&!climateMode&&!regionMode)landscapePose={target:target.clone(),yaw,pitch,distance};
     ++calculationToken;
     clearTimeout(noteTimeout);
     el('notice').hidden=true;
@@ -9921,10 +11997,16 @@ function initialize() {
     windPoint=null;
     if(next==='wind')el('windScope').value=sharedScope;
     if(next==='climate')el('climateScope').value=sharedScope;
+    if(next==='air'){
+      if(sharedScope==='core')sharedScope='region';
+      el('airScope').value=sharedScope;
+    }
     if(next==='region'){
       if(sharedScope==='core')sharedScope='region';
       el('rgScope').value=sharedScope;
     }
+    airMode=next==='air';
+    document.body.classList.toggle('air',airMode);
     windMode=next==='wind';
     stormMode=next==='flood';
     climateMode=next==='climate';
@@ -9935,7 +12017,7 @@ function initialize() {
     document.body.classList.toggle('climate',climateMode);
     document.body.classList.toggle('wind',windMode);
     document.body.classList.toggle('flood',stormMode);
-    for(const id of ['wind','landscape','flood','climate','region'])el(id).setAttribute('aria-pressed',String(id===next));
+    for(const id of ['wind','landscape','flood','climate','region','air'])el(id).setAttribute('aria-pressed',String(id===next));
     el('flow').hidden=el('windResults').hidden=!windMode;
     el('lowland').hidden=!stormMode;
     selected=-1;
@@ -9943,6 +12025,8 @@ function initialize() {
     storm?.setActive(stormMode);
     if(climateMode&&!climate)climate=createClimateController(effects,coast,repaint,choose,()=>storm?.getInfiltration()??null);
     climate?.setActive(climateMode);
+    if(airMode&&!air)air=createAirController(effects,coast,repaint,choose,city,traffic);
+    air?.setActive(airMode);
     if(regionMode&&!region)region=createRegionController(effects,coast,repaint,regionalPose,notice);
     region?.setActive(regionMode,regionMode&&lastWideRain);
     if(regionMode)lastWideRain=true;
@@ -9952,11 +12036,12 @@ function initialize() {
     inspect();
     coast.uniforms.uAnalysis.value=windMode?1:0;
     city.analysis(windMode);
+    updateLighting();
     renderer.shadowMap.needsUpdate=true;
     if(windMode){
       home();
       resolveWind();
-    }else if(stormMode||climateMode||regionMode){
+    }else if(stormMode||climateMode||regionMode||airMode){
       home();
     }else{
       target.copy(landscapePose.target);
@@ -9964,7 +12049,7 @@ function initialize() {
     }
     repaint();
   }
-  for(const id of ['landscape','wind','flood','climate','region'])el(id).onclick=()=>mode(id);
+  for(const id of ['landscape','wind','flood','climate','region','air'])el(id).onclick=()=>mode(id);
   el('lowland').onclick=()=>{
     target.set(582,Math.max(0,coast.ground(582,53))+5,-53);
     yaw=.82;pitch=.54;distance=211/Math.min(1,cam.aspect);
@@ -10065,6 +12150,30 @@ function initialize() {
   });
   window.addEventListener('resize',resize);
   window.addEventListener('storm-ready',()=>{ if(climateMode&&!editor.active)climate.sync(); });
+  function refreshProposal(show=false){
+    cells.forEach((c,k)=>c.green_custom=userPlots[coreLot(k)]);
+    city.invalidateLayout();
+    refreshRoofAreas(city.windPlan(3).buildings);
+    storm?.invalidateLayout();
+    climate?.invalidateLayout();
+    region?.invalidateLayout();
+    wideWind?.invalidate();
+    air?.invalidateLayout();
+    if(!editor.active)choose(show?3:layout);
+    repaint();
+  }
+  lab=createLab(city,traffic,refreshProposal,choose,repaint,()=>{
+    if(regionMode)region.setActive(false);
+    if(regionMode)region.setActive(true,true);
+    lastWideRain=true;
+  },(x,y,size)=>{
+    unfollow();
+    if(airMode||windMode||climateMode||regionMode||stormMode)mode('landscape');
+    target.set(x,Math.max(0,coast.ground(x,y)),-y);
+    yaw=-.18;pitch=.88;distance=clamp(size*1.7/Math.min(1,cam.aspect),450,15400);
+    repaint();
+  });
+  refreshRoofAreas(city.windPlan(3).buildings);
   resize();
   resetPose();
   if(layout===3&&designArea('city')===designArea('core'))homeDesign();
